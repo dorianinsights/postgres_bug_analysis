@@ -1,4 +1,4 @@
-_schema_version: "0.6.0"  # written automatically by dct migrate
+_schema_version: "0.12.0"  # written automatically by dct migrate
 title: "PostgreSQL Fix Velocity — Git Commits"
 notes: >
   Commit-level view of PostgreSQL's released majors' stable branches plus master,
@@ -92,7 +92,9 @@ queries:
     sql: |
       SELECT
         DATE_TRUNC('quarter', fc.commit_dt)::DATE AS quarter,
-        dm.stable_branch AS branch,
+        -- the branch by its major's label, so it shares the major's color
+        -- with the charts below
+        dm.major_label AS major,
         COUNT(*) AS fix_commits
       FROM {{ ref('dim_commit') }} AS fc
       INNER JOIN {{ ref('dim_major') }} AS dm ON fc.dim_major_key = dm.dim_major_key
@@ -111,6 +113,10 @@ queries:
       its month's scheduled bar. Shipped releases only; a fix backpatched to
       several majors shows once under each. The release-binned counterpart of the
       per-quarter commit chart above.
+    # a release is labeled by its month ("Aug 26"), as text on purpose: the
+    # date itself would need truncating to a quarter, which would also fold
+    # an out-of-band release into its neighbour's bar
+    ignore: &release_label [WARN-DATE-AS-TEXT]
     sql: |
       SELECT
         STRFTIME(dv.release_dt, '%b %y') AS release,
@@ -136,6 +142,9 @@ queries:
       within a major and stepped across majors, never added. Hand-written source
       only: the generated classes (translation catalogs .po, regression fixtures
       .out) and non-code files are excluded.
+    # whole lines: the default compaction (1.9M, 2M, 2.2M, 2.2M) blurs majors
+    # that differ by a few percent
+    formats: { code_lines: integer }
     sql: |
       SELECT
         bsz.week_start AS week_dt,
@@ -429,24 +438,26 @@ queries:
       open cycle) next to each closed cycle's full-cycle commit total. Binned per
       release cycle (not calendar quarter) — this full-cycle total is the
       commit-level counterpart of the Changelog's documented per-release fix count.
+    ignore: *release_label
     sql: |
-      -- compact "Aug 22" label + numeric cycle_seq for the chart's sort. dct
-      -- SUMS the sort key per label, so every cycle needs the SAME row count --
-      -- hence the zero 'full cycle' row for the still-open cycle (its full total
-      -- isn't in yet). The long ISO "wrap" labels crammed the axis when 17
-      -- cycles share a half-width chart.
-      SELECT STRFTIME(cycle_start_dt, '%b %y') AS cycle, EPOCH(cycle_start_dt)::BIGINT AS cycle_seq, 'first ' || window_days || ' days' AS pace_window, early_fix_cnt AS fixes
+      -- one measure per column: a y list draws its series in the written
+      -- order (a color column would draw the larger full-cycle bar first).
+      -- The open cycle has no full total yet
+      SELECT
+        STRFTIME(cycle_start_dt, '%b %y') AS cycle,
+        EPOCH(cycle_start_dt)::BIGINT AS cycle_seq,
+        early_fix_cnt AS first_n_days,
+        CASE WHEN status <> 'open' THEN full_fix_cnt END AS full_cycle
       FROM {{ ref('dim_release') }}
       WHERE cycle_start_dt IS NOT NULL
-      UNION ALL
-      SELECT STRFTIME(cycle_start_dt, '%b %y') AS cycle, EPOCH(cycle_start_dt)::BIGINT AS cycle_seq, 'full cycle' AS pace_window, full_fix_cnt AS fixes
-      FROM {{ ref('dim_release') }}
-      WHERE cycle_start_dt IS NOT NULL AND status <> 'open'
-      UNION ALL
-      SELECT STRFTIME(cycle_start_dt, '%b %y') AS cycle, EPOCH(cycle_start_dt)::BIGINT AS cycle_seq, 'full cycle' AS pace_window, 0 AS fixes
+      ORDER BY 2
+
+  cycle_age:
+    notes: The open cycle's age in days -- the N of cycle_pace's first-N-days window.
+    sql: |
+      SELECT window_days
       FROM {{ ref('dim_release') }}
       WHERE status = 'open'
-      ORDER BY cycle_seq, pace_window
 
   commits_by_hour:
     notes: >
@@ -497,6 +508,9 @@ charts:
     y: distinct_fix_cnt
     y_label: "distinct fix commits"
     color: series
+    # a label per quarter (per bar): the default thins them to one a year
+    style: &quarter_labels
+      axis_x: { labels: { time_unit: yearquarter, overlap: { skip: false } } }
 
   quarterly_by_branch:
     type: line
@@ -506,7 +520,7 @@ charts:
     x: quarter
     y: fix_commits
     y_label: "fix commits"
-    color: branch
+    color: major
 
   commits_per_version:
     type: bar
@@ -571,13 +585,14 @@ charts:
     y: lines
     y_label: "lines changed"
     color: series
-    # the four plotted series as a strip under the axis, compacted like the
-    # value axis (24k / 18.1k / 5.89k); font 8 so a cell fits its quarter's
-    # band (dct hides a strip whose cells collide)
+    # the four plotted series as a strip under the axis, in thousands like
+    # the value axis; font 7 so a cell fits its quarter's band on the
+    # narrower article board too, which imports this chart (dct hides a strip
+    # whose cells collide)
     support_table:
       - { per_series: lines }
     style:
-      support_table: { position: bottom, font: { size: 8 } }
+      support_table: { position: bottom, font: { size: 7 } }
 
   churn_vs_average:
     type: line
@@ -609,7 +624,9 @@ charts:
     y: churn
     y_label: "lines changed"
     color: subsystem
-    style: { stack: zero }
+    style:
+      <<: *quarter_labels
+      stack: zero
 
   ai_involved:
     type: bar
@@ -636,11 +653,11 @@ charts:
     type: bar
     query: cycle_pace
     title: "Release-cycle pace, like for like"
-    subtitle: "Distinct stable-branch fix COMMITS queued in each cycle's first N days (N = the open cycle's age) vs its full-cycle total — per release cycle"
+    subtitle: "Distinct stable-branch fix COMMITS queued in each cycle's first N days (N = {{ queries.cycle_age.one.window_days }}, the open cycle's age) vs its full-cycle total — per release cycle"
     x: cycle
-    y: fixes
+    y: [first_n_days, full_cycle]
     y_label: "distinct fix commits"
-    color: pace_window
+    field_labels: { first_n_days: "first N days" }
     style: { stack: none, orientation: vertical }
     height: 340
 
@@ -649,19 +666,11 @@ charts:
     query: ai_involved_lines
     title: "AI-involved fix commits"
     # link-blue + underline so the subject reads as a link before hover: a
-    # column font's `decoration` never reaches a cell, only conditional
-    # formatting emits it
-    conditional_formatting:
-      subject:
-        when:
-          - default: true
-            font: { color: "category[1]", decoration: underline }
-    # the evidence prose wraps to two or three lines: pin the two text columns'
-    # widths (else the sizer wants a 1700px frame) and a row height + page size
-    # the slot actually fits (else it pages at 12 and warns)
+    # column font's `decoration` never reaches a cell, only a conditional
+    # rule emits it, so an always-on default rule carries it. The evidence
+    # prose wraps to two or three lines: the two text columns' widths are
+    # pinned so it wraps inside the slot
     style:
-      row: { height: 64 }
-      pagination: { page_rows: 10 }
       columns:
         commit_dt: { label: "committed" }
         # opens the commit on the GitHub mirror in a new tab, keyed by the
@@ -669,6 +678,11 @@ charts:
         subject:
           width: "26%"
           link: { url: "https://github.com/postgres/postgres/commit/{{ commit_hash }}", open: new_tab }
+          conditional:
+            - default: true
+              font:
+                color: category[1]
+                decoration: underline
         commit_hash: { visible: false }
         label_source: { label: "source" }
         evidence: { width: "38%" }

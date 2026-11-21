@@ -10,6 +10,11 @@ source: warehouse
 
 style:
   charts:
+    # a bar many times its neighbours is the finding on these boards (the
+    # latest releases, the AI-disclosure months), so it is drawn at its true
+    # height: dct otherwise tears a bar past 12x the median off the card's top
+    bar:
+      outliers: { median_multiplier: none }
     # the fix taxonomy has 13 categories (seeds/content_categories) and the
     # categorical palette 10 swatches, so the palette is extended with three
     # derived variants of hues that sit far from their neighbours (dct warns
@@ -38,7 +43,7 @@ style:
           "Extensions & contrib": category[3].light
           "Build & platform": category[4].light
           "Storage, vacuum & TOAST": category[5].deep
-      # where a fix or a cited thread came from (1_fix_analysis,
+      # where a fix or a cited thread came from (fix_analysis,
       # email_list_analysis)
       origin:
         values:
@@ -46,6 +51,12 @@ style:
           pgsql-bugs: category[2]
           unsourced: category[3]
           embargoed security: category[4]
+      # the two lists in their origin hues, wherever a chart splits by list
+      # (email_list_analysis, the article)
+      list_name:
+        values:
+          pgsql-hackers: category[1]
+          pgsql-bugs: category[2]
       # fix_counts colors bars by calendar year (query labels them "2020", ...;
       # quoted here so YAML keeps them strings). Each year gets a DISTINCT
       # qualitative hue from the categorical palette so the boundary between

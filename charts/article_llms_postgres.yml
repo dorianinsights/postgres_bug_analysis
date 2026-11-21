@@ -2,11 +2,11 @@ _schema_version: "0.6.0"  # written automatically by dct migrate
 title: "AI, LLMs, and the Pace of Postgres Bug Fixing"
 notes: >
   The blog article as a board: the prose is the article text, inline, and
-  every figure is the live chart it was taken from, copied here from the
-  fix-analysis, email-list, bug-reports and git-activity boards so the
-  article stands alone. The text describes the data as of 2026-09-18
-  (article_as_of): the figures it quotes are read live from the warehouse as
-  of that day, while the sentences about "now" stay as written.
+  every figure is the live chart it was taken from, imported from the
+  fix-analysis, email-list, bug-reports and git-activity boards. The text
+  describes the data as of 2026-09-18 (article_as_of): the figures it quotes
+  are read live from the warehouse as of that day, while the sentences about
+  "now" stay as written.
 
 # a board with no authored width hugs its charts' preferred width (~670px for
 # one chart per row), which squeezes them and truncates titles; pin the
@@ -18,13 +18,16 @@ notes: >
 # flows into two balanced columns rather than one column beside an empty half
 width: 1100
 
-# same board-wide style the source charts were authored against:
-# 1_fix_analysis stacks its bars vertically; git_activity pins the churn
-# chart's series so the palette doesn't reseat (the release-year and CVE-split
-# colors come from charts/meta.yml)
+# an imported chart takes this board's style, not its own board's, so the
+# board-wide settings the charts were authored against are restated:
+# fix_analysis stacks its bars vertically, and git_activity pins the churn
+# chart's series (the release-year, CVE-split and list colors come from
+# charts/meta.yml). Both variables are fixed inputs, so their strip is hidden
 style:
   text:
     font: { family: "Inter Variable", size: 17, line_height: 1.7 }
+  variables:
+    visible: false
   charts:
     bar: { stack: zero, orientation: vertical }
     category_colors:
@@ -35,341 +38,20 @@ style:
           "total churn (adds + deletes)": category[3]
           "12-month average": category[4]
 
-# the day the prose was written: every figure the text quotes is read as of it
 variables:
+  # the day the prose was written: every figure the text quotes is read as of it
   article_as_of:
     input: date
     label: "Article written"
     default: "2026-09-18"
-    visible: false
+  # the file classes the imported churn charts sum: git_activity's dropdown,
+  # left at its default (the hand-written source set)
+  stable_churn_classes: git_activity.variables.stable_churn_classes
 
 queries:
-  # -- copied from charts/1_fix_analysis.yml
-  fix_count:
-    sql: |
-      SELECT
-        STRFTIME(release_dt, '%b %y') AS release,
-        EPOCH(release_dt)::BIGINT AS release_seq,
-        STRFTIME(release_dt, '%Y') AS release_year,
-        SUM(fix_cnt) AS fix_cnt
-      FROM {{ ref('fct_fix_origins_agg') }}
-      WHERE status = 'shipped' AND NOT is_out_of_band AND NOT is_partial_window
-      GROUP BY 1, 2, 3
-      ORDER BY 2
-
-  # -- copied from charts/1_fix_analysis.yml
-
-  fix_cve_split:
-    notes: >
-      The same documented fixes as fix_count, but each release split into the
-      CVE-bearing subset (security_fix_cnt summed over origins) and the
-      remainder that names no CVE, long-form for the stacked bar. cve_pct rides
-      on both rows (the per-release CVE share) so the support strip can read it.
-      The stacked total equals the "Fixes by release" chart above. Shipped
-      releases only; out-of-band and partial post-GA releases excluded.
-    formats: { fix_cnt: integer, cve_pct: percent_whole }
-    sql: |
-      WITH per_release AS (
-        SELECT
-          release_dt,
-          SUM(fix_cnt) AS total_fixes,
-          SUM(security_fix_cnt) AS cve_fixes
-        FROM {{ ref('fct_fix_origins_agg') }}
-        WHERE status = 'shipped' AND NOT is_out_of_band AND NOT is_partial_window
-        GROUP BY release_dt
-      )
-
-      SELECT
-        STRFTIME(release_dt, '%b %y') AS release,
-        EPOCH(release_dt)::BIGINT AS release_seq,
-        'with CVE' AS security_class,
-        cve_fixes AS fix_cnt,
-        cve_fixes::DOUBLE / NULLIF(total_fixes, 0) AS cve_pct
-      FROM per_release
-      UNION ALL
-      SELECT
-        STRFTIME(release_dt, '%b %y') AS release,
-        EPOCH(release_dt)::BIGINT AS release_seq,
-        'no CVE' AS security_class,
-        total_fixes - cve_fixes AS fix_cnt,
-        cve_fixes::DOUBLE / NULLIF(total_fixes, 0) AS cve_pct
-      FROM per_release
-      ORDER BY 2, 3
-
-  # -- copied from charts/1_fix_analysis.yml
-
-  fix_cve_pct:
-    notes: The per-release CVE share (CVE-bearing fixes / total documented fixes), one row per release for the dual-axis line.
-    formats: { cve_pct: percent_whole }
-    sql: |
-      SELECT
-        STRFTIME(release_dt, '%b %y') AS release,
-        EPOCH(release_dt)::BIGINT AS release_seq,
-        SUM(security_fix_cnt)::DOUBLE / NULLIF(SUM(fix_cnt), 0) AS cve_pct
-      FROM {{ ref('fct_fix_origins_agg') }}
-      WHERE status = 'shipped' AND NOT is_out_of_band AND NOT is_partial_window
-      GROUP BY 1, 2
-      ORDER BY 2
-
-  # -- copied from charts/email_list_analysis.yml
-  monthly_traffic:
-    notes: >
-      Monthly messages per list over the whole archive: all traffic and the
-      fix-linked subset (messages whose thread a commit eventually cites) as
-      two measures per list; the chart draws one series per measure x list
-      (dct 0.6 multi-y with color). The last point is the CURRENT month,
-      still filling.
-    sql: |
-      SELECT
-        DATE_TRUNC('month', sent_dt)::DATE AS month_dt,
-        list_name,
-        COUNT(*) AS "all",
-        COUNT(*) FILTER (WHERE is_fix_linked) AS "fix-linked"
-      FROM {{ ref('fct_messages') }}
-      GROUP BY ALL
-      ORDER BY 1, 2
-
-  # -- copied from charts/email_list_analysis.yml
-
-  monthly_linked_share:
-    notes: >
-      Share of each month's messages that belong to commit-cited threads.
-      The sag in recent months is right-censoring, not less fix work --
-      their threads haven't been cited YET. A non-additive ratio, so it is
-      computed from the atomic message grain at the month, never re-aggregated
-      from a stored per-period value. Complete months only.
-    formats: { fix_linked_share: percent }
-    sql: |
-      SELECT
-        DATE_TRUNC('month', sent_dt)::DATE AS month_dt,
-        list_name,
-        COUNT(*) FILTER (WHERE is_fix_linked) / COUNT(*)::DOUBLE AS fix_linked_share
-      FROM {{ ref('fct_messages') }}
-      WHERE sent_dt < DATE_TRUNC('month', CURRENT_DATE)
-      GROUP BY 1, 2
-      ORDER BY 1, 2
-
-  # -- copied from charts/email_list_analysis.yml
-
-  ai_threads_by_list:
-    notes: AI-involved threads per month by list, with the share of all new threads that month.
-    formats: { ai_share: percent }
-    sql: |
-      SELECT
-        DATE_TRUNC('month', started_dt)::DATE AS month_dt,
-        list_name,
-        COUNT(*) FILTER (WHERE has_ai_involvement) AS ai_threads,
-        ROUND(COUNT(*) FILTER (WHERE has_ai_involvement) * 1.0 / COUNT(*), 4) AS ai_share
-      FROM {{ ref('fct_threads') }}
-      -- from the first month with a disclosed AI involvement
-      WHERE started_dt >= (SELECT DATE_TRUNC('month', MIN(started_dt)) FROM {{ ref('fct_threads') }} WHERE has_ai_involvement)
-      GROUP BY 1, 2
-      ORDER BY 1, 2
-
-  # -- copied from charts/email_list_analysis.yml
-
-  ai_share_monthly:
-    notes: >
-      The share of all new threads (every list) whose first message discloses
-      AI involvement, per month, one row per month for the dual-axis line on
-      ai_threads_by_list. A FRACTION (0-1): its percent format
-      multiplies by 100.
-    formats: { ai_share: percent }
-    sql: |
-      SELECT
-        DATE_TRUNC('month', started_dt)::DATE AS month_dt,
-        COUNT(*) FILTER (WHERE has_ai_involvement) * 1.0 / COUNT(*) AS ai_share
-      FROM {{ ref('fct_threads') }}
-      -- from the first month with a disclosed AI involvement
-      WHERE started_dt >= (SELECT DATE_TRUNC('month', MIN(started_dt)) FROM {{ ref('fct_threads') }} WHERE has_ai_involvement)
-      GROUP BY 1
-      ORDER BY 1
-
-  # -- copied from charts/bug_reports.yml
-  monthly_reports:
-    notes: >
-      Bug reports opened per month, where a report is a NEW THREAD on
-      pgsql-bugs (fct_threads: its root has no reply header), split into the
-      BUG #NNNNN web-form submissions and the free-form emails -- about a third
-      of all reports, and cited by fix commits at a similar rate -- which the
-      form-only count (dim_bug / fct_bug_reports_monthly_agg) never sees.
-    sql: |
-      SELECT
-        DATE_TRUNC('month', started_dt)::DATE AS report_month,
-        CASE WHEN is_form_report THEN 'BUG # form reports' ELSE 'free-form reports' END AS series,
-        COUNT(*) AS report_cnt
-      FROM {{ ref('fct_threads') }}
-      WHERE list_name = 'pgsql-bugs' AND is_new_thread
-      GROUP BY 1, 2
-      ORDER BY 1, 2
-
-  # -- copied from charts/bug_reports.yml
-
-  report_mix:
-    notes: The free-form emails' share of all bug reports, for the monthly chart's subtitle.
-    sql: |
-      SELECT COUNT(*) FILTER (WHERE NOT is_form_report) / COUNT(*) AS free_form_share
-      FROM {{ ref('fct_threads') }}
-      WHERE list_name = 'pgsql-bugs' AND is_new_thread
-
-  monthly_trend:
-    notes: Six-month centered moving average of ALL reports (form + free-form).
-    sql: |
-      WITH monthly AS (
-        SELECT DATE_TRUNC('month', started_dt)::DATE AS report_month, COUNT(*) AS report_cnt
-        FROM {{ ref('fct_threads') }}
-        WHERE list_name = 'pgsql-bugs' AND is_new_thread
-        GROUP BY 1
-      )
-      SELECT
-        report_month,
-        '6-month average' AS series,
-        AVG(report_cnt) OVER (
-          ORDER BY report_month ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING
-        ) AS avg_reports
-      FROM monthly
-      ORDER BY 1
-
-  # -- copied from charts/bug_reports.yml
-
-  monthly_acted_data:
-    # AVG over the monthly share is exactly what a rolling average is
-    notes: >
-      Per month, over ALL bug reports (new pgsql-bugs threads, form +
-      free-form, fct_threads): the reports filed (support strip only), the
-      reports acted upon (count, the bars -- the thread was cited by a commit's
-      Discussion: trailer, or a form report was named by a Bug: # trailer),
-      the acted-upon share and its 6-month trailing average (the two
-      right-axis lines). The two share columns are emitted as
-      FRACTIONS (0-1), not percentage points; their percent_whole format
-      prints them as whole percents on the right axis, in the tooltip and in
-      the support strip. Wide (one row per month) so a hover shows all three
-      at once. Trailing months sag because their fixes haven't landed yet.
-    formats: { acted_share: percent_whole, acted_avg_6m: percent_whole }
-    sql: |
-      WITH monthly AS (
-        SELECT
-          DATE_TRUNC('month', started_dt)::DATE AS report_month,
-          COUNT(*) AS report_cnt,
-          COUNT(*) FILTER (WHERE is_acted_upon) AS acted_cnt
-        FROM {{ ref('fct_threads') }}
-        WHERE list_name = 'pgsql-bugs' AND is_new_thread
-        GROUP BY 1
-      )
-      SELECT
-        report_month,
-        report_cnt AS reports,
-        acted_cnt,
-        acted_cnt / report_cnt AS acted_share,
-        AVG(acted_cnt / report_cnt) OVER (
-          ORDER BY report_month ROWS BETWEEN 5 PRECEDING AND CURRENT ROW
-        ) AS acted_avg_6m
-      FROM monthly
-      ORDER BY 1
-
-  # -- copied from charts/git_activity.yml
-
-  ppport_refresh:
-    notes: >
-      The one-time PL/Perl ppport.h refresh behind churn_by_quarter's churn spike
-      (commit 2d44912c, "plperl: update ppport.h to Perl 5.34.0."): its quarter
-      and its churn in churn_by_quarter's file classes, for the churn chart's subtitle.
-    sql: |
-      SELECT
-        'Q' || QUARTER(dc.commit_dt) || ' ' || YEAR(dc.commit_dt) AS quarter_label,
-        SUM(COALESCE(cf.lines_added, 0) + COALESCE(cf.lines_deleted, 0))::BIGINT AS lines
-      FROM {{ ref('fct_commit_files') }} AS cf
-      INNER JOIN {{ ref('dim_commit') }} AS dc ON cf.dim_commit_key = dc.dim_commit_key
-      WHERE dc.commit_hash = '2d44912cf79f1f174a83f587e1c4328315b8a0fa'
-        AND cf.file_class IN ('source_c', 'header', 'sql', 'perl', 'python', 'grammar', 'docs', 'embedded_sql')
-      GROUP BY 1
-
-  churn_by_quarter:
-    notes: >
-      Lines of code churned per calendar quarter by backpatched fixes, as four
-      series: total churn (adds + deletes), its 12-month (four-quarter) trailing
-      average, additions, and deletions. ONE commit
-      per fix (dim_commit.is_representative_commit: the fix's largest backpatch
-      by churn, since an older branch's version can carry extra
-      conflict-resolution lines), so a fix landed on five majors counts its
-      churn once. Summing every backpatch instead would inflate the series with the
-      corpus, not the work: the number of stable branches inside the corpus
-      grew from one in 2019 to every supported major since mid-2023 (see the backpatch-breadth
-      chart below). Generated file classes (translation catalogs .po,
-      regression fixtures .out) are excluded -- source churn only -- and so are
-      housekeeping commits (the release-notes SGML drafts are the largest single
-      churn items of a cycle and scale with the fix count, not with the work).
-      The current quarter is partial.
-    sql: |
-      WITH q AS (
-        SELECT
-          DATE_TRUNC('quarter', cf.commit_dt)::DATE AS quarter,
-          SUM(COALESCE(cf.lines_added, 0))::BIGINT AS adds,
-          SUM(COALESCE(cf.lines_deleted, 0))::BIGINT AS deletes
-        FROM {{ ref('fct_commit_files') }} AS cf
-        INNER JOIN {{ ref('dim_commit') }} AS dc ON cf.dim_commit_key = dc.dim_commit_key
-        -- churn in the file classes chosen by the per-chart dropdown
-        -- (defaults to hand-written source).
-        WHERE dc.is_representative_commit
-          AND NOT dc.is_housekeeping
-          AND cf.file_class IN ('source_c', 'header', 'sql', 'perl', 'python', 'grammar', 'docs', 'embedded_sql')
-        GROUP BY 1
-      )
-
-      -- the quarter as a label ("Q1 22"), not a date: on a temporal x the
-      -- support strip thins its cells to the axis-label cadence (one a year
-      -- here), while a categorical x shows every quarter. quarter_seq keeps
-      -- the ORDER BY chronological
-      , labeled AS (
-        SELECT
-          'Q' || QUARTER(quarter) || ' ' || STRFTIME(quarter, '%y') AS quarter,
-          EPOCH(quarter)::BIGINT AS quarter_seq,
-          adds,
-          deletes,
-          -- 12-month rolling average of total churn = this quarter and the three before
-          AVG(adds + deletes) OVER (ORDER BY quarter ROWS BETWEEN 3 PRECEDING AND CURRENT ROW)::BIGINT AS churn_12m
-        FROM q
-      )
-
-      SELECT lb.quarter, lb.quarter_seq, 'total churn (adds + deletes)' AS series, lb.adds + lb.deletes AS lines FROM labeled AS lb
-      UNION ALL
-      SELECT lb.quarter, lb.quarter_seq, '12-month average' AS series, lb.churn_12m FROM labeled AS lb
-      UNION ALL
-      SELECT lb.quarter, lb.quarter_seq, 'lines added' AS series, lb.adds FROM labeled AS lb
-      UNION ALL
-      SELECT lb.quarter, lb.quarter_seq, 'lines deleted' AS series, lb.deletes FROM labeled AS lb
-      ORDER BY 2, 3
-
-  # -- copied from charts/git_activity.yml
-
-  churn_vs_average:
-    notes: >
-      Each quarter's total churn divided by the mean quarterly churn over every
-      quarter on the chart (the same population, file classes and housekeeping
-      exclusion as churn_by_quarter, so the ratio's 1.0 is that chart's
-      average; the chart prints it as a percent), one row per quarter for its
-      own chart below it. The mean includes
-      the Q1 2022 ppport.h spike and the partial current quarter as they are.
-    formats: { churn_ratio: percent_whole }
-    sql: |
-      WITH q AS (
-        SELECT
-          DATE_TRUNC('quarter', cf.commit_dt)::DATE AS quarter,
-          SUM(COALESCE(cf.lines_added, 0) + COALESCE(cf.lines_deleted, 0))::BIGINT AS churn
-        FROM {{ ref('fct_commit_files') }} AS cf
-        INNER JOIN {{ ref('dim_commit') }} AS dc ON cf.dim_commit_key = dc.dim_commit_key
-        WHERE dc.is_representative_commit
-          AND NOT dc.is_housekeeping
-          AND cf.file_class IN ('source_c', 'header', 'sql', 'perl', 'python', 'grammar', 'docs', 'embedded_sql')
-        GROUP BY 1
-      )
-
-      SELECT
-        'Q' || QUARTER(quarter) || ' ' || STRFTIME(quarter, '%y') AS quarter,
-        EPOCH(quarter)::BIGINT AS quarter_seq,
-        churn / AVG(churn) OVER () AS churn_ratio
-      FROM q
-      ORDER BY 2
+  # an imported chart brings its own queries; this one is named here because
+  # the prose quotes it too
+  ppport_refresh: git_activity.queries.ppport_refresh
 
   # -- the prose's live figures. Each is a settled fact read as of
   # article_as_of (the day the text was written), so a later release or month
@@ -601,222 +283,20 @@ queries:
       INNER JOIN {{ ref('dim_commit') }} AS dc ON cf.dim_commit_key = dc.dim_commit_key
       WHERE dc.is_representative_commit
         AND NOT dc.is_housekeeping
-        AND cf.file_class IN ('source_c', 'header', 'sql', 'perl', 'python', 'grammar', 'docs', 'embedded_sql')
+        AND {{ filter('cf.file_class', stable_churn_classes) }}
         AND DATE_TRUNC('quarter', cf.commit_dt) = CAST('2020-01-01' AS DATE)
 
 charts:
-
-  # -- copied from charts/1_fix_analysis.yml
-  fix_counts:
-    type: bar
-    query: fix_count
-    title: "Fixes by release"
-    subtitle: "Documented fixes. a fix = one release-notes item, deduplicated across backpatched branches. Shipped releases only; out-of-band and partial post-GA releases excluded"
-    x: release
-    y: fix_cnt
-    # color one bar per calendar year so the year reads at a glance across the
-    # quarterly x labels; release_year is its own category scale (the board's
-    # origin colors don't apply to this single-series chart)
-    color: release_year
-    # stacked series (and so this legend) order by series total unless
-    # stack_order says otherwise; data lists the years newest first
-    style:
-      stack_order: data
-      axis_y:
-        mirror: true
-      # print the fix count above each bar. each release is a single year-series,
-      # so the stack total IS that release's count; total_label draws it above
-      # the bar (outside the fill, foreground ink) rather than a white segment
-      # label inside it
-      marks:
-        bar:
-          total_label: { visible: true, font: { size: 10 } }
-
-  # -- copied from charts/1_fix_analysis.yml
-
-  fix_cve_split:
-    type: bar
-    query: fix_cve_split
-    # a count and its own share on a second axis, read together: both axes
-    # are titled, and the support strip prints the exact values
-    warnings_ignore: [WARN-DUAL-AXIS-COMPETING-SCALES]
-    title: "Fixes by release: CVE split and share"
-    subtitle: "Documented fixes split by CVE status (left, same total as above); line = CVE share of the release (right). Out-of-band and partial post-GA excluded"
-    x: release
-    y: fix_cnt
-    color: security_class
-    # dual axis: the stacked bar (counts) on the left, a line for the CVE share
-    # on its own right axis.
-    layers:
-      - type: line
-        query: fix_cve_pct
-        y: cve_pct
-        label: "CVE share"
-        axis_y: { position: right, title: "CVE share" }
-        style: { marks: { line: { stroke: { color: "dbt-grays.11", width: 2 } } } }
-    # support strip (top to bottom): total fixes, fixes without a CVE, fixes
-    # with one (per series), and the CVE share. The first authored entry sits at
-    # the top. Total = aggregate: sum of the two series; cve_pct is constant per
-    # release, so aggregate: max reads it back as that one value. Font 8 keeps
-    # the three-digit / percent cells legible.
-    support_table:
-      - { aggregate: sum, source: fix_cnt, label: "Total" }
-      - { per_series: fix_cnt }
-      - { aggregate: max, source: cve_pct, label: "CVE %" }
-    style:
-      support_table: { position: bottom, font: { size: 8 } }
-
-  # -- copied from charts/email_list_analysis.yml
-  monthly_traffic:
-    type: line
-    query: monthly_traffic
-    title: "Monthly list traffic vs fix-linked traffic"
-    subtitle: "Messages per month, whole archive; fix-linked = the thread is eventually cited by a commit (recent months right-censored). The last point is the current month, still filling — a partial count, not a drop"
-    x: month_dt
-    y: [all, fix-linked]
-    color: list_name
-    # an unlabeled column name reads as a slug ("fix linked")
-    field_labels: { fix-linked: fix-linked }
-    height: 380
-
-  # -- copied from charts/email_list_analysis.yml
-  monthly_linked_share:
-    type: line
-    query: monthly_linked_share
-    title: "Fix-linked share of monthly traffic"
-    subtitle: "Percent of each month's messages in commit-cited threads; the recent sag is right-censoring, not less fix work"
-    x: month_dt
-    y: fix_linked_share
-    color: list_name
-
-  # -- copied from charts/email_list_analysis.yml
-
-  ai_threads_by_list:
-    type: bar
-    query: ai_threads_by_list
-    title: "AI-involved threads per month, by list"
-    subtitle: "Count of new threads whose first message discloses AI involvement (bars, left); line = those threads as a share of all new threads that month, every list (right)"
-    x: month_dt
-    y: ai_threads
-    color: list_name
-    # a count and its own share on a second axis, read together: both axes
-    # are titled
-    warnings_ignore: [WARN-DUAL-AXIS-COMPETING-SCALES]
-    # dual axis: the stacked count on the left, the all-list share on its own
-    # right axis
-    layers:
-      - type: line
-        query: ai_share_monthly
-        x: month_dt
-        y: ai_share
-        label: "AI share of new threads"
-        axis_y: { position: right, title: "share of new threads" }
-        style: { marks: { line: { stroke: { color: "dbt-grays.11", width: 2 } } } }
-
-  # -- copied from charts/bug_reports.yml
-  monthly_reports:
-    type: bar
-    query: monthly_reports
-    title: "Bug reports per month"
-    subtitle: "One new pgsql-bugs thread per report: BUG # web-form submissions stacked with free-form emails ({{ queries.report_mix.one.free_form_share | format('.0%') }} of reports); line = 6-month average of both"
-    # 100+ months: past 60 buckets dct draws the x as a continuous time axis
-    # labeled by quarter and year, so the "too many x categories" warning is a
-    # false positive
-    warnings_ignore: [WARN-TOO-MANY-X-CATEGORIES]
-    x: report_month
-    y: report_cnt
-    color: series
-    # stacked, so the top edge is all reports and the trend line sits on the total
-    style: { stack: zero }
-    height: 380
-    layers:
-      - type: line
-        query: monthly_trend
-        x: report_month
-        y: avg_reports
-        color: series
-
-  # -- copied from charts/bug_reports.yml
-
-  monthly_acted:
-    type: bar
-    query: monthly_acted_data
-    title: "Bug reports acted upon, by month"
-    subtitle: "All reports (form + free-form). Bars: reports later linked to a fix commit (count, left axis). Lines: acted-upon share (right axis) with its 6-month rolling average. Lower bound (exact links only); trailing months right-censored"
-    # 100+ months on a continuous time axis labeled by quarter and year, so the
-    # "too many x categories" warning is a false positive. The counts and their
-    # share on a second axis are read together: both axes are titled, and the
-    # support strip prints the exact values
-    warnings_ignore: [WARN-TOO-MANY-X-CATEGORIES, WARN-DUAL-AXIS-COMPETING-SCALES]
-    x: report_month
-    y: acted_cnt
-    y_label: "reports acted upon"
-    # the two % lines are distinct columns (so a hover reads both, plus the bar);
-    # both share the same right axis, pinned to [0, 0.5] (the data is fractions).
-    # The layer axis takes the share columns' query format; the left count axis
-    # keeps the integer default
-    layers:
-      - type: line
-        x: report_month
-        y: acted_share
-        label: "acted upon (%)"
-        axis_y:
-          position: right
-          title: "acted upon (%)"
-          scale: { domain: [0, 0.5] }
-      - type: line
-        x: report_month
-        y: acted_avg_6m
-        label: "6-month average"
-        axis_y:
-          position: right
-          title: "acted upon (%)"
-          scale: { domain: [0, 0.5] }
-        # same ink as the 6-month average on "Bug reports per month": the
-        # theme's third category slot, solid, default width
-        style: { marks: { line: { stroke: { color: "category[3]" } } } }
-    # support strip (top to bottom): reports filed, reports acted upon, the
-    # acted-upon share and its 6-month average. One row per month, so each
-    # entry reads its column's raw value in the column's query format
-    support_table:
-      - { source: reports, label: "Reports" }
-      - { source: acted_cnt, label: "Acted upon" }
-      - { source: acted_share, label: "Acted upon %" }
-      - { source: acted_avg_6m, label: "6-month avg %" }
-    style:
-      support_table: { position: bottom, font: { size: 8 } }
-
-  # -- copied from charts/git_activity.yml
-
-  churn_by_quarter:
-    type: line
-    query: churn_by_quarter
-    title: "Lines of code churned per quarter"
-    subtitle: "One backpatch per fix, its largest (housekeeping excluded); total churn with its 12-month average, additions, and deletions -- work per fix, not per branch; current quarter partial. {{ queries.ppport_refresh.one.quarter_label }}'s spike is one commit, a one-time refresh of PL/Perl's vendored ppport.h header for Perl 5.34 (~{{ queries.ppport_refresh.one.lines | format('.3~s') }} lines), not fix work"
-    x: quarter
-    y: lines
-    y_label: "lines changed"
-    color: series
-    # the four plotted series as a strip under the axis, compacted like the
-    # value axis (24k / 18.1k / 5.89k); font 7 (8 on git_activity's wider
-    # board) so a cell fits its quarter's band (dct hides a strip whose cells
-    # collide)
-    support_table:
-      - { per_series: lines }
-    style:
-      support_table: { position: bottom, font: { size: 7 } }
-
-  # -- copied from charts/git_activity.yml
-
-  churn_vs_average:
-    type: line
-    query: churn_vs_average
-    title: "Churn per quarter relative to the chart average"
-    subtitle: "Each quarter's total churn from the chart above as a percentage of the mean over all its quarters; 100% = an average quarter. The mean includes the Q1 2022 ppport.h spike and the partial current quarter"
-    x: quarter
-    y: churn_ratio
-    y_label: "% of chart average"
-    height: 300
+  # every figure is the chart itself, imported from its board
+  fix_counts: fix_analysis.charts.fix_counts
+  fix_cve_split: fix_analysis.charts.fix_cve_split
+  monthly_traffic: email_list_analysis.charts.monthly_traffic
+  monthly_linked_share: email_list_analysis.charts.monthly_linked_share
+  ai_threads_by_list: email_list_analysis.charts.ai_threads_by_list
+  monthly_reports: bug_reports.charts.monthly_reports
+  monthly_acted: bug_reports.charts.monthly_acted
+  churn_by_quarter: git_activity.charts.churn_by_quarter
+  churn_vs_average: git_activity.charts.churn_vs_average
 
 rows:
   - text: |

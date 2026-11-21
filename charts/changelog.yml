@@ -1,4 +1,4 @@
-_schema_version: "0.10.0"  # written automatically by dct migrate
+_schema_version: "0.12.0"  # written automatically by dct migrate
 title: "PostgreSQL Fix Velocity — Changelog"
 notes: >
   Every minor release of the corpus majors (PG12 onward, the upper bound
@@ -297,19 +297,21 @@ charts:
     y: n_items
     color: branch
     y_label: "changelog items"
+    # the two trend strokes are written once here (&trend_line,
+    # &trend_line_excl_latest) and reused by every trend layer below
     layers:
       - type: line
         query: branch_trend
         x: date
         y: trend_all
         label: "pooled trend"
-        style: { marks: { line: { stroke: { color: "#8a8a8a", dasharray: "6 5", width: 1.5 } } } }
+        style: &trend_line { marks: { line: { stroke: { color: "#8a8a8a", dasharray: "6 5", width: 1.5 } } } }
       - type: line
         query: branch_trend
         x: date
         y: trend_excl_latest
         label: "trend excluding latest release"
-        style: { marks: { line: { stroke: { color: "#c0392b", dasharray: "3 5", width: 1.5 } } } }
+        style: &trend_line_excl_latest { marks: { line: { stroke: { color: "#c0392b", dasharray: "3 5", width: 1.5 } } } }
 
   category_mix:
     type: bar
@@ -325,13 +327,13 @@ charts:
         x: release_dt
         y: trend_all
         label: "linear trend (full-quarter releases)"
-        style: { marks: { line: { stroke: { color: "#8a8a8a", dasharray: "6 5", width: 1.5 } } } }
+        style: *trend_line
       - type: line
         query: release_trend
         x: release_dt
         y: trend_excl_latest
         label: "trend excluding latest release"
-        style: { marks: { line: { stroke: { color: "#c0392b", dasharray: "3 5", width: 1.5 } } } }
+        style: *trend_line_excl_latest
 
   category_share:
     type: bar
@@ -368,21 +370,28 @@ charts:
     # as orders, so the two trend layers' labels are listed too -- a layer
     # label left out of the list drops out of the legend
     style:
-      legend:
-        values: [UNSCORED, LOW, MEDIUM, HIGH, "linear trend (full-quarter releases)", "trend excluding latest release"]
+      key:
+        legend:
+          values:
+            - UNSCORED
+            - LOW
+            - MEDIUM
+            - HIGH
+            - linear trend (full-quarter releases)
+            - trend excluding latest release
     layers:
       - type: line
         query: security_trend
         x: release_dt
         y: trend_all
         label: "linear trend (full-quarter releases)"
-        style: { marks: { line: { stroke: { color: "#8a8a8a", dasharray: "6 5", width: 1.5 } } } }
+        style: *trend_line
       - type: line
         query: security_trend
         x: release_dt
         y: trend_excl_latest
         label: "trend excluding latest release"
-        style: { marks: { line: { stroke: { color: "#c0392b", dasharray: "3 5", width: 1.5 } } } }
+        style: *trend_line_excl_latest
 
   contributors:
     type: bar
@@ -413,23 +422,19 @@ charts:
         x: release_dt
         y: trend_all
         label: ""
-        style: { marks: { line: { stroke: { color: "#8a8a8a", dasharray: "6 5", width: 1.5 } } } }
+        style: *trend_line
 
   scenario_table:
     type: table
     query: projections
     title: "Scenario assumptions"
-    # page_rows = every row and a row tall enough for the wrapped assumption
-    # text, so the sizer reserves room for the whole table (else it pages it)
     style:
-      row: { height: 52 }
-      pagination: { page_rows: 4 }
-      columns: { distinct_fix_cnt: { label: "fixes" } }   # "Distinct Fix Cnt" truncated
+      columns: { distinct_fix_cnt: { label: "fixes" } }
 
   release_table:
     type: table
     query: release_table
-    title: "All release releases"
+    title: "All releases"
 
 rows:
   - cols: [kpi_fixes, kpi_security, kpi_cves]

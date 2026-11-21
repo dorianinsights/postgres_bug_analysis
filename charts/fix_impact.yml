@@ -23,13 +23,20 @@ style:
     min_height: 320
     max_height: 320
     # these categorical-x bars would auto-flip horizontal; keep them vertical
-    # board-wide. Every bar has one row per x, so stack: zero changes no mark;
-    # it is spelled out because dct orders a severity legend (color 1:1 with
-    # x) by the x order only on an explicitly stacked bar -- by default the
-    # legend reads HIGH, LOW, MEDIUM
-    bar: { orientation: vertical, stack: zero }
+    # board-wide, and list the severity legend in severity order (color is
+    # 1:1 with x; left alone, each chart's legend follows its bar heights)
+    bar:
+      orientation: vertical
+      key: { legend: { values: [LOW, MEDIUM, HIGH] } }
     # the 13-swatch palette and the fix-category colors come from
-    # charts/meta.yml
+    # charts/meta.yml. Severity in its own order: unpinned, the bands are
+    # colored largest first
+    category_colors:
+      severity_band:
+        values:
+          LOW: category[1]
+          MEDIUM: category[2]
+          HIGH: category[3]
 
 queries:
 

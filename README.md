@@ -15,7 +15,7 @@ as interactive dashboards.
 
 Eight dashboards under `charts/`, served locally by `dct serve`:
 
-- **Fix analysis** (`1_fix_analysis.yml`) — where fixes come from: documented
+- **Fix analysis** (`fix_analysis.yml`) — where fixes come from: documented
   and committed fixes per release by origin, and AI-flagged commits by origin.
 - **Changelog** (`changelog.yml`) — the release-notes view: fixes per release,
   category mix, out-of-band releases, security fixes, contributors, and the

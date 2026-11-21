@@ -30,6 +30,22 @@ style:
   charts:
     min_height: 340
     max_height: 340
+    # every measure here moves day by day, and an unpinned series is colored
+    # by its rank (largest first): pinned, an estimator keeps its color as the
+    # cycle ages
+    category_colors:
+      estimator:
+        values:
+          "per 100 list messages": category[1]
+          "per bug report": category[2]
+          "per committed fix": category[3]
+      method:
+        values:
+          "blended (equal weight)": category[1]
+          "bug reports": category[2]
+          "committed fixes": category[3]
+          "committed fixes by origin": category[4]
+          "list messages": category[5]
 
 queries:
   next_wrap:
@@ -146,27 +162,25 @@ queries:
       ORDER BY 1, 2
 
   pace_history:
+    # one measure per column: a y list draws its series in the written order
+    # (a color column would draw the larger shipped bar first)
     notes: >
       Early committed fixes (at today's cycle age) vs the release's final
       shipped count, per cycle — the open cycle's early bar is the one
-      being projected.
+      being projected, and it has no shipped count yet.
+    # a release is labeled by its month ("Aug 26"), as text on purpose: the
+    # date itself would need truncating to a quarter and read "Q3 2026"
+    ignore: [WARN-DATE-AS-TEXT]
     sql: |
-      SELECT STRFTIME(release_dt, '%b %y') AS release, EPOCH(release_dt)::BIGINT AS release_seq, 'early committed (at this cycle age)' AS series, early_fix_cnt AS fixes
+      SELECT
+        STRFTIME(release_dt, '%b %y') AS release,
+        EPOCH(release_dt)::BIGINT AS release_seq,
+        early_fix_cnt AS early_committed,
+        distinct_fix_cnt AS shipped
       FROM {{ ref('dim_release') }}
-      WHERE NOT is_out_of_band AND NOT is_partial_window AND distinct_fix_cnt IS NOT NULL
-      UNION ALL
-      SELECT STRFTIME(release_dt, '%b %y') AS release, EPOCH(release_dt)::BIGINT AS release_seq, 'shipped in the release' AS series, distinct_fix_cnt
-      FROM {{ ref('dim_release') }}
-      WHERE NOT is_out_of_band AND NOT is_partial_window AND distinct_fix_cnt IS NOT NULL
-      UNION ALL
-      -- the open cycle: early pace so far, plus a zero 'shipped' row so
-      -- every release has two rows (the chart sort SUMS release_seq per release —
-      -- unequal row counts scramble the order)
-      SELECT STRFTIME(dr.release_dt, '%b %y') AS release, EPOCH(dr.release_dt)::BIGINT AS release_seq, ser.series, CASE WHEN ser.series LIKE 'early%' THEN dr.early_fix_cnt ELSE 0 END
-      FROM {{ ref('dim_release') }} AS dr
-      CROSS JOIN (SELECT UNNEST(['early committed (at this cycle age)', 'shipped in the release']) AS series) AS ser
-      WHERE dr.status = 'open'
-      ORDER BY 2, 3
+      WHERE NOT is_out_of_band AND NOT is_partial_window
+        AND (distinct_fix_cnt IS NOT NULL OR status = 'open')
+      ORDER BY 2
 
 charts:
   kpi_wrap:
@@ -232,8 +246,10 @@ charts:
     title: "Early committed fixes vs final shipped, per cycle"
     subtitle: "At today's cycle age; the rightmost early bar (the open cycle) is the highest ever observed"
     x: release
-    y: fixes
-    color: series
+    y: [early_committed, shipped]
+    field_labels:
+      early_committed: "early committed (at this cycle age)"
+      shipped: "shipped in the release"
     style: { stack: none, orientation: vertical }
 
   backtest:

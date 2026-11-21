@@ -1,11 +1,4 @@
 _schema_version: "0.6.0"  # written automatically by dct migrate
-# the origin, release_year, security_class and hardening_class colors are
-# pinned folder-wide in charts/meta.yml
-style:
-  charts:
-    min_height: 360
-    max_height: 360
-    bar: { stack: zero, orientation: vertical }
 title: "PostgreSQL Fix Analysis"
 # one column of default-size charts would hug the board to ~670px, too narrow
 # for the per-release support strips (dct hides a strip whose cells collide)
@@ -21,9 +14,21 @@ notes: >
   count included -- and fct_origin_activity_monthly_agg). The lists
   themselves are on the Email List Analysis face.
 
+# the origin, release_year, security_class and hardening_class colors are
+# pinned folder-wide in charts/meta.yml
+style:
+  charts:
+    min_height: 360
+    max_height: 360
+    bar: { stack: zero, orientation: vertical }
+
 queries:
 
   fix_count:
+    # a release is labeled by its month ("Aug 26"), as text on purpose: the
+    # date itself would need truncating to a quarter and read "Q3 2026".
+    # Every query that labels a release this way reuses the anchor
+    ignore: &release_label [WARN-DATE-AS-TEXT]
     sql: |
       SELECT
         STRFTIME(release_dt, '%b %y') AS release,
@@ -75,6 +80,7 @@ queries:
   fix_cve_pct:
     notes: The per-release CVE share (CVE-bearing fixes / total documented fixes), one row per release for the dual-axis line.
     formats: { cve_pct: percent_whole }
+    ignore: *release_label
     sql: |
       SELECT
         STRFTIME(release_dt, '%b %y') AS release,
@@ -124,6 +130,7 @@ queries:
   fix_hardening_pct:
     notes: The per-release security-hardening share (hardening fixes / total documented fixes), one row per release for the dual-axis line.
     formats: { hardening_pct: percent_whole }
+    ignore: *release_label
     sql: |
       SELECT
         STRFTIME(release_dt, '%b %y') AS release,
@@ -146,6 +153,7 @@ queries:
       security_fix_cnt (the CVE-bearing subset of fix_cnt, all origins) totals
       per release into the Security support strip below the axis.
     formats: { security_fix_cnt: integer, fix_cnt: integer, committed_fix_cnt: integer, rate: percent_whole }
+    ignore: *release_label
     sql: |
       SELECT
         STRFTIME(release_dt, '%b %y') AS release,
@@ -202,6 +210,7 @@ queries:
       origin's share AND its count, with the release total. Shipped releases
       only, like fix_origins_count, but without the commit columns that would
       crowd the hover.
+    ignore: *release_label
     sql: |
       SELECT
         STRFTIME(release_dt, '%b %y') AS release,
@@ -278,7 +287,7 @@ charts:
         y: cve_pct
         label: "CVE share"
         axis_y: { position: right, title: "CVE share" }
-        style: { marks: { line: { stroke: { color: "dbt-grays.11", width: 2 } } } }
+        style: &share_line { marks: { line: { stroke: { color: "dbt-grays.11", width: 2 } } } }
     # support strip (top to bottom): total fixes, fixes without a CVE, fixes
     # with one (per series), and the CVE share. The first authored entry sits at
     # the top. Total = aggregate: sum of the two series; cve_pct is constant per
@@ -288,7 +297,7 @@ charts:
       - { aggregate: sum, source: fix_cnt, label: "Total" }
       - { per_series: fix_cnt }
       - { aggregate: max, source: cve_pct, label: "CVE %" }
-    style:
+    style: &strip_below
       support_table: { position: bottom, font: { size: 8 } }
 
   fix_hardening_split:
@@ -310,13 +319,12 @@ charts:
         y: hardening_pct
         label: "hardening share"
         axis_y: { position: right, title: "hardening share" }
-        style: { marks: { line: { stroke: { color: "dbt-grays.11", width: 2 } } } }
+        style: *share_line
     support_table:
       - { aggregate: sum, source: fix_cnt, label: "Total" }
       - { per_series: fix_cnt }
       - { aggregate: max, source: hardening_pct, label: "Hardening %" }
-    style:
-      support_table: { position: bottom, font: { size: 8 } }
+    style: *strip_below
 
   fix_origin_counts:
     type: bar

@@ -1,9 +1,5 @@
 _schema_version: "0.10.0"  # written automatically by dct migrate
 # pgsql-bugs report volume and outcomes.
-#
-# The monthly volume chart is an area, not a bar: bars on a temporal axis
-# label every bar (60 monthly labels collide into mush), while line/area
-# charts get sparse auto time ticks. Categorical bar charts are unaffected.
 title: "PostgreSQL Bug Reports"
 notes: >
   What arrives on the pgsql-bugs mailing list and what happens to it:
@@ -20,6 +16,16 @@ style:
   charts:
     min_height: 340
     max_height: 340
+    # the two report kinds as the two blues on the monthly and weekly charts.
+    # An unpinned color column is ranked largest first across every chart that
+    # shares it, which would seat free-form reports past the single-series
+    # charts' values. Every average line is a labeled layer in the third
+    # swatch (&average_line)
+    category_colors:
+      series:
+        values:
+          "BUG # form reports": category[1]
+          "free-form reports": category[2]
 
 queries:
   monthly_reports:
@@ -57,7 +63,6 @@ queries:
       )
       SELECT
         report_month,
-        '6-month average' AS series,
         AVG(report_cnt) OVER (
           ORDER BY report_month ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING
         ) AS avg_reports
@@ -114,7 +119,6 @@ queries:
 
       SELECT
         report_week,
-        '3-week average' AS series,
         AVG(report_cnt) OVER (
           ORDER BY report_week ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
         ) AS avg_reports
@@ -123,18 +127,17 @@ queries:
       ORDER BY 1
 
   report_funnel:
-    # one row per stage in funnel order (stage_seq; templates/funnel draws the
-    # rows as they come). Each stage is a subset of the one above, bar the ~20
-    # acted-upon reports that never drew a reply. filed_share is each stage's
-    # fraction of the reports-filed total, step_share its fraction of the stage
-    # above (NULL on the first)
+    # one row per stage in funnel order (stage_seq; the funnel draws the rows
+    # as they come). Each stage is a subset of the one above, bar the ~20
+    # acted-upon reports that never drew a reply. step_share is each stage's
+    # fraction of the stage above (NULL on the first): the band labels print
+    # it, since the funnel's own band value is the drop, not the share kept
     notes: >
       The report-to-fix pipeline as a funnel, corpus-wide: every new pgsql-bugs
       thread (form + free-form, fct_threads), then those that drew at least one
       reply (message_cnt > 1), then those linked to a fix commit (is_acted_upon
       -- the thread cited by a Discussion: trailer or a form report named by a
-      Bug: # trailer). Each stage carries its share of the reports-filed total
-      and of the stage before it. A LOWER BOUND on the linked stage (exact links
+      Bug: # trailer). A LOWER BOUND on the linked stage (exact links
       only), and fresh reports are right-censored -- their fixes haven't landed yet. Deliberately
       stops at the fix commit: a further "shipped in a release" stage would
       miscount fixes already committed to an unreleased upcoming version as not
@@ -158,7 +161,6 @@ queries:
       SELECT
         stage,
         report_cnt,
-        report_cnt / FIRST(report_cnt) OVER (ORDER BY stage_seq) AS filed_share,
         report_cnt / LAG(report_cnt) OVER (ORDER BY stage_seq) AS step_share
       FROM stages
       ORDER BY stage_seq
@@ -198,40 +200,27 @@ queries:
       FROM monthly
       ORDER BY 1
 
-  seasonality_counts:
+  seasonality:
+    # one measure per column: a y list draws its series in the written order
+    # (a color column would draw the larger full-cycle bar first)
     notes: >
       Distinct backpatched fixes per release cycle, averaged by release quarter:
-      the fixed first-N-day window after the wrap vs the full cycle.
-    sql: |
-      WITH cyc AS (
-        SELECT STRFTIME(release_dt, '%b') AS release_month, QUARTER(release_dt) AS release_quarter,
-               first_window_fix_cnt, full_fix_cnt
-        FROM {{ ref('dim_release') }}
-        WHERE cycle_start_dt IS NOT NULL AND status = 'shipped'
-          AND NOT is_out_of_band AND NOT is_partial_window
-      )
-      SELECT release_month, release_quarter, 'first 20 days' AS series, ROUND(AVG(first_window_fix_cnt), 1) AS patches
-      FROM cyc
-      GROUP BY release_month, release_quarter
-      UNION ALL
-      SELECT release_month, release_quarter, 'full cycle' AS series, ROUND(AVG(full_fix_cnt), 1) AS patches
-      FROM cyc
-      GROUP BY release_month, release_quarter
-      ORDER BY release_quarter, series
-
-  seasonality_share:
-    notes: >
-      Front-loading by release quarter: the share of a cycle's backpatched fixes
-      that land in the first N days after the wrap.
+      the fixed first-N-day window after the wrap, the full cycle, and the
+      front-loading share (the part of a cycle's fixes that land in that
+      first window).
     formats: { early_share: percent }
     sql: |
-      SELECT STRFTIME(release_dt, '%b') AS release_month, QUARTER(release_dt) AS release_quarter,
-             ROUND(AVG(early_fix_share), 4) AS early_share
+      SELECT
+        STRFTIME(release_dt, '%b') AS release_month,
+        QUARTER(release_dt) AS release_quarter,
+        ROUND(AVG(first_window_fix_cnt), 1) AS first_20_days,
+        ROUND(AVG(full_fix_cnt), 1) AS full_cycle,
+        ROUND(AVG(early_fix_share), 4) AS early_share
       FROM {{ ref('dim_release') }}
       WHERE cycle_start_dt IS NOT NULL AND status = 'shipped'
         AND NOT is_out_of_band AND NOT is_partial_window
-      GROUP BY release_month, release_quarter
-      ORDER BY release_quarter
+      GROUP BY ALL
+      ORDER BY 2
 
   yearly_outcomes:
     notes: >
@@ -240,12 +229,12 @@ queries:
     sql: |
       SELECT
         CAST(YEAR(started_dt) AS VARCHAR) AS report_year,
-        action_outcome AS outcome,
-        COUNT(*) AS reports
+        COUNT(*) FILTER (WHERE is_acted_upon) AS linked_to_a_fix,
+        COUNT(*) FILTER (WHERE NOT is_acted_upon) AS not_linked
       FROM {{ ref('fct_threads') }}
       WHERE list_name = 'pgsql-bugs' AND is_new_thread
-      GROUP BY 1, 2
-      ORDER BY 1, 2
+      GROUP BY 1
+      ORDER BY 1
 
   fix_latency:
     notes: >
@@ -281,12 +270,12 @@ queries:
     sql: |
       SELECT
         thread_size_window,
-        action_outcome AS outcome,
-        COUNT(*) AS reports
+        COUNT(*) FILTER (WHERE is_acted_upon) AS linked_to_a_fix,
+        COUNT(*) FILTER (WHERE NOT is_acted_upon) AS not_linked
       FROM {{ ref('fct_threads') }}
       WHERE list_name = 'pgsql-bugs' AND is_new_thread
-      GROUP BY 1, 2
-      ORDER BY 1, 2
+      GROUP BY 1
+      ORDER BY 1
 
   most_discussed:
     notes: The 15 most-discussed bug reports in the corpus, form or free-form.
@@ -317,15 +306,19 @@ charts:
     x: report_month
     y: report_cnt
     color: series
-    # stacked, so the top edge is all reports and the trend line sits on the total
-    style: { stack: zero }
+    # stacked, so the top edge is all reports and the trend line sits on the
+    # total; quarter labels, where the default at this width is one a year
+    style:
+      stack: zero
+      axis_x: { labels: { time_unit: yearquarter } }
     height: 380
     layers:
       - type: line
         query: monthly_trend
         x: report_month
         y: avg_reports
-        color: series
+        label: "6-month average"
+        style: &average_line { marks: { line: { stroke: { color: "category[3]" } } } }
 
   weekly_reports:
     type: bar
@@ -342,23 +335,31 @@ charts:
         query: weekly_trend
         x: report_week
         y: avg_reports
-        color: series
+        label: "3-week average"
+        style: *average_line
 
   report_funnel:
-    type: custom
-    template: funnel
+    type: funnel
     query: report_funnel
     title: "From bug report to fix commit"
-    subtitle: "Corpus-wide; each stage shows its share of all reports filed, and each band the share of the stage above. Lower bound (exact links only); recent reports right-censored"
+    subtitle: "Corpus-wide; each stage shows its count and its share of all reports filed, and each band the share of the stage above. Lower bound (exact links only); recent reports right-censored"
     x: stage
     y: report_cnt
-    options:
-      share: filed_share
-      step_share: step_share
-      share_label: "of filed"
+    # centered bars are the funnel's shape, and every bar prints its number
+    warnings_ignore: [WARN-BAR-CENTERED-NO-BASELINE]
+    # a label template names the funnel's own values (value, percent_of_first)
+    # or a query column, read on a band from the later stage's row; it takes
+    # no arithmetic
     style:
       min_height: 300
       max_height: 300
+      marks:
+        bar:
+          labels:
+            template: "{{ value | format(',d') }} ({{ percent_of_first | format('.0%') }} of filed)"
+          ribbons:
+            labels:
+              template: "{{ step_share | format('.0%') }} of the stage above"
 
   monthly_acted:
     type: bar
@@ -394,9 +395,8 @@ charts:
           position: right
           title: "acted upon (%)"
           scale: { domain: [0, 0.5] }
-        # same ink as the 6-month average on "Bug reports per month": the
-        # theme's third category slot, solid, default width
-        style: { marks: { line: { stroke: { color: "category[3]" } } } }
+        # same ink as the averages on the two charts above
+        style: *average_line
     # support strip (top to bottom): reports filed, reports acted upon, the
     # acted-upon share and its 6-month average. One row per month, so each
     # entry reads its column's raw value in the column's query format
@@ -405,23 +405,25 @@ charts:
       - { source: acted_cnt, label: "Acted upon" }
       - { source: acted_share, label: "Acted upon %" }
       - { source: acted_avg_6m, label: "6-month avg %" }
+    # quarter labels: the strip prints one cell per axis label, and the
+    # default at this width is one label a year
     style:
+      axis_x: { labels: { time_unit: yearquarter, overlap: { skip: false } } }
       support_table: { position: bottom, font: { size: 8 } }
 
   seasonality_counts:
     type: bar
-    query: seasonality_counts
+    query: seasonality
     title: "Fix submission by release quarter: first 20 days vs full cycle"
     subtitle: "Avg distinct backpatched fixes per cycle — full-cycle totals are ~flat; the early window is not"
     x: release_month
-    y: patches
-    color: series
+    y: [first_20_days, full_cycle]
     style: { stack: none, orientation: vertical }
     height: 320
 
   seasonality_share:
     type: bar
-    query: seasonality_share
+    query: seasonality
     title: "Front-loading by release quarter"
     subtitle: "Share of the cycle's fixes committed in the first 20 days — Feb/May front-load, Aug/Nov back-load"
     x: release_month
@@ -435,8 +437,7 @@ charts:
     title: "Report outcomes per year"
     subtitle: "All bug reports (form + free-form); roughly one in four ends up linked to a fix commit"
     x: report_year
-    y: reports
-    color: outcome
+    y: [linked_to_a_fix, not_linked]
 
   fix_latency:
     type: bar
@@ -462,8 +463,7 @@ charts:
     title: "Discussion volume by outcome"
     subtitle: "All bug reports; reports that get fixed draw longer threads"
     x: thread_size_window
-    y: reports
-    color: outcome
+    y: [linked_to_a_fix, not_linked]
     style: { stack: none }
 
   most_discussed:

@@ -336,22 +336,28 @@ change.
 
 ### Dashboards (`charts/`) and dbt charts
 The visualization layer is [dbt charts](https://docs.dbtcharts.com/)
-(**`dbt-charts` 0.11.1**, CLI **`dct`**, project config `dbt_charts.yml`
+(**`dbt-charts` 0.12.0**, CLI **`dct`**, project config `dbt_charts.yml`
 beside `dbt_project.yml`). Every face is plain SQL (no MetricFlow) against
 the read-only `warehouse` DuckDB source. Rendered copies land in `out/`
 (gitignored; regenerate with `dct render`). `charts/meta.yml` holds the
 folder defaults every board inherits: `source: warehouse` (so no query
-names its source), the 13-swatch palette, and the color pins of the columns
-that mean the same thing on every board (`category`, `origin`,
-`release_year`, `security_class`, `hardening_class`). A board's own keys
-override it, and its own `category_colors` columns sit beside the
-folder's. A board that draws only some of a folder-pinned column's values
-warns WARN-CATEGORY-COLOR-PIN-UNSEEN: `email_list_analysis` draws three of
-the four `origin` values ("embargoed security" cites no thread). It is a
-board-level warning that neither a chart's `warnings_ignore` nor
-`meta.yml`'s `lint: ignore:` suppresses, so it stays. The boards:
+names its source), the 13-swatch palette, outlier-bar tearing switched off
+(`bar.outliers.median_multiplier: none`: a bar many times its neighbours is
+the finding here, so it is drawn at its true height), and the color pins of
+the columns that mean the same thing on every board (`category`, `origin`,
+`list_name`, `release_year`, `security_class`, `hardening_class`). A board's
+own keys override it, and its own `category_colors` columns sit beside the
+folder's. Two board-level warnings follow from folder-wide pins. A board
+that colors by none of a pinned column's charts warns
+WARN-CATEGORY-COLOR-PIN-ORPHAN, once per unused column on every board, so
+`dbt_charts.yml` ignores that code project-wide (`warnings: ignore:`). A
+board that draws only some of a pinned column's values warns
+WARN-CATEGORY-COLOR-PIN-UNSEEN: `email_list_analysis` draws three of the
+four `origin` values ("embargoed security" cites no thread). That one
+stays: ignoring it project-wide would also hide a misspelled pin. The
+boards:
 
-- `1_fix_analysis.yml` (the leading `1_` orders it first in `dct serve`) —
+- `fix_analysis.yml` —
   source attribution: documented fixes per release by origin (counts and
   share), committed fix commits per release by origin with the next
   release's so-far bar, and AI-flagged master commits by origin — the
@@ -369,7 +375,11 @@ board-level warning that neither a chart's `warnings_ignore` nor
   commits by hour of day.
 - `bug_reports.yml` — the pgsql-bugs view: monthly report volume with a
   6-month average, weekly volume with a 3-week average, the report-to-fix
-  funnel, acted-upon share, fix front-loading by release quarter (first 20 days vs the full
+  funnel (dct's `type: funnel`: each bar prints its count and its share
+  of the first stage, each band the share of the stage above -- a label
+  template takes no arithmetic and the funnel's own band value is the drop,
+  so the kept share is a query column the template names),
+  acted-upon share, fix front-loading by release quarter (first 20 days vs the full
   cycle), outcome and latency breakdowns by year, discussion volume by
   outcome, and the most-discussed reports table.
 - `projected_fixes.yml` — the forward-looking view of the next scheduled
@@ -388,21 +398,22 @@ board-level warning that neither a chart's `warnings_ignore` nor
   how a fix's size and severity relate to its timeline and reach.
 - `article_llms_postgres.yml` — the write-up "AI, LLMs, and the Pace of
   Postgres Bug Fixing" as a board: the prose inline, every figure the live
-  chart it was taken from on the other boards. The prose quotes its settled
+  chart it was taken from, imported from its board
+  (`monthly_acted: bug_reports.charts.monthly_acted`), so a change to a
+  source chart reaches the article. An imported chart brings its queries
+  but takes the IMPORTING board's style and pins, and reads its variables
+  there (the article imports git_activity's file-class dropdown and hides
+  the variable strip). A file reference must begin with a letter or an
+  underscore, so a board another board imports from cannot carry a numeric
+  prefix (`1_fix_analysis.charts.x` is read as a malformed chart, not a
+  reference). The prose quotes its settled
   figures live from the `facts_*` queries, each read as of the hidden
   `article_as_of` variable (the day the text was written), so a later
   release or month never slides into a sentence; sentences about "now" (a
   partial month or quarter, "I write this as of ...") stay literal.
 
-`templates/` holds the project's `type: custom` chart templates
-(`templates/<name>.svg.j2`, named by a chart's `template:`): `funnel` draws
-`bug_reports`' report-to-fix funnel. A template reads its colors and fonts
-from the board's `style` (`style.font.color`, the secondary ink
-`style.fonts.secondary.color`), so it follows every theme; keep the math in
-the query and pass computed columns in through `options:`. `dct migrate`
-rewrites boards, never templates, so a style rename in a dct upgrade has to
-be applied to `templates/` by hand (an undefined name fails the chart with
-ERR-CUSTOM-RENDER).
+`dct serve` lists the boards in file-name order (`index` and `overview`
+first), and no key reorders them.
 
 dct mechanics and quirks that shape the boards:
 
@@ -420,7 +431,10 @@ dct mechanics and quirks that shape the boards:
   a dct upgrade. `dct migrate` can only rewrite block-style YAML: a key it
   must change inside a flow mapping (`style: { marks: { ... } }`) fails that
   board with "only block-style mappings are supported" -- respell that key by
-  hand, or expand the mapping to block style and rerun. The dct agent skill
+  hand, or expand the mapping to block style and rerun. It never edits a key
+  reached through a YAML anchor or alias either (the boards share repeated
+  style blocks that way: `&trend_line`, `&average_line`, `&quarter_labels`,
+  `&file_classes`); write that value out in full, then rerun. The dct agent skill
   is the single versionless `.claude/skills/dct/` (gitignored here), written
   by `dct init skills claude`, which also removes retired skills; it points
   agents at `dct skills chart` for the current field reference.
@@ -431,16 +445,27 @@ dct mechanics and quirks that shape the boards:
   pre-summed column when you want the group total). A single-series
   HORIZONTAL bar defaults to value-descending order (`projected_fixes`
   `estimates` keeps its `sort:` for that reason) and keeps it with a
-  `support_table` attached. A stacked bar orders its series, and so its
-  legend, by series total; `style.stack_order: data` (query order) or
-  `alphabetical` changes that. `1_fix_analysis`' and the article's
-  `fix_counts` (color 1:1 with x, one year per bar) set `data`, which lists
-  the years newest first; `style.legend.values` does not reorder that
-  legend. Line and area legends and end labels order by each series' last
-  value.
-  `style.legend.values` orders AND filters: on a chart with `layers:` it
-  must also list each layer's `label`, or that entry drops out of the legend
-  (`changelog`'s `security` chart lists its two trend lines). The
+  `support_table` attached.
+- **An unpinned `color:` column is colored AND ordered largest first** on
+  every chart type, and a column two or more charts color by is ranked once
+  for the whole board. So a series' color follows its size, not the query's
+  row order, and can move when the data does: pin a column whose colors must
+  hold still or carry meaning (`projected_fixes` pins `estimator` and
+  `method`, whose ranks move daily; `fix_impact` pins `severity_band` in
+  severity order). A stacked bar's `style.stack_order: data` (query order)
+  or `alphabetical` reorders its stack and legend (`fix_analysis`' and the
+  article's `fix_counts`, color 1:1 with x, set `data`, which lists the years
+  newest first), but GROUPED bars always draw the larger series first and no
+  style key changes that. **Two measures side by side are therefore a wide
+  query and a `y: [a, b]` list**, which draws in the written order from the
+  first two swatches (`seasonality_counts`, `yearly_outcomes`, `thread_size`,
+  `cycle_pace`, `pace_history`); the series label is the prettified column
+  name or a `field_labels` entry, which is NOT interpolated, and such a
+  chart shows no value-axis title unless `y_label` gives one.
+  `style.key.legend.values` orders AND filters the LEGEND only (never the
+  bars): on a chart with `layers:` it must also list each layer's `label`,
+  or that entry drops out of the legend (`changelog`'s `security` chart
+  lists its two trend lines). The
   list-traffic charts draw the partial current period as the last point of
   the main series (the subtitle says so), and their end labels print that
   partial value before the series name.
@@ -450,8 +475,10 @@ dct mechanics and quirks that shape the boards:
   four mixed boards keep `stack:` inline; the bar block does not reach area
   charts) and
   `bar.orientation` (hoist a board-wide orientation there and drop the
-  per-chart `orientation:` where every bar shares it, as `1_fix_analysis` and
-  `fix_impact` do; boards that MIX bar orientations keep it inline).
+  per-chart `orientation:` where every bar shares it, as `fix_analysis` and
+  `fix_impact` do; boards that MIX bar orientations keep it inline). A
+  legend order every bar chart on a board shares goes there too
+  (`fix_impact`'s `bar.key.legend.values: [LOW, MEDIUM, HIGH]`).
 - **Share (100%-stacked) charts feed COUNTS through `stack: normalize` with
   no `axis_y` format:** the axis is labeled in percent anyway and the hover
   shows share, count and total; an authored percent axis format
@@ -470,14 +497,17 @@ dct mechanics and quirks that shape the boards:
   **`support_table:`** (a per-x strip of extra columns on a bar/line/area
   chart) defaults to ABOVE the plot, touching the subtitle; use
   `style.support_table: { position: bottom }` to sit it under the axis (the
-  gap auto-sizes to rotated x labels). Cells are compacted like the value
-  axis (`24k`), and a percent row prints its `%` on the first cell only. A
+  gap auto-sizes to rotated x labels). A row prints bare numbers on one
+  decimal grid and names its unit in the row label (`lines added, K`; a
+  percent row prints no `%`, so its label carries it). A
   strip whose cells don't fit their x bands is HIDDEN, not drawn cramped
-  (WARN-SUPPORT-TABLE-CELL-OVERFLOW): widen the board (`1_fix_analysis` sets
+  (WARN-SUPPORT-TABLE-CELL-OVERFLOW): widen the board (`fix_analysis` sets
   `width: 1200`, since a column of default-size charts would hug it to
-  ~670px) or shrink the strip font (`churn_by_quarter`). On a date axis the
-  strip keeps one cell per axis LABEL, so a quarterly-labeled monthly chart
-  (`monthly_acted`) prints every third month and can drop the latest.
+  ~670px) or shrink the strip font (`churn_by_quarter` uses 7, which also
+  fits the 1100px article board that imports it). On a date axis the strip
+  keeps one cell per axis LABEL, and a long monthly axis is labeled once a
+  year by default: `monthly_acted` pins quarter labels (below) so its strip
+  prints one cell a quarter.
 - **Dual-axis charts** (a count with its share on a right-axis `layers:`
   line) carry `warnings_ignore: [WARN-DUAL-AXIS-COMPETING-SCALES]`: the share
   is the count's own ratio, both axes are titled, and most print the exact
@@ -491,9 +521,10 @@ dct mechanics and quirks that shape the boards:
   on `bug_reports`) stays on its board, because pinning a column also moves
   that column's UNPINNED values past the pinned swatches on every board, and
   one column cannot pin two values to the same swatch
-  (ERR-CATEGORY-COLOR-PIN-DUPLICATE). That is why the article's copy of
-  "Bug reports per month" draws its unpinned report kinds orange and red:
-  the article's `series` pins hold the first four swatches. Give a chart's
+  (ERR-CATEGORY-COLOR-PIN-DUPLICATE). That is why the article's import of
+  "Bug reports per month" draws its report kinds orange and red where
+  `bug_reports` pins them to the two blues: the article's own `series` pins
+  hold the first four swatches. Give a chart's
   series column a specific name when it needs its own pins. The 13-category
   fix taxonomy extends `style.charts.color.categorical.palette` with three
   derived variants (`category[n].light` / `.deep`) in `charts/meta.yml`: dct
@@ -516,15 +547,33 @@ dct mechanics and quirks that shape the boards:
 - Layer labels are appended to the y-axis title; keep them short or a chart
   can collapse to a sliver.
 - **A bar over more than 60 month/quarter/year buckets switches to a
-  continuous time x** labeled by quarter and year; its line layers sit on
-  the bar centers. WARN-TOO-MANY-X-CATEGORIES still fires there, so those
-  charts (`monthly_reports`, `monthly_acted`) ignore it.
+  continuous time x**; its line layers sit on the bar centers.
+  WARN-TOO-MANY-X-CATEGORIES still fires there, so those charts
+  (`monthly_reports`, `monthly_acted`) ignore it. **A time axis labels as
+  coarsely as its width asks, usually one label a year.** Lines and areas
+  keep that; a bar chart read bar by bar pins the vocabulary with
+  `style.axis_x.labels.time_unit: yearquarter`, plus
+  `overlap: { skip: false }` where the labels are still thinned (quarterly
+  bars, and any chart with a support strip): `monthly_reports`,
+  `monthly_acted`, `quarterly_distinct`, `trunk_churn_by_subsystem`.
+- **A big value axis compacts to one tier** (`1.8 / 2 / 2.2M`) and the
+  end labels follow it at two digits, which blurs series a few percent
+  apart, and an SI format alias (`.3~s`) does not change that:
+  `codebase_size` states `integer` to print whole line counts.
+- **A release or cycle on the x axis is a text label** (`STRFTIME(release_dt,
+  '%b %y')` with an `EPOCH` sort column), which warns WARN-DATE-AS-TEXT, so
+  each such query carries `ignore: [WARN-DATE-AS-TEXT]`.
+  The label is a choice: it names a release by its month ("Aug 26"), as
+  the prose does, and carries the open release's "(so far)". The date
+  itself works only truncated to a grain: `DATE_TRUNC('quarter',
+  release_dt)` groups and labels every bar (`Q3 2026`) with no sort column,
+  while the raw release day has no calendar grain (year labels, and grouped
+  series paint on top of each other: WARN-BAR-GROUPED-SERIES-COINCIDE).
 - **A figure in a title, subtitle or `text:` is a live query value, never a
   typed number:** `{{ queries.<name>.one.<col> | format('.0%') }}` (a
   one-row query; `.rows` for several), so the sentence and the chart beside
-  it can't disagree. A layer's `label:` is NOT interpolated (it prints the
-  braces), so a layer label names no figure ("trend excluding latest
-  release", "power-law fit"); put the figure in the subtitle. A query
+  it can't disagree. A layer's `label:` interpolates the same way; a
+  `field_labels` entry does not (it prints the braces). A query
   variable in DuckDB SQL is a bound parameter: cast it with
   `CAST('{{ var }}' AS DATE)`, never `DATE '{{ var }}'`.
 - **A column's format lives once, on its query** (`formats: { col: name }`,
@@ -537,6 +586,11 @@ dct mechanics and quirks that shape the boards:
   warns (WARN-RESTATED-FORMAT).
 - Table cell links open in a new tab with `link: { url: ..., open: new_tab }`
   (the AI-involvement tables on `git_activity` and `email_list_analysis`).
+  A link reads as one only with a conditional rule: a column font's
+  `decoration` never reaches a cell, so an always-on `conditional: -
+  default: true` rule carries the underline. A table sizes its own rows and
+  scrolls its pages inside the tile (20 rows a page), so no row height or
+  page size is pinned.
 - Multi-series `y: [a, b]` with `color:` draws one series per measure x
   category, named "<category> - <measure>"; the list-traffic charts use it
   instead of unpivoting in SQL. dct reads an unlabeled column name as a
