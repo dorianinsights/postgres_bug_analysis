@@ -8,7 +8,7 @@ WITH extracted AS (
 name_lists AS (
   SELECT
     item_ord,
-    LIST_TRANSFORM(STRING_SPLIT(credit_blob, ','), part -> TRIM(part)) AS name_list
+    LIST_TRANSFORM(STRING_SPLIT(credit_blob, ','), LAMBDA part: TRIM(part)) AS name_list
   FROM extracted
   WHERE credit_blob != ''
 ),
@@ -19,7 +19,7 @@ valid_lists AS (
     item_ord,
     name_list
   FROM name_lists
-  WHERE LEN(LIST_FILTER(name_list, part -> LENGTH(part) > 40 OR REGEXP_MATCHES(part, '\d'))) = 0
+  WHERE LEN(LIST_FILTER(name_list, LAMBDA part: LENGTH(part) > 40 OR REGEXP_MATCHES(part, '\d'))) = 0
 ),
 
 unnested AS (

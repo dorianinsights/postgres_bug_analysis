@@ -601,6 +601,11 @@ dct mechanics and quirks that shape the boards:
   `style.charts.hover_emphasis.visible: false`.
 
 ## Operational gotchas
+- **The warehouse keeps the storage format it was created with.** DuckDB 2
+  rebuilds an existing `transform.duckdb` in place and leaves it readable by
+  1.x tools, but a file it creates from scratch (a fresh clone's first build)
+  cannot be opened by a 1.x CLI or editor extension: those need DuckDB 2 as
+  well.
 - **DuckDB is single-writer.** `transform.duckdb` (at the repo root) may be held open by
   an interactive session (the user's VS Code data-browsing extension, the
   `duckdb` CLI); a `dbt build` (read-write) then fails with a lock error. Close
@@ -650,7 +655,11 @@ dct mechanics and quirks that shape the boards:
   statement (incl. a scalar subquery) references more than one table; reserved
   words (`out`, `map`, `year`, `month`, `quarter`) can't be bare aliases/columns.
   DuckDB itself (not sqlfluff) rejects `GROUP BY ALL` combined with `QUALIFY`
-  ("not supported yet"): enumerate the columns there.
+  ("not supported yet"), and combined with an `UNNEST` over aggregates in the
+  select list ("Cannot group on an UNNEST": `int_branch_week_heads`):
+  enumerate the columns there. A list lambda is `LAMBDA x: expr` (upper case
+  for sqlfluff's keyword rule); the `x -> expr` arrow is disabled in DuckDB 2
+  and fails the model or test that uses it.
   **Lateral column aliases** (reusing a SELECT alias in a later expression,
   a `WHERE`, or a window's `PARTITION BY`) are used throughout, but a bare
   name that also exists as a column of any table in the FROM resolves to the

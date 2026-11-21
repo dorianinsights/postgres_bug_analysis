@@ -27,7 +27,8 @@ weeks AS (
   FROM branch_commits AS bcm
   LEFT OUTER JOIN {{ ref('int_versions') }} AS gav
     ON bcm.branch = gav.stable_branch AND gav.is_major_release
-  GROUP BY ALL
+  -- explicit: GROUP BY ALL would group on the UNNEST of the aggregates too
+  GROUP BY bcm.branch
 ),
 
 -- on a linear branch each commit is the head from the moment it lands until

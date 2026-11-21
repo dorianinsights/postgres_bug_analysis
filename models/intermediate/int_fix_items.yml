@@ -26,7 +26,7 @@ models:
             expression: >-
               LEN(cves) >= 1
               AND cves = LIST_SORT(LIST_DISTINCT(cves))
-              AND LEN(LIST_FILTER(cves, cve -> NOT REGEXP_MATCHES(cve, '^CVE-\d{4}-\d+$'))) = 0
+              AND LEN(LIST_FILTER(cves, LAMBDA cve: NOT REGEXP_MATCHES(cve, '^CVE-\d{4}-\d+$'))) = 0
       - dbt_utils.expression_is_true:
           config:
             where: "hash_set IS NOT NULL"
@@ -34,7 +34,7 @@ models:
             expression: >-
               LEN(hash_set) >= 1
               AND hash_set = LIST_SORT(LIST_DISTINCT(hash_set))
-              AND LEN(LIST_FILTER(hash_set, hsh -> NOT REGEXP_MATCHES(hsh, '^[0-9a-f]+$'))) = 0
+              AND LEN(LIST_FILTER(hash_set, LAMBDA hsh: NOT REGEXP_MATCHES(hsh, '^[0-9a-f]+$'))) = 0
     columns:
       - name: item_ord
         tests:

@@ -34,7 +34,7 @@ SELECT
       LIST_DISTINCT(
         LIST_TRANSFORM(
           REGEXP_EXTRACT_ALL(body, '[Bb]ug:? #(\d+)', 1),
-          num -> num::INTEGER
+          LAMBDA num: num::INTEGER
         )
       )
     ),
@@ -48,7 +48,7 @@ SELECT
         LIST_TRANSFORM(
           REGEXP_EXTRACT_ALL(body, 'postgr\.es/m/([^\s>,)\]]+)', 1)
           || REGEXP_EXTRACT_ALL(body, 'postgresql\.org/message-id/(?:flat/)?([^\s>,)\]]+)', 1),
-          raw_ref -> CASE
+          LAMBDA raw_ref: CASE
             WHEN REGEXP_MATCHES(REGEXP_REPLACE(raw_ref, '%[0-9A-Fa-f]{2}', '', 'g'), '%') THEN raw_ref
             ELSE URL_DECODE(raw_ref)
           END

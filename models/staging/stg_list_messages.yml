@@ -20,7 +20,7 @@ models:
           config:
             where: "reference_ids IS NOT NULL"
           arguments:
-            expression: "LEN(reference_ids) >= 1 AND LEN(LIST_FILTER(reference_ids, ref -> ref = '')) = 0"
+            expression: "LEN(reference_ids) >= 1 AND LEN(LIST_FILTER(reference_ids, LAMBDA ref: ref = '')) = 0"
       # a bug tag only ever comes from pgsql-bugs, and a bug root carries one
       - dbt_utils.expression_is_true:
           arguments:

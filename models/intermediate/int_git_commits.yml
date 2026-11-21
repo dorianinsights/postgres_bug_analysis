@@ -29,7 +29,7 @@ models:
             expression: >-
               LEN(bug_refs) >= 1
               AND bug_refs = LIST_SORT(LIST_DISTINCT(bug_refs))
-              AND LEN(LIST_FILTER(bug_refs, num -> num < 1)) = 0
+              AND LEN(LIST_FILTER(bug_refs, LAMBDA num: num < 1)) = 0
       - dbt_utils.expression_is_true:
           config:
             where: "discussion_refs IS NOT NULL"
@@ -37,7 +37,7 @@ models:
             expression: >-
               LEN(discussion_refs) >= 1
               AND discussion_refs = LIST_SORT(LIST_DISTINCT(discussion_refs))
-              AND LEN(LIST_FILTER(discussion_refs, msg -> msg = '' OR msg LIKE '%<%' OR msg LIKE '%>%')) = 0
+              AND LEN(LIST_FILTER(discussion_refs, LAMBDA msg: msg = '' OR msg LIKE '%<%' OR msg LIKE '%>%')) = 0
     columns:
       - name: branch
         tests: [not_null]
