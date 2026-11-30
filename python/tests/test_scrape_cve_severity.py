@@ -60,6 +60,21 @@ def test_missing_score_and_vector_yield_empty_strings() -> None:
     assert row["cvss_vector"] == ""
 
 
+def _row(cve_id: str, score: str) -> scs.CveRow:
+    return {"cve_id": cve_id, "component": "core server", "cvss_base_score": score, "cvss_vector": ""}
+
+
+def test_merge_keeps_rows_the_page_no_longer_lists() -> None:
+    previous = [_row("CVE-2022-1552", "8.8"), _row("CVE-2024-0001", "5.0")]
+    listed = [_row("CVE-2025-0002", "7.5"), _row("CVE-2024-0001", "6.1")]
+    merged = scs.merge_rows(previous, listed)
+    assert [(r["cve_id"], r["cvss_base_score"]) for r in merged] == [
+        ("CVE-2022-1552", "8.8"),  # dropped from the page: kept
+        ("CVE-2024-0001", "6.1"),  # still listed: the page's value wins
+        ("CVE-2025-0002", "7.5"),
+    ]
+
+
 def test_no_tables_raises_runtimeerror() -> None:
     with pytest.raises(RuntimeError, match="no tables"):
         scs.parse_rows("<html><body>the layout changed</body></html>")

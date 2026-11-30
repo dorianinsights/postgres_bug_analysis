@@ -144,7 +144,10 @@ same directory.
   `cve_severity.csv` (one row per published PostgreSQL CVE, from
   `pg-cve-scrape` off postgresql.org/support/security: CVSS v3 base score +
   vector + component; the NONE/LOW/MEDIUM/HIGH/CRITICAL band is derived
-  downstream) and the three LLM label caches (`fix_content_categories.csv`,
+  downstream). The page lists only the supported majors' CVEs, so the
+  scrape merges into the file: a CVE the page drops when its major reaches
+  end of life keeps its row, and only CVEs retired before the first scrape
+  have none. Beside it sit the three LLM label caches (`fix_content_categories.csv`,
   `commit_ai_involvement.csv`, `thread_ai_involvement.csv` — each both the
   fresh-build fallback and the committed export of its classify-once model).
 - `data/derived/` holds the CSV **audit exports** of the mart tables, written

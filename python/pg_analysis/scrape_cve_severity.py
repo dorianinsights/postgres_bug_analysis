@@ -14,15 +14,18 @@ Writes one raw dataset:
 
 Raw data only — the NONE/LOW/MEDIUM/HIGH/CRITICAL band is DERIVED from the
 base score in the transform (stg_cve_severity), not here. The page lists
-CVEs only for currently-supported majors, so CVEs from long-EOL majors in
-the corpus (e.g. the 2012/2017 ids) legitimately have no row; the
-downstream join left-joins and records the gap. Re-running overwrites the
-file (the source page is canonical). Takes no arguments.
+CVEs only for currently-supported majors and drops a major's CVEs when it
+reaches end of life, so a re-run merges: every CVE the page lists is
+written as listed, and a CVE already in the file that the page no longer
+lists keeps its row. CVEs whose majors were retired before the first
+scrape (e.g. the 2012/2017 ids) have no row; the downstream join
+left-joins and records the gap. Takes no arguments.
 """
 
 import csv
 import re
 import sys
+from pathlib import Path
 from typing import TypedDict
 
 import requests
@@ -96,20 +99,47 @@ def parse_rows(html: str) -> list[CveRow]:
     return rows
 
 
+def merge_rows(previous: list[CveRow], listed: list[CveRow]) -> list[CveRow]:
+    """The page's rows, plus every previous row the page no longer lists, by cve_id."""
+    merged = {row["cve_id"]: row for row in previous}
+    merged.update((row["cve_id"], row) for row in listed)
+    return sorted(merged.values(), key=lambda r: r["cve_id"])
+
+
+def _read_previous(path: Path) -> list[CveRow]:
+    if not path.exists():
+        return []
+    with open(path, newline="") as f:
+        return [
+            {
+                "cve_id": r["cve_id"],
+                "component": r["component"],
+                "cvss_base_score": r["cvss_base_score"],
+                "cvss_vector": r["cvss_vector"],
+            }
+            for r in csv.DictReader(f)
+        ]
+
+
 def main() -> None:
     DATA_RAW.mkdir(parents=True, exist_ok=True)
     html = requests.get(SECURITY_URL, timeout=30).text
-    rows = parse_rows(html)
-    if not rows:
+    listed = parse_rows(html)
+    if not listed:
         print("no CVE rows parsed — aborting without overwriting", file=sys.stderr)
         raise SystemExit(1)
 
+    out = DATA_RAW / "cve_severity.csv"
+    rows = merge_rows(_read_previous(out), listed)
     scored = sum(1 for r in rows if r["cvss_base_score"])
-    with open(DATA_RAW / "cve_severity.csv", "w", newline="") as f:
+    with open(out, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["cve_id", "component", "cvss_base_score", "cvss_vector"])
         writer.writeheader()
-        writer.writerows(sorted(rows, key=lambda r: r["cve_id"]))
-    print(f"Wrote {len(rows)} CVEs ({scored} with a base score) -> {DATA_RAW}/cve_severity.csv")
+        writer.writerows(rows)
+    print(
+        f"Wrote {len(rows)} CVEs ({scored} with a base score; {len(rows) - len(listed)} "
+        f"no longer listed, kept) -> {out}"
+    )
 
 
 if __name__ == "__main__":
