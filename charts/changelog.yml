@@ -379,7 +379,7 @@ charts:
   security:
     type: bar
     query: security_by_release
-    title: "The security hockey stick"
+    title: "Security fixes per release"
     subtitle: "CVE-bearing fixes per scheduled release, by CVSS v3 severity band"
     x: release_dt
     y: fix_cnt

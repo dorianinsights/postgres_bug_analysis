@@ -369,8 +369,8 @@ catches a misspelled pin. The boards:
   release's so-far bar, and AI-flagged master commits by origin — the
   grounding for report-volume -> fix-volume projections.
 - `changelog.yml` — the release-notes view: fixes per release by branch,
-  category mix (absolute + 100%), out-of-band releases, the security hockey
-  stick, contributors first-time-vs-returning, the next-release projection
+  category mix (absolute + 100%), out-of-band releases, security fixes per release by CVSS
+  band, contributors first-time-vs-returning, the next-release projection
   scenarios with their assumptions, and a table of every release.
 - `git_activity.yml` — the commit-level view: quarterly distinct backpatched
   fixes, per-branch and per-version series, codebase size over time by major
@@ -484,6 +484,14 @@ dct mechanics and quirks that shape the boards:
   queries that read it. `dct render <board> --format text --output -` prints
   each chart's formatted KPI values, value ranges and render warnings: a
   quick check of a board without rendering a picture.
+- **A workaround for an open dct bug carries a `WORKAROUND dbt-charts#<n>`
+  comment** at the code it bends (the issue, the dct version it was still
+  open in, and what to undo once it is fixed): `fix_impact`'s rounded fit
+  (#154), `bug_reports`' funnel `step_share` (#132), and the hook and
+  pre-commit `--warehouse` (#172). On every dct upgrade, run
+  `grep -rn 'WORKAROUND dbt-charts#' charts .pre-commit-config.yaml .claude/hooks`,
+  check each issue, and remove the workarounds whose bug is fixed. A new
+  workaround gets the same comment.
 - Boards carry an informational `_schema_version` stamp written by
   `dct migrate`; never edit it by hand, and rerun `dct migrate charts/` after
   a dct upgrade. `dct migrate` can only rewrite block-style YAML: a key it
@@ -657,6 +665,10 @@ dct mechanics and quirks that shape the boards:
   makes the cell read as a link before hover. A table sizes its own rows and
   scrolls its pages inside the tile (20 rows a page), so no row height or
   page size is pinned.
+- **A scatter's line layer prints its hover value raw**, ignoring the
+  query's `formats:` unless some format on the chart has a prefix or suffix
+  (dbt-labs/dbt-charts#154; a line chart's layers format correctly), so
+  `size_latency_trend` rounds its fitted days in SQL.
 - Multi-series `y: [a, b]` with `color:` draws one series per measure x
   category, named "<category> - <measure>"; the list-traffic charts use it
   instead of unpivoting in SQL. dct reads an unlabeled column name as a

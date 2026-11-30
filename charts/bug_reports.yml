@@ -141,10 +141,13 @@ queries:
 
   report_funnel:
     # one row per stage in funnel order (stage_seq; the funnel draws the rows
-    # as they come). Each stage is a subset of the one above, bar the ~20
+    # as they come). Each stage is a subset of the one above, bar the few
     # acted-upon reports that never drew a reply. step_share is each stage's
     # fraction of the stage above (NULL on the first): the band labels print
-    # it, since the funnel's own band value is the drop, not the share kept
+    # it. WORKAROUND dbt-charts#132 (open as of dct 0.13.0): the funnel's own
+    # band value is the drop, not the share kept, and has no named share. On
+    # a dct upgrade, check #132: once the funnel names the kept share, drop
+    # step_share and name that in the ribbon label template instead
     notes: >
       The report-to-fix pipeline as a funnel over the reports filed in the
       chosen dates: every new pgsql-bugs
@@ -230,7 +233,7 @@ queries:
       SELECT
         STRFTIME(release_dt, '%b') AS release_month,
         QUARTER(release_dt) AS release_quarter,
-        ROUND(AVG(first_window_fix_cnt), 1) AS first_20_days,
+        ROUND(AVG(first_window_fix_cnt), 1) AS early_window,
         ROUND(AVG(full_fix_cnt), 1) AS full_cycle,
         ROUND(AVG(early_fix_share), 4) AS early_share
       FROM {{ ref('dim_release') }}
@@ -239,6 +242,46 @@ queries:
         AND {{ filter_date_range('release_dt', dates) }}
       GROUP BY ALL
       ORDER BY 2
+
+  season_window:
+    notes: >
+      The length of the seasonality charts' fixed early window (dim_release
+      carries the var), and the release months whose cycles front-load the
+      most and the least, for the two charts' titles and subtitles.
+    formats: { top_share: percent_whole, low_share: percent_whole }
+    sql: |
+      SELECT
+        (SELECT MAX(first_window_days) FROM {{ ref('dim_release') }}) AS days,
+        ARG_MAX(seasonality.release_month, seasonality.early_share) AS top_month,
+        MAX(seasonality.early_share) AS top_share,
+        ARG_MIN(seasonality.release_month, seasonality.early_share) AS low_month,
+        MIN(seasonality.early_share) AS low_share
+      FROM {{ queries.seasonality }}
+
+  outcome_share:
+    notes: The share of the reports in yearly_outcomes' years linked to a fix commit, for its subtitle.
+    sql: |
+      SELECT SUM(yearly_outcomes.linked_to_a_fix) / SUM(yearly_outcomes.linked_to_a_fix + yearly_outcomes.not_linked) AS linked_share
+      FROM {{ queries.yearly_outcomes }}
+
+  latency_mode:
+    notes: The most common report-to-fix window and its share of the acted-upon reports, for fix_latency's subtitle.
+    sql: |
+      SELECT
+        -- the window label without its sort prefix ("2: within a week")
+        REGEXP_REPLACE(ARG_MAX(fix_latency.days_to_commit_window, fix_latency.reports), '^[0-9]+: ', '') AS top_window,
+        MAX(fix_latency.reports) / SUM(fix_latency.reports) AS top_share
+      FROM {{ queries.fix_latency }}
+
+  thread_medians:
+    notes: The median thread length of linked and unlinked reports in the chosen dates, for thread_size's subtitle.
+    sql: |
+      SELECT
+        MEDIAN(message_cnt) FILTER (WHERE is_acted_upon) AS linked_median,
+        MEDIAN(message_cnt) FILTER (WHERE NOT is_acted_upon) AS unlinked_median
+      FROM {{ ref('fct_threads') }}
+      WHERE list_name = 'pgsql-bugs' AND is_new_thread
+        AND {{ filter_date_range('started_dt', dates) }}
 
   yearly_outcomes:
     notes: >
@@ -457,10 +500,12 @@ charts:
   seasonality_counts:
     type: bar
     query: seasonality
-    title: "Fix submission by release quarter: first 20 days vs full cycle"
-    subtitle: "Avg distinct backpatched fixes per cycle — full-cycle totals are ~flat; the early window is not"
+    title: "Fix submission by release quarter: first {{ queries.season_window.one.days }} days vs full cycle"
+    subtitle: "Avg distinct backpatched fixes per cycle, by the month the release ships: the first {{ queries.season_window.one.days }} days after the wrap vs the whole cycle"
     x: release_month
-    y: [first_20_days, full_cycle]
+    y: [early_window, full_cycle]
+    # the window's length is the data's (the title), not the column name's
+    field_labels: { early_window: "early window" }
     style: { stack: none, series_order: data, orientation: vertical }
     height: 320
 
@@ -468,7 +513,13 @@ charts:
     type: bar
     query: seasonality
     title: "Front-loading by release quarter"
-    subtitle: "Share of the cycle's fixes committed in the first 20 days — Feb/May front-load, Aug/Nov back-load"
+    subtitle: >
+      Share of the cycle's fixes committed in the first
+      {{ queries.season_window.one.days }} days{% if queries.season_window.one.top_month is not none and queries.season_window.one.top_month != queries.season_window.one.low_month %}:
+      highest for {{ queries.season_window.one.top_month }} releases
+      ({{ queries.season_window.one.top_share | format('.0%') }}), lowest for
+      {{ queries.season_window.one.low_month }}
+      ({{ queries.season_window.one.low_share | format('.0%') }}){% endif %}
     x: release_month
     y: early_share
     style: { orientation: vertical }
@@ -478,7 +529,10 @@ charts:
     type: bar
     query: yearly_outcomes
     title: "Report outcomes per year"
-    subtitle: "All bug reports (form + free-form); roughly one in four ends up linked to a fix commit"
+    subtitle: >
+      All bug reports (form + free-form){% if queries.outcome_share.one.linked_share is not none %};
+      {{ queries.outcome_share.one.linked_share | format('.0%') }} of those
+      shown end up linked to a fix commit{% endif %}
     x: report_year
     y: [linked_to_a_fix, not_linked]
     # a year label is a category: a range holding one year would otherwise
@@ -489,7 +543,10 @@ charts:
     type: bar
     query: fix_latency
     title: "How fast fixes land"
-    subtitle: "All bug reports; days from report to its first linked commit -- most fixes land within a week"
+    subtitle: >
+      All bug reports; days from report to its first linked commit{% if queries.latency_mode.one.top_window is not none %}
+      -- the most common window is {{ queries.latency_mode.one.top_window }}
+      ({{ queries.latency_mode.one.top_share | format('.0%') }} of fixes){% endif %}
     x: days_to_commit_window
     y: reports
     color: series
@@ -509,7 +566,12 @@ charts:
     type: bar
     query: thread_size
     title: "Discussion volume by outcome"
-    subtitle: "All bug reports; reports that get fixed draw longer threads"
+    subtitle: >
+      All bug reports{% if queries.thread_medians.one.linked_median is not none %};
+      the median thread runs {{ queries.thread_medians.one.linked_median | format('.0f') }}
+      messages for a report linked to a fix,
+      {{ queries.thread_medians.one.unlinked_median | format('.0f') }} for one
+      that isn't{% endif %}
     x: thread_size_window
     y: [linked_to_a_fix, not_linked]
     style: { stack: none, series_order: data }

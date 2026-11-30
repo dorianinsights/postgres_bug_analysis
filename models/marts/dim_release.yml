@@ -154,6 +154,15 @@ models:
           wrap (var seasonality_window_days) -- the stable metric for the
           quarterly-seasonality view, vs early_fix_cnt's moving age window (used
           by the projection). NULL for non-cycle rows.
+      - name: first_window_days
+        description: >
+          The length in days of first_window_fix_cnt's fixed window (var
+          seasonality_window_days), carried so a board names the window from
+          the data instead of restating the var. NULL for non-cycle rows.
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
       - name: early_fix_share
         description: >
           Front-loading signal: first_window_fix_cnt / full_fix_cnt, the fraction

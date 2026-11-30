@@ -203,16 +203,20 @@ queries:
     notes: >
       The one-time PL/Perl ppport.h refresh behind the churn spike
       (commit 2d44912c, "plperl: update ppport.h to Perl 5.34.0."): its quarter
-      and its churn in the file classes the stable-churn dropdown selects, for the churn chart's subtitle.
+      and its churn in the file classes the stable-churn dropdown selects, and
+      whether the chosen dates show its quarter, for the churn charts'
+      subtitles.
     sql: |
       SELECT
         'Q' || QUARTER(dc.commit_dt) || ' ' || YEAR(dc.commit_dt) AS quarter_label,
+        DATE_TRUNC('quarter', dc.commit_dt)::DATE AS quarter_dt,
+        {{ filter_date_range('quarter_dt', dates) }} AS is_shown,
         SUM(COALESCE(cf.lines_added, 0) + COALESCE(cf.lines_deleted, 0))::BIGINT AS lines
       FROM {{ ref('fct_commit_files') }} AS cf
       INNER JOIN {{ ref('dim_commit') }} AS dc ON cf.dim_commit_key = dc.dim_commit_key
       WHERE dc.commit_hash = '2d44912cf79f1f174a83f587e1c4328315b8a0fa'
         AND {{ filter('cf.file_class', stable_churn_classes) }}
-      GROUP BY 1
+      GROUP BY 1, 2
 
   composition_shift:
     notes: >
@@ -325,8 +329,9 @@ queries:
       quarter on the chart (the same population, file classes and housekeeping
       exclusion as churn_by_quarter, so the ratio's 1.0 is that chart's
       average; the chart prints it as a percent), one row per quarter for its
-      own chart below it. The mean includes
-      the Q1 2022 ppport.h spike and the partial current quarter as they are.
+      own chart below it. The mean takes every quarter in the chosen dates
+      as it is, outliers (the ppport.h refresh) and a partial current quarter
+      included.
     formats: { churn_ratio: percent_whole }
     sql: |
       WITH q AS (
@@ -481,6 +486,24 @@ queries:
         AND {{ filter_date_range('cycle_start_dt', dates) }}
       ORDER BY 2
 
+  commits_per_documented_fix:
+    notes: >
+      Fix commits per documented fix over the releases shipped in the chosen
+      dates (dim_release: committed_fix_cnt / distinct_fix_cnt), for
+      quarterly_distinct's subtitle.
+    sql: |
+      SELECT SUM(committed_fix_cnt) / SUM(distinct_fix_cnt) AS ratio
+      FROM {{ ref('dim_release') }}
+      WHERE status = 'shipped'
+        AND {{ filter_date_range('release_dt', dates) }}
+
+  ai_first:
+    notes: The quarter of the first fix commit disclosing AI involvement (every date), for ai_involved's subtitle.
+    sql: |
+      SELECT 'Q' || QUARTER(MIN(commit_dt)) || ' ' || YEAR(MIN(commit_dt)) AS first_quarter
+      FROM {{ ref('dim_commit') }}
+      WHERE has_ai_involvement AND NOT is_housekeeping
+
   cycle_age:
     notes: The open cycle's age in days -- the N of cycle_pace's first-N-days window.
     sql: |
@@ -504,7 +527,7 @@ queries:
       ORDER BY 1, 2
 
   commit_hour_stats:
-    notes: The mean and median commit time of day (UTC), as HH:MM, over all commits.
+    notes: The mean and median commit time of day (UTC), as HH:MM, and the busiest hour, over the commits made in the chosen dates.
     sql: |
       WITH minutes AS (
         SELECT EXTRACT(hour FROM commit_ts AT TIME ZONE 'UTC') * 60
@@ -516,13 +539,15 @@ queries:
       stats AS (
         SELECT
           ROUND(AVG(minute_of_day))::BIGINT AS mean_min,
-          ROUND(MEDIAN(minute_of_day))::BIGINT AS median_min
+          ROUND(MEDIAN(minute_of_day))::BIGINT AS median_min,
+          MODE(minute_of_day // 60)::BIGINT AS peak_hour
         FROM minutes
       )
 
       SELECT
         LPAD((mean_min // 60)::VARCHAR, 2, '0') || ':' || LPAD((mean_min % 60)::VARCHAR, 2, '0') AS mean_hhmm,
-        LPAD((median_min // 60)::VARCHAR, 2, '0') || ':' || LPAD((median_min % 60)::VARCHAR, 2, '0') AS median_hhmm
+        LPAD((median_min // 60)::VARCHAR, 2, '0') || ':' || LPAD((median_min % 60)::VARCHAR, 2, '0') AS median_hhmm,
+        LPAD(peak_hour::VARCHAR, 2, '0') || ':00' AS peak_hhmm
       FROM stats
 
 charts:
@@ -533,7 +558,11 @@ charts:
     subtitle: >
       Git commits on the released majors' stable branches, deduplicated by
       subject across branches (housekeeping excluded) — a superset of the
-      Changelog's documented fixes (~2x); calendar quarters, current one partial
+      Changelog's documented fixes{% if queries.commits_per_documented_fix.one.ratio is not none %}
+      (the releases shipped in these dates had
+      {{ queries.commits_per_documented_fix.one.ratio | format('.1f') }} fix
+      commits per documented fix){% endif %}; calendar quarters, current one
+      partial
     x: quarter
     y: distinct_fix_cnt
     y_label: "distinct fix commits"
@@ -578,7 +607,7 @@ charts:
     type: bar
     query: codebase_composition
     title: "Codebase composition by subsystem"
-    subtitle: "Latest weekly snapshot of each major's tree, split into subsystems (subsystem_rules); the step up between majors resolves into which areas grew — core server, tests, new contrib extensions, docs"
+    subtitle: "Latest weekly snapshot of each major's tree, split into subsystems (subsystem_rules); the step up between majors resolves into which areas grew"
     x: major
     y: code_lines
     y_label: "source lines"
@@ -611,7 +640,7 @@ charts:
     type: line
     query: churn_by_quarter
     title: "Lines of code churned per quarter"
-    subtitle: "One backpatch per fix, its largest (housekeeping excluded); total churn with its 12-month average, additions, and deletions -- work per fix, not per branch; current quarter partial. {{ queries.ppport_refresh.one.quarter_label }}'s spike is one commit, a one-time refresh of PL/Perl's vendored ppport.h header for Perl 5.34 (~{{ queries.ppport_refresh.one.lines | format('.3~s') }} lines), not fix work"
+    subtitle: "One backpatch per fix, its largest (housekeeping excluded); total churn with its 12-month average, additions, and deletions -- work per fix, not per branch; current quarter partial.{% if queries.ppport_refresh.one.is_shown %} {{ queries.ppport_refresh.one.quarter_label }}'s spike is one commit, a one-time refresh of PL/Perl's vendored ppport.h header for Perl 5.34 (~{{ queries.ppport_refresh.one.lines | format('.3~s') }} lines), not fix work{% endif %}"
     x: quarter
     y: lines
     y_label: "lines changed"
@@ -629,7 +658,7 @@ charts:
     type: line
     query: churn_vs_average
     title: "Churn per quarter relative to the chart average"
-    subtitle: "Each quarter's total churn from the chart above as a percentage of the mean over all its quarters; 100% = an average quarter. The mean includes the Q1 2022 ppport.h spike and the partial current quarter"
+    subtitle: "Each quarter's total churn from the chart above as a percentage of the mean over all its quarters; 100% = an average quarter. The mean takes each quarter as it is{% if queries.ppport_refresh.one.is_shown %}, {{ queries.ppport_refresh.one.quarter_label }}'s ppport.h spike included{% endif %}; the current quarter is partial"
     x: quarter
     y: churn_ratio
     y_label: "% of chart average"
@@ -663,7 +692,7 @@ charts:
     type: bar
     query: ai_involved
     title: "Fix commits disclosing AI involvement"
-    subtitle: "A vendor and a work role, reviewed by hand; zero before 2026, accelerating since the Aug 2026 wrap"
+    subtitle: "A vendor and a work role (local-model labels, every one hand-reviewed through Oct 2026); the first such disclosure is in {{ queries.ai_first.one.first_quarter }}"
     x: quarter
     y: fixes
     color: series
@@ -716,7 +745,7 @@ charts:
     type: bar
     query: commits_by_hour
     title: "Commits by hour of day (UTC)"
-    subtitle: "When commits land across the 24h UTC day (committer timestamp, all commits) — round-the-clock from a global contributor base, peaking mid/late-afternoon UTC"
+    subtitle: "When commits land across the 24h UTC day (committer timestamp, every commit in the chosen dates){% if queries.commit_hour_stats.one.peak_hhmm is not none %}; the busiest hour starts at {{ queries.commit_hour_stats.one.peak_hhmm }} UTC{% endif %}"
     x: hour_utc
     y: commit_cnt
     x_label: "hour of day (UTC)"

@@ -113,9 +113,8 @@ queries:
   size_latency_trend:
     notes: >
       Power-law (log-log OLS) trend of report-to-fix days on fix size, as a
-      fitted curve over the churn range. The fit is essentially flat: size
-      explains almost none of the latency (its R² is size_latency_fit). days + 1
-      shifts avoid log(0).
+      fitted curve over the churn range (its R² and effect are
+      size_latency_fit). days + 1 shifts avoid log(0).
     sql: |
       WITH pts AS (
         SELECT
@@ -137,17 +136,26 @@ queries:
 
       SELECT DISTINCT
         pts.churn_sum AS churn_sum,
-        POWER(10, fit.a + fit.b * pts.lx) - 1 AS days_trend
+        -- WORKAROUND dbt-charts#154 (open as of dct 0.13.0): a scatter's line
+        -- layer prints its hover value raw, ignoring the query's `formats:`,
+        -- so the fitted days are rounded here (a tenth of a day is below what
+        -- the symlog axis can show). On a dct upgrade, check #154: once it is
+        -- fixed, drop the ROUND and state `formats: { days_trend: ... }` on
+        -- this query instead
+        ROUND(POWER(10, fit.a + fit.b * pts.lx) - 1, 1) AS days_trend
       FROM pts
       CROSS JOIN fit
       ORDER BY 1
 
   size_latency_fit:
     notes: >
-      The R² of size_latency_trend's power-law fit (the same log-log points),
-      printed in the scatter's subtitle.
+      size_latency_trend's power-law fit (the same log-log points), for the
+      scatter's subtitle: its R² and its effect, the change in (days + 1) a
+      tenfold larger fix carries (10 to the fitted exponent, minus one).
     sql: |
-      SELECT REGR_R2(LOG10(days_to_fix_min + 1), LOG10(churn_sum)) AS r2
+      SELECT
+        REGR_R2(LOG10(days_to_fix_min + 1), LOG10(churn_sum)) AS r2,
+        POWER(10, REGR_SLOPE(LOG10(days_to_fix_min + 1), LOG10(churn_sum))) - 1 AS tenfold_change
       FROM {{ ref('fct_fixes') }}
       WHERE days_to_fix_min IS NOT null
         AND days_to_fix_min >= 0
@@ -221,7 +229,7 @@ charts:
     type: bar
     query: churn_by_severity
     title: "Fix size by severity"
-    subtitle: "Median line churn (added + deleted) of the representative commit; higher-severity CVEs are not necessarily larger changes"
+    subtitle: "Median line churn (added + deleted) of the representative commit, per CVSS severity band"
     x: severity_band
     y: churn_median
     color: severity_band
@@ -239,12 +247,17 @@ charts:
     type: scatter
     query: size_vs_latency
     title: "Fix size vs time to fix"
+    # every figure, and the direction of the effect, is read from the fit, so
+    # the sentence holds whichever way a refresh moves it
     subtitle: >
       Each bug-linked fix: line churn (x, log) vs report-to-fix days (y, symlog
-      so same-day fixes still show). The power-law fit is nearly flat — size
-      explains {{ queries.size_latency_fit.one.r2 | format('.1%') }} of the
-      variance (R² = {{ queries.size_latency_fit.one.r2 | format('.3f') }}), so
-      bigger changes don't take longer to land.
+      so same-day fixes still show). By the dashed power-law fit, on average a
+      fix ten times larger takes about
+      {% if queries.size_latency_fit.one.tenfold_change >= 0 %}{{ queries.size_latency_fit.one.tenfold_change | format('.0%') }} longer{% else %}{{ (0 - queries.size_latency_fit.one.tenfold_change) | format('.0%') }} less time{% endif %}
+      to land, but size explains only
+      {{ queries.size_latency_fit.one.r2 | format('.1%') }} of why one fix's
+      time to fix differs from another's (R² =
+      {{ queries.size_latency_fit.one.r2 | format('.3f') }}).
     x: churn_sum
     y: days_to_fix_min
     y_label: "days, report → commit"
@@ -252,7 +265,7 @@ charts:
     height: 440
     style:
       # Both quantities are heavily right-skewed; log x + symlog y spread the
-      # cluster into a readable cloud. symlog (not log) keeps the 44 same-day
+      # cluster into a readable cloud. symlog (not log) keeps the same-day
       # (0-day) fixes, which a log scale would drop.
       axis_x:
         scale: { continuous: { type: log, zero: false } }

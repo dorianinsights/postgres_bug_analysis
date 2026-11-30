@@ -3,7 +3,7 @@
   'is_announced', 'versions', 'release_cnt', 'distinct_fix_cnt', 'distinct_cve_cnt',
   'security_fix_cnt', 'committed_fix_cnt', 'documentation_rate', 'cycle_start_dt', 'window_days',
   'early_report_cnt', 'early_message_cnt', 'early_fix_cnt', 'full_fix_cnt', 'first_window_fix_cnt',
-  'early_fix_share', 'fix_per_early_report', 'fix_per_early_message', 'fix_per_early_fix',
+  'first_window_days', 'early_fix_share', 'fix_per_early_report', 'fix_per_early_message', 'fix_per_early_fix',
   'is_synthetic_row',
 ] %}
 
@@ -51,6 +51,8 @@ SELECT
   irc.early_fix_cnt,
   irc.full_fix_cnt,
   irc.first_window_fix_cnt,
+  -- the fixed window first_window_fix_cnt counts, so a board can name it
+  CASE WHEN irc.cycle_start_dt IS NOT null THEN {{ var('seasonality_window_days') }} END AS first_window_days,
   -- front-loading: the share of a cycle's fixes landing in the fixed first window
   (irc.first_window_fix_cnt::DECIMAL(15, 6) / NULLIF(irc.full_fix_cnt, 0))::DECIMAL(7, 6) AS early_fix_share,
   -- shipped-per-early-signal ratios at the open cycle's age: the scaling
@@ -101,6 +103,7 @@ SELECT
   null AS early_fix_cnt,
   null AS full_fix_cnt,
   null AS first_window_fix_cnt,
+  null AS first_window_days,
   null AS early_fix_share,
   null AS fix_per_early_report,
   null AS fix_per_early_message,

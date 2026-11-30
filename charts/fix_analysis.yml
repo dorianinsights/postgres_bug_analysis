@@ -247,6 +247,24 @@ queries:
         AND {{ filter_date_range('release_dt', dates) }}
       ORDER BY 2, 3
 
+  bugs_share_range:
+    notes: >
+      The lowest and highest share of a release's documented fixes that
+      pgsql-bugs supplied, over the releases fix_origin_shares draws, for its
+      subtitle.
+    sql: |
+      WITH per_release AS (
+        SELECT
+          fix_origin_shares.release_seq,
+          SUM(fix_origin_shares.fix_cnt) FILTER (WHERE fix_origin_shares.origin = 'pgsql-bugs')
+            / SUM(fix_origin_shares.fix_cnt) AS bugs_share
+        FROM {{ queries.fix_origin_shares }}
+        GROUP BY fix_origin_shares.release_seq
+      )
+
+      SELECT MIN(bugs_share) AS low_share, MAX(bugs_share) AS high_share
+      FROM per_release
+
   ai_commits:
     notes: Master commits disclosing AI involvement (reviewed labels) per month by origin.
     sql: |
@@ -394,7 +412,12 @@ charts:
     type: bar
     query: fix_origin_shares
     title: "Fix origin share per release"
-    subtitle: "Same documented fixes as shares; shipped releases only, out-of-band and partial post-GA excluded — pgsql-bugs supplies a quarter to a third"
+    subtitle: >
+      Same documented fixes as shares; shipped releases only, out-of-band and
+      partial post-GA excluded{% if queries.bugs_share_range.one.low_share is not none %}
+      — pgsql-bugs supplies
+      {% if queries.bugs_share_range.one.low_share == queries.bugs_share_range.one.high_share %}{{ queries.bugs_share_range.one.low_share | format('.0%') }}{% else %}{{ queries.bugs_share_range.one.low_share | format('.0%') }} to {{ queries.bugs_share_range.one.high_share | format('.0%') }}{% endif %}
+      of a release's fixes{% endif %}
     x: release
     y: fix_cnt
     color: origin

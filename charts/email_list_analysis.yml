@@ -343,7 +343,7 @@ charts:
     type: bar
     query: ai_threads
     title: "Threads disclosing AI involvement, by role"
-    subtitle: "First message names an AI tool and what it did; reviewed by hand. A thread can carry several roles"
+    subtitle: "First message names an AI tool and what it did (local-model labels, every one hand-reviewed through Oct 2026). A thread can carry several roles"
     x: month_dt
     y: threads
     color: role

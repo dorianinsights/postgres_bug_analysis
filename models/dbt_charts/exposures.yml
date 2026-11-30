@@ -114,8 +114,12 @@ exposures:
           - ref('fct_threads')
           report_mix:
           - ref('fct_threads')
+          season_window:
+          - ref('dim_release')
           seasonality:
           - ref('dim_release')
+          thread_medians:
+          - ref('fct_threads')
           thread_size:
           - ref('fct_threads')
           weekly_reports:
@@ -340,6 +344,8 @@ exposures:
       dbt_charts:
         board: charts/git_activity.yml
         queries:
+          ai_first:
+          - ref('dim_commit')
           ai_involved:
           - ref('dim_commit')
           ai_involved_lines:
@@ -364,6 +370,8 @@ exposures:
           - ref('dim_commit')
           commits_by_hour:
           - ref('dim_commit')
+          commits_per_documented_fix:
+          - ref('dim_release')
           commits_per_version:
           - ref('dim_commit')
           - ref('dim_major')
