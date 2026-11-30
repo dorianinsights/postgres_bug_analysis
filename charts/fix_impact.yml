@@ -161,28 +161,66 @@ queries:
         AND days_to_fix_min >= 0
         AND churn_sum IS NOT null
 
-  latency_by_size:
+  # the bug-linked fixes the scatter plots, seen one variable at a time:
+  # how their sizes spread, how their times to fix spread, and how far the
+  # time to fix moves across size classes against that spread
+  size_distribution:
     notes: >
-      Median report-to-fix latency by fix-size bucket (line churn) — does a
-      bigger change take longer to land? Bug-linked fixes only.
+      Bug-linked fixes (the scatter's points) per fix-size bucket
+      (fct_fixes.fix_size_window, the fix_size_windows seed).
     sql: |
-      SELECT
-        CASE
-          WHEN churn_sum < 20 THEN 'small (<20 lines)'
-          WHEN churn_sum < 100 THEN 'medium (20-99)'
-          ELSE 'large (100+)'
-        END AS size_bucket,
-        CASE
-          WHEN churn_sum < 20 THEN 0
-          WHEN churn_sum < 100 THEN 1
-          ELSE 2
-        END AS bucket_order,
-        ROUND(MEDIAN(days_to_fix_min), 1) AS days_median,
-        COUNT(*)::BIGINT AS fix_cnt
+      SELECT fix_size_window, COUNT(*) AS fixes
       FROM {{ ref('fct_fixes') }}
       WHERE days_to_fix_min IS NOT null AND days_to_fix_min >= 0 AND churn_sum IS NOT null
-      GROUP BY ALL
-      ORDER BY 2
+      GROUP BY 1
+      ORDER BY 1
+
+  days_distribution:
+    notes: >
+      Bug-linked fixes (the scatter's points) per report-to-fix window
+      (fct_fixes.days_to_fix_window, the latency_windows seed the Bug Reports
+      board also uses).
+    sql: |
+      SELECT days_to_fix_window, COUNT(*) AS fixes
+      FROM {{ ref('fct_fixes') }}
+      WHERE days_to_fix_min IS NOT null AND days_to_fix_min >= 0 AND churn_sum IS NOT null
+      GROUP BY 1
+      ORDER BY 1
+
+  spread_stats:
+    notes: >
+      The median and the middle 80% (10th to 90th percentile) of the
+      bug-linked fixes' size and time to fix, for the two distributions'
+      subtitles.
+    sql: |
+      SELECT
+        MEDIAN(churn_sum) AS lines_median,
+        QUANTILE_CONT(churn_sum, 0.1) AS lines_p10,
+        QUANTILE_CONT(churn_sum, 0.9) AS lines_p90,
+        MEDIAN(days_to_fix_min) AS days_median,
+        QUANTILE_CONT(days_to_fix_min, 0.1) AS days_p10,
+        QUANTILE_CONT(days_to_fix_min, 0.9) AS days_p90
+      FROM {{ ref('fct_fixes') }}
+      WHERE days_to_fix_min IS NOT null AND days_to_fix_min >= 0 AND churn_sum IS NOT null
+
+  latency_by_size:
+    notes: >
+      Report-to-fix days per fix-size class (fct_fixes.fix_size_class), as
+      a box plot's five quantiles of the class's bug-linked fixes (10th,
+      25th, 50th, 75th, 90th percentile), with the class's count.
+    sql: |
+      SELECT
+        fix_size_class AS size_class,
+        QUANTILE_CONT(days_to_fix_min, 0.1) AS days_p10,
+        QUANTILE_CONT(days_to_fix_min, 0.25) AS days_p25,
+        MEDIAN(days_to_fix_min) AS days_median,
+        QUANTILE_CONT(days_to_fix_min, 0.75) AS days_p75,
+        QUANTILE_CONT(days_to_fix_min, 0.9) AS days_p90,
+        COUNT(*) AS fixes
+      FROM {{ ref('fct_fixes') }}
+      WHERE days_to_fix_min IS NOT null AND days_to_fix_min >= 0 AND churn_sum IS NOT null
+      GROUP BY 1
+      ORDER BY 1
 
 charts:
 
@@ -280,17 +318,49 @@ charts:
         style: { marks: { line: { stroke: { color: "#8a8a8a", dasharray: "6 5", width: 1.5 } } } }
 
   latency_by_size:
-    type: bar
+    # a box plot (templates/box_plot.svg.j2): dct has no box-plot type, and
+    # bars with layers cannot draw one (a bar layer takes the base bar's
+    # width, so the box cannot be wider than its whisker). The symlog axis
+    # keeps the medians readable beside the long upper tails, like the
+    # scatter below
+    type: custom
+    template: box_plot
     query: latency_by_size
     title: "Time to fix by change size"
-    subtitle: "Median report-to-fix latency per size bucket (bug-linked fixes) — does a bigger change take longer to land?"
-    x: size_bucket
-    y: days_median
+    subtitle: "Bug-linked fixes per size class. Box = the middle half of their report-to-fix days, line = the median, whiskers = the 10th to 90th percentile (hover a box for its numbers). Compare how far the medians move with how tall the boxes are"
+    x: size_class
+    y: [days_p10, days_p25, days_median, days_p75, days_p90]
+    options:
+      count: fixes
+      scale: symlog
+      y_title: "days, report → commit"
+      unit: " days"
+      low_label: "10th"
+      high_label: "90th percentile"
+
+  size_distribution:
+    type: bar
+    query: size_distribution
+    title: "How big fixes are"
+    subtitle: "Bug-linked fixes by lines changed (added + deleted); median {{ queries.spread_stats.one.lines_median | format('.0f') }} lines, middle 80% {{ queries.spread_stats.one.lines_p10 | format('.0f') }} to {{ queries.spread_stats.one.lines_p90 | format('.0f') }}"
+    x: fix_size_window
+    y: fixes
+
+  days_distribution:
+    type: bar
+    query: days_distribution
+    title: "How long fixes take"
+    subtitle: "Bug-linked fixes by days from report to fix; median {{ queries.spread_stats.one.days_median | format('.0f') }} days, middle 80% {{ queries.spread_stats.one.days_p10 | format('.0f') }} to {{ queries.spread_stats.one.days_p90 | format('.0f') }}"
+    x: days_to_fix_window
+    y: fixes
 
 rows:
   - cols: [kpi_fixes, kpi_cve, kpi_churn, kpi_latency]
   - severity_distribution
   - churn_by_severity
   - breadth_by_severity
+  # the size-vs-time story in order: each variable's spread on its own, the
+  # time to fix across size classes, then every fix with the fitted trend
+  - cols: [size_distribution, days_distribution]
   - latency_by_size
   - size_vs_latency

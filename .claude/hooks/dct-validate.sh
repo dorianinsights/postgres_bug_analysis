@@ -21,10 +21,13 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.." || exit 0
 
 f=$(jq -r '.tool_input.file_path // empty')
 
-# Only charts/ boards. In bash `case`, * spans '/', so these also match
-# any subfolder under it. Handles both absolute and repo-relative paths.
+# Only charts/ boards and templates/ custom-chart templates. In bash `case`,
+# * spans '/', so these also match any subfolder. Handles both absolute and
+# repo-relative paths. A template is not a board, so dct checks it through
+# the boards that use it: a template edit validates the whole charts/ tree.
 case "$f" in
-  */charts/*.yml | */charts/*.yaml | charts/*.yml | charts/*.yaml) ;;
+  */charts/*.yml | */charts/*.yaml | charts/*.yml | charts/*.yaml) target="$f" ;;
+  */templates/*.svg.j2 | templates/*.svg.j2) target=charts ;;
   *) exit 0 ;;
 esac
 

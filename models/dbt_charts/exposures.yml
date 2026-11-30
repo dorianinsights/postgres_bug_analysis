@@ -301,17 +301,23 @@ exposures:
           - ref('fct_fixes')
           churn_by_severity:
           - ref('fct_fixes')
+          days_distribution:
+          - ref('fct_fixes')
           headline:
           - ref('fct_fixes')
           latency_by_size:
           - ref('fct_fixes')
           severity_distribution:
           - ref('fct_fixes')
+          size_distribution:
+          - ref('fct_fixes')
           size_latency_fit:
           - ref('fct_fixes')
           size_latency_trend:
           - ref('fct_fixes')
           size_vs_latency:
+          - ref('fct_fixes')
+          spread_stats:
           - ref('fct_fixes')
 - name: git_activity
   type: dashboard

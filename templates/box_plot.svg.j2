@@ -1,0 +1,101 @@
+{#---
+description: >
+  Box plot, one box per category: whiskers from the low to the high
+  quantile, a box over the middle two, a line at the median, and the
+  category's count under its label. Every quantile is a query column
+  (the query does the math); hovering a box shows its numbers.
+channels:
+  x:
+    description: The category column, one row per category in the query's order.
+  y:
+    description: >
+      Five quantile columns, low to high: the lower whisker, the box's
+      bottom, the median, the box's top, the upper whisker.
+    multiple: true
+options:
+  count:
+    type: column
+    default: null
+    description: Column with each category's count, printed under its label as "n = ...".
+  scale:
+    type: string
+    default: linear
+    description: Value axis, `linear` or `symlog` (compresses a long upper tail, keeps zero).
+  y_title:
+    type: string
+    default: null
+    description: Value axis title.
+  unit:
+    type: string
+    default: ""
+    description: Unit after each value in the hover text, e.g. " days".
+  low_label:
+    type: string
+    default: "low"
+    description: The lower whisker's name in the hover text, e.g. "10th pct".
+  high_label:
+    type: string
+    default: "high"
+    description: The upper whisker's name in the hover text.
+---#}
+{% if channels.y | length != 5 %}{{ raise_error("box_plot needs five y columns: low, box bottom, median, box top, high") }}{% endif %}
+{% set lo_c = channels.y[0] %}{% set q1_c = channels.y[1] %}{% set md_c = channels.y[2] %}{% set q3_c = channels.y[3] %}{% set hi_c = channels.y[4] %}
+{% set fs = style.font.size %}
+{% set ink = style.font.color %}
+{% set muted = style.fonts.secondary.color %}
+{% set grid = style.charts.axis.grid.color %}
+{% set box_color = style.charts.color.categorical.palette[0] %}
+{% if rows %}
+{% set top = rows | map(attribute=hi_c) | max %}
+{# room for tick labels on the right (the board's value axes sit there), the
+   category label and its count below, and the axis title at the far right #}
+{% set tick_w = text_width(top | format(',.0f'), fs) + 10 %}
+{% set title_w = (fs * 2) if options.y_title is not none else 0 %}
+{% set plot_r = width - tick_w - title_w %}
+{% set plot_b = height - fs * (3.4 if options.count is not none else 2) %}
+{% set plot_t = fs * 0.6 %}
+{% if options.scale == "symlog" %}
+  {% set y = d3.scale_symlog([0, top], [plot_b, plot_t]) %}
+  {# 0, then 1-2-5 steps up to the top: readable round ticks on a compressed axis #}
+  {% set ns = namespace(ticks=[0], step=1) %}
+  {% for _ in range(12) %}
+    {% for m in [1, 2, 5] %}{% if ns.step * m <= top %}{% set ns.ticks = ns.ticks + [ns.step * m] %}{% endif %}{% endfor %}
+    {% set ns.step = ns.step * 10 %}
+  {% endfor %}
+  {% set ticks = ns.ticks %}
+{% else %}
+  {% set y = d3.scale_linear([0, top], [plot_b, plot_t]).nice() %}
+  {% set ticks = y.ticks(5) %}
+{% endif %}
+{% set x = d3.scale_band(rows | map(attribute=channels.x) | list, [0, plot_r], padding_inner=0.35, padding_outer=0.2) %}
+{% set bw = x.bandwidth() %}
+{% set box_w = bw * 0.6 %}
+{% set cap_w = bw * 0.25 %}
+<g font-family="{{ style.font.family }}" font-size="{{ fs }}" fill="{{ ink }}">
+  {% for t in ticks %}
+  <line x1="0" x2="{{ plot_r }}" y1="{{ y(t) }}" y2="{{ y(t) }}" stroke="{{ grid }}" stroke-width="1"/>
+  <text x="{{ plot_r + 8 }}" y="{{ y(t) }}" dy="0.35em" fill="{{ muted }}">{{ t | format(',.0f') }}</text>
+  {% endfor %}
+  {% if options.y_title is not none %}
+  <text transform="translate({{ width - fs * 0.6 }}, {{ (plot_t + plot_b) / 2 }}) rotate(90)" text-anchor="middle" fill="{{ muted }}">{{ options.y_title }}</text>
+  {% endif %}
+  <line x1="0" x2="{{ plot_r }}" y1="{{ plot_b }}" y2="{{ plot_b }}" stroke="{{ muted }}" stroke-width="1.5"/>
+  {% for r in rows %}
+  {% set cx = x(r[channels.x]) + bw / 2 %}
+  <g>
+    <title>{{ r[channels.x] }}: median {{ r[md_c] | format(',.1~f') }}{{ options.unit }}; middle half {{ r[q1_c] | format(',.1~f') }} to {{ r[q3_c] | format(',.1~f') }}{{ options.unit }}; {{ options.low_label }} to {{ options.high_label }} {{ r[lo_c] | format(',.1~f') }} to {{ r[hi_c] | format(',.1~f') }}{{ options.unit }}{% if options.count is not none %}; n = {{ r[options.count] | format(',d') }}{% endif %}</title>
+    <line x1="{{ cx }}" x2="{{ cx }}" y1="{{ y(r[lo_c]) }}" y2="{{ y(r[q1_c]) }}" stroke="{{ muted }}" stroke-width="1.5"/>
+    <line x1="{{ cx }}" x2="{{ cx }}" y1="{{ y(r[q3_c]) }}" y2="{{ y(r[hi_c]) }}" stroke="{{ muted }}" stroke-width="1.5"/>
+    <line x1="{{ cx - cap_w / 2 }}" x2="{{ cx + cap_w / 2 }}" y1="{{ y(r[lo_c]) }}" y2="{{ y(r[lo_c]) }}" stroke="{{ muted }}" stroke-width="1.5"/>
+    <line x1="{{ cx - cap_w / 2 }}" x2="{{ cx + cap_w / 2 }}" y1="{{ y(r[hi_c]) }}" y2="{{ y(r[hi_c]) }}" stroke="{{ muted }}" stroke-width="1.5"/>
+    <rect x="{{ cx - box_w / 2 }}" width="{{ box_w }}" y="{{ y(r[q3_c]) }}" height="{{ [y(r[q1_c]) - y(r[q3_c]), 1] | max }}" fill="{{ variant(box_color, 'light') }}" stroke="{{ box_color }}" stroke-width="1.5"/>
+    <line x1="{{ cx - box_w / 2 }}" x2="{{ cx + box_w / 2 }}" y1="{{ y(r[md_c]) }}" y2="{{ y(r[md_c]) }}" stroke="{{ ink }}" stroke-width="3"/>
+    <text x="{{ cx + box_w / 2 + 6 }}" y="{{ y(r[md_c]) }}" dy="0.35em" fill="{{ ink }}">{{ r[md_c] | format(',.1~f') }}</text>
+  </g>
+  <text x="{{ cx }}" y="{{ plot_b + fs * 1.5 }}" text-anchor="middle">{{ r[channels.x] }}</text>
+  {% if options.count is not none %}
+  <text x="{{ cx }}" y="{{ plot_b + fs * 2.9 }}" text-anchor="middle" fill="{{ muted }}">n = {{ r[options.count] | format(',d') }}</text>
+  {% endif %}
+  {% endfor %}
+</g>
+{% endif %}

@@ -252,9 +252,11 @@ hand-made belongs in `main`; the hook drops it. `transform.duckdb` stays gitigno
   in `fct_branch_size_weekly`), and the range-bucket tables
   `cvss_severity_bands` (CVSS v3 base score -> NONE/LOW/MEDIUM/HIGH/CRITICAL,
   range-joined by `stg_cve_severity` per CVE; `fct_fixes` keeps the worst
-  CVE's band per fix) and `latency_windows` / `thread_size_windows` (each
-  range and its label defined together; the marts join them, and
-  relationships tests replace duplicated label lists).
+  CVE's band per fix) and `latency_windows` / `thread_size_windows` /
+  `fix_size_windows` (each range and its label defined together; the marts
+  join them, and relationships tests replace duplicated label lists).
+  `fix_size_windows` also maps each line-churn bucket to a coarser
+  `size_class`, both carried on `fct_fixes`.
 
 ### The star schema (Kimball)
 Alongside the analysis-shaped marts, a conformed star sits at the lowest
@@ -401,7 +403,11 @@ catches a misspelled pin. The boards:
   disclosing AI involvement (by role, by list, and the full table).
 - `fix_impact.yml` — impact & severity: security fixes by CVSS band, fix
   size and backpatch breadth by severity, and time-to-fix vs change size —
-  how a fix's size and severity relate to its timeline and reach.
+  how a fix's size and severity relate to its timeline and reach. The size
+  story reads in order: the bug-linked fixes' size and time-to-fix
+  distributions on their own, a box plot of each size class's days, then
+  every fix with the power-law fit, whose subtitle sets the average effect
+  against the variance it explains.
 - `article_llms_postgres.yml` — the write-up "AI, LLMs, and the Pace of
   Postgres Bug Fixing" as a board: the prose inline, every figure the live
   chart it was taken from, imported from its board
@@ -665,6 +671,19 @@ dct mechanics and quirks that shape the boards:
   makes the cell read as a link before hover. A table sizes its own rows and
   scrolls its pages inside the tile (20 rows a page), so no row height or
   page size is pinned.
+- **A chart shape no built-in type draws is a `type: custom` template in
+  `templates/`** (named with `template:`; `dct skills custom-chart-build`
+  is the contract). `templates/box_plot.svg.j2` draws a box plot from five
+  quantile columns the query computes (`y: [p10, p25, median, p75, p90]`,
+  `options: { count, scale: linear|symlog, y_title, unit, ... }`): dct has
+  no box-plot type, and bars with layers cannot fake one, since a bar
+  layer takes the base bar's width. A custom chart gets no dct axes, hover
+  or legend, so the template draws its own axis and labels and gives each
+  box a native `<title>` tooltip; it reads every color and font from the
+  board's `style`, so it follows a dark theme. A template is not a board:
+  `dct validate` checks it through the boards that use it, so the
+  `dct-validate` hook and the pre-commit gate validate all of `charts/`
+  when one changes.
 - **A scatter's line layer prints its hover value raw**, ignoring the
   query's `formats:` unless some format on the chart has a prefix or suffix
   (dbt-labs/dbt-charts#154; a line chart's layers format correctly), so

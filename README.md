@@ -30,7 +30,7 @@ Eight dashboards under `charts/`, served locally by `dct serve`:
 - **Email list analysis** (`email_list_analysis.yml`) — list traffic, what new
   pgsql-hackers threads lead to, and threads disclosing AI involvement.
 - **Fix impact** (`fix_impact.yml`) — security fixes by CVSS band, fix size
-  and backpatch breadth by severity, time-to-fix.
+  and backpatch breadth by severity, and how fix size relates to time to fix.
 - **The article** (`article_llms_postgres.yml`) — the write-up "AI, LLMs, and
   the Pace of Postgres Bug Fixing" as a board, each figure a live chart.
 

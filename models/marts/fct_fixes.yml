@@ -110,6 +110,20 @@ models:
           - dbt_utils.accepted_range:
               arguments:
                 min_value: 0
+      - name: fix_size_window
+        description: churn_sum bucketed by the fix_size_windows seed; NULL only when churn_sum is.
+        tests:
+          - relationships:
+              arguments:
+                to: ref('fix_size_windows')
+                field: label
+      - name: fix_size_class
+        description: The coarse size class of fix_size_window (fix_size_windows.size_class).
+        tests:
+          - relationships:
+              arguments:
+                to: ref('fix_size_windows')
+                field: size_class
       - name: cve_cnt
         description: CVEs the fix cites; NULL for non-CVE fixes.
         tests:
@@ -142,6 +156,16 @@ models:
           - dbt_utils.accepted_range:
               arguments:
                 min_value: 0
+      - name: days_to_fix_window
+        description: >
+          days_to_fix_min bucketed by the latency_windows seed (the windows
+          bug_reports uses); NULL when the fix links to no report or its
+          fastest latency is negative.
+        tests:
+          - relationships:
+              arguments:
+                to: ref('latency_windows')
+                field: label
       - name: primary_dim_bug_key
         description: The fastest-resolved linked bug; dim_bug's Not Applicable member when the fix links to no report.
         tests:

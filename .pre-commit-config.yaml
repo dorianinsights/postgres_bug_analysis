@@ -63,4 +63,5 @@ repos:
         entry: ./venv/bin/dct validate --warehouse charts
         language: system
         pass_filenames: false
-        files: ^charts/.*\.ya?ml$
+        # boards, and the custom-chart templates the boards render through
+        files: ^(charts/.*\.ya?ml|templates/.*\.svg\.j2)$

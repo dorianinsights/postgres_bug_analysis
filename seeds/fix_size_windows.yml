@@ -1,0 +1,36 @@
+version: 2
+
+seeds:
+  - name: fix_size_windows
+    description: >
+      Fix-size buckets for fct_fixes.fix_size_window (line churn, added +
+      deleted), roughly doubling so a log-skewed size distribution spreads
+      across them, each mapped to a coarser size_class (fct_fixes.fix_size_class)
+      for the per-class comparisons. Bounds, labels and classes defined
+      together so they cannot drift apart. Contiguous, non-overlapping
+      line-count ranges; max_lines NULL = unbounded. The numeric label
+      prefixes make a lexical sort the intended display order.
+    config:
+      column_types:
+        label: VARCHAR
+        min_lines: INTEGER
+        max_lines: INTEGER
+        size_class: VARCHAR
+    tests:
+      # the buckets tile the line-count line: inclusive integer ranges, so
+      # the exclusive upper bound is max_lines + 1 and must equal the next
+      # min_lines (the open-ended top bucket gets a one-line span)
+      - dbt_utils.mutually_exclusive_ranges:
+          arguments:
+            lower_bound_column: min_lines
+            upper_bound_column: "COALESCE(max_lines, min_lines) + 1"
+            gaps: not_allowed
+    columns:
+      - name: label
+        tests: [unique, not_null]
+      - name: min_lines
+        tests: [unique, not_null]
+      - name: max_lines
+        tests: [unique]
+      - name: size_class
+        tests: [not_null]

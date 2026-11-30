@@ -50,6 +50,8 @@ SELECT
   prf.lines_added_sum,
   prf.lines_deleted_sum,
   prf.lines_added_sum + prf.lines_deleted_sum AS churn_sum,
+  fsw.label AS fix_size_window,
+  fsw.size_class AS fix_size_class,
   prf.has_test_changes,
   prf.is_docs_only,
   sev.cve_cnt,
@@ -59,7 +61,8 @@ SELECT
   -- ordinal companion to severity_band for chart sorting; NULL for non-CVE fixes
   sev.severity_band_order,
   COALESCE(bag.bug_link_cnt, 0) AS bug_link_cnt,
-  bag.days_to_fix_min
+  bag.days_to_fix_min,
+  ltw.label AS days_to_fix_window
 FROM {{ ref('int_fix_profile') }} AS prf
 INNER JOIN {{ ref('int_fix_reps') }} AS reps ON prf.item_ord = reps.item_ord
 INNER JOIN {{ ref('int_fix_content_categories') }} AS cls ON prf.item_ord = cls.item_ord
@@ -67,6 +70,10 @@ LEFT OUTER JOIN {{ ref('content_categories') }} AS cats ON cls.category_content 
 INNER JOIN {{ ref('int_releases') }} AS releases ON prf.release_dt = releases.release_dt
 LEFT OUTER JOIN severity AS sev ON prf.item_ord = sev.item_ord
 LEFT OUTER JOIN bug_agg AS bag ON prf.item_ord = bag.item_ord
+LEFT OUTER JOIN {{ ref('fix_size_windows') }} AS fsw
+  ON {{ in_range('prf.lines_added_sum + prf.lines_deleted_sum', 'fsw.min_lines', 'fsw.max_lines') }}
+LEFT OUTER JOIN {{ ref('latency_windows') }} AS ltw
+  ON {{ in_range('bag.days_to_fix_min', 'ltw.min_days', 'ltw.max_days') }}
 -- surrogate keys come from the dimensions, never recomputed here
 LEFT OUTER JOIN {{ ref('dim_release') }} AS drl ON prf.release_dt = drl.release_dt
 LEFT OUTER JOIN {{ ref('dim_version') }} AS dvr ON prf.version = dvr.version
