@@ -250,7 +250,7 @@ charts:
     field_labels:
       early_committed: "early committed (at this cycle age)"
       shipped: "shipped in the release"
-    style: { stack: none, orientation: vertical }
+    style: { stack: none, series_order: data, orientation: vertical }
 
   backtest:
     type: line

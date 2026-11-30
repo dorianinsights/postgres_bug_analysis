@@ -12,9 +12,18 @@ style:
   charts:
     # a bar many times its neighbours is the finding on these boards (the
     # latest releases, the AI-disclosure months), so it is drawn at its true
-    # height: dct otherwise tears a bar past 12x the median off the card's top
+    # height: dct otherwise tears a bar past 12x the median off the card's top.
+    # Grouped bars stand side by side: dct otherwise overlaps a two-series
+    # group whose one series clearly outsizes the other (`overlap: auto`)
     bar:
       outliers: { median_multiplier: none }
+      overlap: none
+    # a line's name sits beside its end, after the end value: the list-traffic
+    # charts' last point is the partial current period, and its label prints
+    # that value (dct otherwise names a series inside the plot wherever every
+    # name fits, without its value)
+    key:
+      direct: { position: end }
     # the fix taxonomy has 13 categories (seeds/content_categories) and the
     # categorical palette 10 swatches, so the palette is extended with three
     # derived variants of hues that sit far from their neighbours (dct warns

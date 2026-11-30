@@ -13,12 +13,11 @@ sources:
     path: transform.duckdb
     schema: marts
 
-# charts/meta.yml pins the shared color columns once for the whole folder, so
-# every board inherits pins for columns it does not draw; dct reports each as
-# an orphan pin, board by board
-warnings:
-  ignore:
-    - WARN-CATEGORY-COLOR-PIN-ORPHAN
+# the `dct serve` sidebar and folder listing: the fix-origins board first,
+# then the rest in file-name order
+server:
+  nav_order:
+    ".": [fix_analysis]
 
 exposures:
   owner:

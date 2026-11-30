@@ -1,4 +1,4 @@
-_schema_version: "0.6.0"  # written automatically by dct migrate
+_schema_version: "0.13.0"  # written automatically by dct migrate
 title: "AI, LLMs, and the Pace of Postgres Bug Fixing"
 notes: >
   The blog article as a board: the prose is the article text, inline, and
@@ -22,12 +22,10 @@ width: 1100
 # board-wide settings the charts were authored against are restated:
 # fix_analysis stacks its bars vertically, and git_activity pins the churn
 # chart's series (the release-year, CVE-split and list colors come from
-# charts/meta.yml). Both variables are fixed inputs, so their strip is hidden
+# charts/meta.yml). Both variables are fixed inputs, so each is hidden
 style:
   text:
     font: { family: "Inter Variable", size: 17, line_height: 1.7 }
-  variables:
-    visible: false
   charts:
     bar: { stack: zero, orientation: vertical }
     category_colors:
@@ -44,9 +42,17 @@ variables:
     input: date
     label: "Article written"
     default: "2026-09-18"
-  # the file classes the imported churn charts sum: git_activity's dropdown,
-  # left at its default (the hand-written source set)
-  stable_churn_classes: git_activity.variables.stable_churn_classes
+    visible: false
+  # the file classes the imported churn charts sum: the hand-written source
+  # set the prose was written against. Defined here rather than imported from
+  # git_activity, so an edit to that board's dropdown cannot move the
+  # article's figures (and an imported variable takes no `visible:`)
+  stable_churn_classes:
+    label: "Stable churn — file classes"
+    options:
+      static: [source_c, header, sql, perl, python, grammar, docs, embedded_sql, translations, test_fixtures]
+    default: [source_c, header, sql, perl, python, grammar, docs, embedded_sql]
+    visible: false
 
 queries:
   # an imported chart brings its own queries; this one is named here because

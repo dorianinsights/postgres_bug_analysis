@@ -307,7 +307,8 @@ charts:
     y: report_cnt
     color: series
     # stacked, so the top edge is all reports and the trend line sits on the
-    # total; quarter labels, where the default at this width is one a year
+    # total; a label a quarter at any width (dct keeps only the labels that
+    # fit, so a narrower board falls back to one a year)
     style:
       stack: zero
       axis_x: { labels: { time_unit: yearquarter } }
@@ -374,6 +375,7 @@ charts:
     x: report_month
     y: acted_cnt
     y_label: "reports acted upon"
+    field_labels: { acted_cnt: "reports acted upon" }
     # the two % lines are distinct columns (so a hover reads both, plus the bar);
     # both share the same right axis, pinned to [0, 0.5] (the data is fractions).
     # The layer axis takes the share columns' query format; the left count axis
@@ -405,8 +407,9 @@ charts:
       - { source: acted_cnt, label: "Acted upon" }
       - { source: acted_share, label: "Acted upon %" }
       - { source: acted_avg_6m, label: "6-month avg %" }
-    # quarter labels: the strip prints one cell per axis label, and the
-    # default at this width is one label a year
+    # quarter labels at any width: the strip prints one cell per axis label,
+    # and on a narrower board (the article imports this chart) dct keeps only
+    # one label a year
     style:
       axis_x: { labels: { time_unit: yearquarter, overlap: { skip: false } } }
       support_table: { position: bottom, font: { size: 8 } }
@@ -418,7 +421,7 @@ charts:
     subtitle: "Avg distinct backpatched fixes per cycle — full-cycle totals are ~flat; the early window is not"
     x: release_month
     y: [first_20_days, full_cycle]
-    style: { stack: none, orientation: vertical }
+    style: { stack: none, series_order: data, orientation: vertical }
     height: 320
 
   seasonality_share:
@@ -438,6 +441,7 @@ charts:
     subtitle: "All bug reports (form + free-form); roughly one in four ends up linked to a fix commit"
     x: report_year
     y: [linked_to_a_fix, not_linked]
+    style: { series_order: data }
 
   fix_latency:
     type: bar
@@ -464,7 +468,7 @@ charts:
     subtitle: "All bug reports; reports that get fixed draw longer threads"
     x: thread_size_window
     y: [linked_to_a_fix, not_linked]
-    style: { stack: none }
+    style: { stack: none, series_order: data }
 
   most_discussed:
     type: table

@@ -40,6 +40,8 @@ queries:
       FROM {{ ref('fct_messages') }}
       GROUP BY ALL
       ORDER BY 1, 2
+    # whole counts on the end labels (the axis's compact tier would print 2.26k)
+    formats: { all: number_full, fix-linked: number_full }
 
   monthly_linked_share:
     notes: >
@@ -259,6 +261,10 @@ charts:
     x: month_dt
     y: fix_linked_share
     color: list_name
+    # one label a year, as on the traffic chart above it (its narrower end-label
+    # gutter would otherwise fit a label a quarter)
+    style:
+      axis_x: { labels: { time_unit: year } }
 
   hackers_threads:
     type: area
@@ -359,16 +365,10 @@ charts:
         # the subject opens the thread in the postgresql.org archive in a new
         # tab, keyed by the root message id (a hidden column, still usable in
         # the template). Link-blue + underline so it reads as a link before
-        # hover: a column font's `decoration` never reaches a cell (only its
-        # color does), only a conditional rule emits it, so an always-on
-        # default rule carries it
+        # hover
         subject:
           link: { url: "https://www.postgresql.org/message-id/{{ root_message_id }}", open: new_tab }
-          conditional:
-            - default: true
-              font:
-                color: category[1]
-                decoration: underline
+          font: { color: "category[1]", decoration: underline }
         root_message_id: { visible: false }
         label_source: { label: "source" }
         is_acted_upon: { label: "acted" }

@@ -1,4 +1,4 @@
-_schema_version: "0.6.0"  # written automatically by dct migrate
+_schema_version: "0.13.0"  # written automatically by dct migrate
 title: "PostgreSQL Fix Analysis"
 # one column of default-size charts would hug the board to ~670px, too narrow
 # for the per-release support strips (dct hides a strip whose cells collide)
@@ -255,9 +255,9 @@ charts:
     # origin colors don't apply to this single-series chart)
     color: release_year
     # stacked series (and so this legend) order by series total unless
-    # stack_order says otherwise; data lists the years newest first
+    # series_order says otherwise; data lists the years newest first
     style:
-      stack_order: data
+      series_order: data
       axis_y:
         mirror: true
       # print the fix count above each bar. each release is a single year-series,

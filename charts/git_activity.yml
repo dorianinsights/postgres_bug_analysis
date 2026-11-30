@@ -508,7 +508,8 @@ charts:
     y: distinct_fix_cnt
     y_label: "distinct fix commits"
     color: series
-    # a label per quarter (per bar): the default thins them to one a year
+    # a label per quarter (per bar) at any width: dct keeps only the labels
+    # that fit, so a narrower board falls back to one a year
     style: &quarter_labels
       axis_x: { labels: { time_unit: yearquarter, overlap: { skip: false } } }
 
@@ -658,18 +659,16 @@ charts:
     y: [first_n_days, full_cycle]
     y_label: "distinct fix commits"
     field_labels: { first_n_days: "first N days" }
-    style: { stack: none, orientation: vertical }
+    style: { stack: none, series_order: data, orientation: vertical }
     height: 340
 
   ai_involved_table:
     type: table
     query: ai_involved_lines
     title: "AI-involved fix commits"
-    # link-blue + underline so the subject reads as a link before hover: a
-    # column font's `decoration` never reaches a cell, only a conditional
-    # rule emits it, so an always-on default rule carries it. The evidence
-    # prose wraps to two or three lines: the two text columns' widths are
-    # pinned so it wraps inside the slot
+    # link-blue + underline so the subject reads as a link before hover. The
+    # evidence prose wraps to two or three lines: the two text columns' widths
+    # are pinned so it wraps inside the slot
     style:
       columns:
         commit_dt: { label: "committed" }
@@ -678,11 +677,7 @@ charts:
         subject:
           width: "26%"
           link: { url: "https://github.com/postgres/postgres/commit/{{ commit_hash }}", open: new_tab }
-          conditional:
-            - default: true
-              font:
-                color: category[1]
-                decoration: underline
+          font: { color: "category[1]", decoration: underline }
         commit_hash: { visible: false }
         label_source: { label: "source" }
         evidence: { width: "38%" }
