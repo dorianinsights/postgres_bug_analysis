@@ -219,6 +219,19 @@ dim_release_key,release_dt,category,category_order,is_out_of_band,fix_cnt,fix_sh
 8259db14aa4c03e490b0212e1702f1d3,2020-08-13,Planner & optimizer,1,false,2,0.038462
 8259db14aa4c03e490b0212e1702f1d3,2020-08-13,Replication & recovery,5,false,6,0.115385
 8259db14aa4c03e490b0212e1702f1d3,2020-08-13,"Storage, vacuum & TOAST",13,false,4,0.076923
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,Build & platform,12,false,2,0.010000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,Client interfaces,10,false,4,0.020000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,Client tools,9,false,16,0.080000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,"Concurrency, locking & crashes",6,false,46,0.230000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,"Data types, text & collation",8,false,16,0.080000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,Execution & correctness,2,false,34,0.170000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,Extensions & contrib,11,false,6,0.030000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,Indexes,3,false,15,0.075000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,"Numeric, overflow & limits",7,false,16,0.080000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,Partitioning & inheritance,4,false,3,0.015000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,Planner & optimizer,1,false,13,0.065000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,Replication & recovery,5,false,18,0.090000
+908485dfcfcc6d43ee34661e0249105e,2026-11-12,"Storage, vacuum & TOAST",13,false,11,0.055000
 941e22d8a4f291e3ef640e97c4354a02,2024-11-14,Build & platform,12,false,5,0.072464
 941e22d8a4f291e3ef640e97c4354a02,2024-11-14,Client interfaces,10,false,7,0.101449
 941e22d8a4f291e3ef640e97c4354a02,2024-11-14,Client tools,9,false,8,0.115942

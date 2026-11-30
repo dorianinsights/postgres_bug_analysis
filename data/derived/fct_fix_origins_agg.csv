@@ -127,7 +127,11 @@ release_dt,dim_release_key,status,is_out_of_band,is_partial_window,origin,fix_cn
 2026-08-13,10fa0d573d632725421808674378f487,shipped,false,false,pgsql-hackers,76,3,9,143,0.531469,0.535211
 2026-08-13,10fa0d573d632725421808674378f487,shipped,false,false,unknown_or_internal_not_security,2,0,0,18,0.111111,0.014085
 2026-08-13,10fa0d573d632725421808674378f487,shipped,false,false,unknown_or_internal_security,23,23,20,33,0.696970,0.161972
-2026-11-12,908485dfcfcc6d43ee34661e0249105e,open,false,false,pgsql-bugs,,,,57,,
-2026-11-12,908485dfcfcc6d43ee34661e0249105e,open,false,false,pgsql-hackers,,,,182,,
-2026-11-12,908485dfcfcc6d43ee34661e0249105e,open,false,false,unknown_or_internal_not_security,,,,20,,
-2026-11-12,908485dfcfcc6d43ee34661e0249105e,open,false,false,unknown_or_internal_security,,,,0,,
+2026-11-12,908485dfcfcc6d43ee34661e0249105e,shipped,false,false,pgsql-bugs,50,3,3,69,0.724638,0.250000
+2026-11-12,908485dfcfcc6d43ee34661e0249105e,shipped,false,false,pgsql-hackers,98,1,8,206,0.475728,0.490000
+2026-11-12,908485dfcfcc6d43ee34661e0249105e,shipped,false,false,unknown_or_internal_not_security,1,0,0,25,0.040000,0.005000
+2026-11-12,908485dfcfcc6d43ee34661e0249105e,shipped,false,false,unknown_or_internal_security,51,51,47,81,0.629630,0.255000
+2027-02-11,2c2d583c59ac2b38ff5dec23a23b66c4,open,false,false,pgsql-bugs,,,,32,,
+2027-02-11,2c2d583c59ac2b38ff5dec23a23b66c4,open,false,false,pgsql-hackers,,,,79,,
+2027-02-11,2c2d583c59ac2b38ff5dec23a23b66c4,open,false,false,unknown_or_internal_not_security,,,,10,,
+2027-02-11,2c2d583c59ac2b38ff5dec23a23b66c4,open,false,false,unknown_or_internal_security,,,,0,,

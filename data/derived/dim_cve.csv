@@ -1,4 +1,5 @@
 dim_cve_key,cve_id,cvss_base_score,severity_band,severity_band_order,cvss_vector,component,is_severity_unlisted,is_synthetic_row
+02ddb708cb87d8ec0e6ecee97082f77d,CVE-2026-16240,3.7,LOW,1,AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N,client,false,false
 049951abf17cbb4416b4730b765b9630,CVE-2026-2007,8.2,HIGH,3,AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H,contrib module,false,false
 05cd79e3d2de6eeacbaf13fffd56b97a,CVE-2023-2454,7.2,HIGH,3,AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 068931a4d1fe76df88c5d16ff0208588,CVE-2024-10978,4.2,MEDIUM,2,AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N,core server,false,false
@@ -6,29 +7,48 @@ dim_cve_key,cve_id,cvss_base_score,severity_band,severity_band_order,cvss_vector
 087088e469e03bfffaf2511871e8a01e,CVE-2021-20229,,,,,,true,false
 09b67e1b5eb9cad52ab3e12e048c1423,CVE-2023-39418,3.1,LOW,1,AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N,core server,false,false
 0a9d8edcab2c0557e3de872c52b594cc,CVE-2022-1552,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+0b42d2fac4823b72049257b08b3fc584,CVE-2026-116331,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 0ea6c1a89686becf900f2e0177e0285a,CVE-2026-14680,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 0ec0d8d9f63c1028e5a6952899e73126,CVE-2026-19385,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,client,false,false
 107d919442eb6717f3031044f759d79a,CVE-2026-6575,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
 10c21b2a6d9f332e49e9b01acc1aee95,CVE-2021-32029,,,,,,true,false
 11b08b34ebe839a84b39f3044993f1b7,CVE-2026-16239,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 12a36c945bb4c8ef3caa9659cf477c60,CVE-2022-41862,3.7,LOW,1,AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N,client,false,false
+13f1417e6e2b3372b22e368e94d5f3b4,CVE-2026-116309,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 1488f0961f732472b55213f1382d38f9,CVE-2026-14669,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+1567a36942ef82e5fa77af73a191768d,CVE-2026-116306,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 162faeb8eac9237985df214175da67f2,CVE-2026-2006,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 16b8fecf251709d2495bf11c95f00bb3,CVE-2026-6474,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
+1a3dd5b1c8f7e9a4a191093fb62013f6,CVE-2026-116321,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
+1b2b5d84c1fa4bfc8c5029a646692905,CVE-2026-116303,3.1,LOW,1,AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
 1babeb2995efd3b75635d81d807fecd7,CVE-2026-14663,6.5,MEDIUM,2,AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N,contrib module,false,false
 1eebdcd807b3edaf5caec89da81051e8,CVE-2020-25695,,,,,,true,false
+1f9c43c5186328c557936fa073c33c69,CVE-2026-116332,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+20d3642d7e0c02a6211cb4eb707f2d88,CVE-2026-116325,8.0,HIGH,3,AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H,client,false,false
+22082fc9c15b5d71b1ba6588bae99722,CVE-2026-116335,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 22de8cfd14b555ee6bdbfe7e5684ec28,CVE-2026-2005,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,contrib module,false,false
 230247c47e7b21d53eb0777005acc0f9,CVE-2025-1094,8.1,HIGH,3,AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 23ee051029b8108cb9a9bf45fb2b547f,CVE-2026-14681,4.2,MEDIUM,2,AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N,core server,false,false
 2598390ebf8ff5035be4c9d9a5fa8c71,CVE-2026-6477,8.8,HIGH,3,AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H,client,false,false
+2686b02cefa44b4f12116521838d9794,CVE-2026-120154,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
+26a6ec7c6cb10ae58fe2d6659d868020,CVE-2026-116308,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,contrib module,false,false
+28b1aaf508ab43449851415b610d1fff,CVE-2026-116315,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 291b099a0d95bf77f847c76585cef01c,CVE-2026-14672,5.3,MEDIUM,2,AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N,core server,false,false
+29c626e886788d510bab0e9fe7c39c93,CVE-2026-116322,5.3,MEDIUM,2,AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L,core server,false,false
 2b6a557a6eccfe5ccb7da0d9bd921a57,CVE-2026-18408,8.8,HIGH,3,AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H,client,false,false
+2fdb3770edac42dbf46eaeb966f74011,CVE-2026-116330,8.8,HIGH,3,AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H,client,false,false
 305887cd03fc87c47421f20d3ce3a955,CVE-2021-3449,,,,,,true,false
 33c9b8a5ecc703d6e2d593cf25c89950,CVE-2025-4207,5.9,MEDIUM,2,AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H,core server,false,false
 363a952a0f34c5651d3344502a356566,CVE-2026-2004,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,contrib module,false,false
+366218d049ed2b497ae1a21f7b409e16,CVE-2026-120139,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+37b9683b37cc69191973a9a80eafa075,CVE-2026-116320,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 3c55a44125b795b7624ce457152b72ec,CVE-2026-6472,5.4,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N,core server,false,false
+42020c79798c262acc1ec46f416b074f,CVE-2026-116333,6.5,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N,core server,false,false
 42e519e4b8dcaca632d3f1f537268785,CVE-2026-14678,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,contrib module,false,false
 47045a6bac926783210b6257e0d909b3,CVE-2026-6475,8.8,HIGH,3,AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H,client,false,false
+4a3a8187bbcbd0c738431e64fd6cef6a,CVE-2026-120153,7.2,HIGH,3,AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+4aef17df189e15079c3898676d60bd15,CVE-2026-120150,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+51c66fba57661019c424b07144f76662,CVE-2026-116316,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 5443b2328327ac31ba58b0744beba23a,CVE-2026-15741,8.8,HIGH,3,AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H,core server,false,false
 54540d86c158bcf6b594efafb2a86407,CVE-2018-1058,,,,,,true,false
 55238d312c5e4c12f30044da45231fa0,CVE-2024-7348,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
@@ -36,28 +56,44 @@ dim_cve_key,cve_id,cvss_base_score,severity_band,severity_band_order,cvss_vector
 575e8560f9cb102cf2de080182788480,CVE-2026-15742,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,contrib module,false,false
 59a47b5a6afb5f26478b7f23e3511096,CVE-2026-14671,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,contrib module,false,false
 5a0974cdcdc791597e5ddc6564c252a2,CVE-2021-3677,,,,,,true,false
+5a77269eb2007dc9f6dc380970ad4f1f,CVE-2026-116328,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 5b69cf8a895b085e4e3f25201096eacb,CVE-2023-5869,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+5ce4ae4d946975453e1ba5b3a82eab47,CVE-2026-120147,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,contrib module,false,false
 5d7b9adcbe1c629ec722529dd12e5129,(not applicable),,,,,,true,true
 5e3fedc9f7496281744d79789c103059,CVE-2026-14677,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+5f4e3149823f3d6df187f9abc14e59ba,CVE-2026-16237,5.4,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N,core server,false,false
+64f34aa72664dac92873eb63c9ae9886,CVE-2026-116313,7.2,HIGH,3,AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H,client,false,false
 677104e447ed036a67e50efc922653e3,CVE-2026-6473,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 68c3777bcdab005450ba10c4f57a63a3,CVE-2026-6476,7.2,HIGH,3,AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H,client,false,false
+6a813de972ffdd3430f8cb9d594c2d05,CVE-2026-116307,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 6bb61e3b7bce0931da574d19d1d82c88,(unknown),,,,,,true,true
+6e605c65aeca92a00f58a61d6b8e101d,CVE-2026-116310,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
 6ee08edeecdf54f26dce717a9c4afafb,CVE-2023-5868,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
+727b61809b740e2fe66148b72a58af63,CVE-2026-116304,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+7356958efb4cd474afb5500a71867b8b,CVE-2026-116312,5.4,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N,core server,false,false
 73b652c1b2864d1bf0dfd5b7f628d018,CVE-2026-14662,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 762a46523bcb117a6e9d36638d16a08d,CVE-2024-10979,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 785d6941a9846e7b879fb1c133288fb3,CVE-2025-8713,3.1,LOW,1,AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
 7c7c69245b7b4b599f6d21a27f79cd96,CVE-2006-2313,,,,,,true,false
 8029c87eff00ba3b6af4a7c705c85bb3,CVE-2026-2003,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
+823beeeb76a440dc7b07f7a927150898,CVE-2026-6460,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 832d10d379faffa85293e8ed63734b3b,CVE-2026-6638,3.7,LOW,1,AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N,core server,false,false
+84b400ad2995e41d5d0b4332d6cf6e8c,CVE-2026-14661,8.1,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H,contrib module,false,false
 84d2f3e04f3158d172f5645f54c8e081,CVE-2026-14673,3.8,LOW,1,AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:L/A:N,contrib module,false,false
 8667f101288f51be6c4d2c49a0adf48f,CVE-2024-10977,3.1,LOW,1,AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N,client,false,false
+892248ff221760c6a4907dbc484cfa80,CVE-2026-120151,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 8df643ef6ac73c0b2b8a87dae3c528d8,CVE-2021-23222,3.7,LOW,1,AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N,client,false,false
+927f1827a745552dafeb010fc769e8d8,CVE-2026-6467,7.2,HIGH,3,AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+933cf8f65b6b115f781f4bb5bbe19390,CVE-2026-120142,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 9392fda0c6d761aad3bad37089676d4a,CVE-2026-14676,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,contrib module,false,false
 942f6b7ded14b5cc4110b2dd3327c4c7,CVE-2021-23214,8.1,HIGH,3,AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+94a65f6d294042acac285c3b248c3a45,CVE-2026-116326,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 974c10353b4f39101842d78d2632b7e6,CVE-2026-6471,7.2,HIGH,3,AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 9aaa4b86b928946e5d2538940fd38ac2,CVE-2025-12818,5.9,MEDIUM,2,AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H,core server,false,false
 9ab901b9e07a77b46f32c5df8e9b0eca,CVE-2026-6478,6.5,MEDIUM,2,AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N,core server,false,false
 9e0d048ba4af79d659c43ba6acc6a47f,CVE-2021-32027,,,,,,true,false
+a58c0651cc1c1ba86c9d58f64bf45db1,CVE-2026-116317,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+a6613f4dbf1b2c1e82ce02d51d803a37,CVE-2026-116311,5.4,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N,core server,false,false
 a6ddf2a004fe163c6a3515a21c32b0e3,CVE-2026-16241,3.8,LOW,1,AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:L,client,false,false
 a8e2f7cfa881256ee5d261f1dcf01d4b,CVE-2026-18024,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
 aaba8e7456cedaf696f5155c450731a2,CVE-2025-8714,8.8,HIGH,3,AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H,core server,false,false
@@ -65,10 +101,12 @@ ae0e068b92f1603b643f9f50d5b07338,CVE-2026-14679,8.2,HIGH,3,AV:N/AC:L/PR:N/UI:N/S
 ae4dfc96b8a43928bce55a425db33b22,CVE-2024-0985,8.0,HIGH,3,AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H,core server,false,false
 aede4a0e03c7cda1ff8f0ace95c9e781,CVE-2025-8715,8.8,HIGH,3,AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H,core server,false,false
 b195b0c190b21e575007d889aeffa279,CVE-2026-14664,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+b719e3cd065d599f0c9dbfb394199faa,CVE-2026-120146,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N,core server,false,false
 b9d4cc68b9aa67b02345695dcd0ed9ea,CVE-2026-6470,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L,core server,false,false
 bde377009c76d6bd778ff21a93f688de,CVE-2020-25694,,,,,,true,false
 bf0bf534da72c831cffe3e21cb6ef072,CVE-2012-0868,,,,,,true,false
 bf41945ac67302fa56604c3d241d2717,CVE-2024-4317,3.1,LOW,1,AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
+bf6b8ac811f05a00544255c9c5a74df0,CVE-2026-120149,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 bfcf27736ba561da1e8154879d151cdc,CVE-2026-6479,7.5,HIGH,3,AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H,core server,false,false
 c56c7509fd0ce3e1d15cf537391f17ed,CVE-2023-2455,4.2,MEDIUM,2,AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N,core server,false,false
 c704cf87586c12d85992a3e1f25d8f47,CVE-2022-2625,7.1,HIGH,3,AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H,core server,false,false
@@ -78,12 +116,26 @@ cc2e2deea62ad2cac47414c19152cc38,CVE-2020-25696,,,,,,true,false
 cde8b087d9fc0a26d66b1f0b0761382c,CVE-2017-7484,,,,,,true,false
 cea6232bfe6202f093f1c9d10cf70e0c,CVE-2020-1720,,,,,,true,false
 cf71347eaa8a126c6898f2bc44a591a6,CVE-2020-14349,,,,,,true,false
+d0f51437a692b7818cb231eabe4d0a5a,CVE-2026-116318,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,client,false,false
+d15551f15f528d194763d34a92cc82f3,CVE-2026-120141,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 d439e951676f351c8820b9f64f8b63c8,CVE-2021-32028,,,,,,true,false
 d582f2ee842089901079816f0db02f0d,CVE-2026-14666,4.2,MEDIUM,2,AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N,core server,false,false
+d7a2e9f59496b9a78a5b409f4c21a6f3,CVE-2026-116323,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 dba3325f262c3ac505ff44da9918c098,CVE-2026-6637,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,contrib module,false,false
+dbefe3939ccd17890c94be3a42b87958,CVE-2026-116329,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+dc4dc73f3b727e8aaff9b12d916111ef,CVE-2026-116327,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
+e0283e817b0b5b7e8b548c43e8727419,CVE-2026-120148,8.1,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N,core server,false,false
+e0cd45fc45ad8a40f297373717f5cfb9,CVE-2026-120152,4.3,MEDIUM,2,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,core server,false,false
+e1fbe9a73a05fe382f75772011fb7951,CVE-2026-116314,8.8,HIGH,3,AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H,client,false,false
+e2d74cbf20211d2cd2fd492804241007,CVE-2026-116336,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+e5ef0a6c0e1e0c49d967bae567b29a22,CVE-2026-120144,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+e60a43fa25dfd5136fdaf1609cf1a056,CVE-2026-18447,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 e94f0d93a38a0ed5ae81ac8639337ce7,CVE-2026-14668,8.1,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H,core server,false,false
 e9c84f2a54b575341381837112a2fb16,CVE-2023-5870,2.2,LOW,1,AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:L,core server,false,false
+f19171686cedd29da5ba41a50842ac2a,CVE-2026-120143,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+f214ca0c7d0c8adc3cc6c480b77fa412,CVE-2026-116319,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 f6e4b93dc6380334199e79ff71889f21,CVE-2026-16238,8.8,HIGH,3,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
+f71b70a0f5bf0a3da9485fb337c49213,CVE-2026-120145,8.8,HIGH,3,AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H,core server,false,false
 f92a44950bcebdb3e616158364da259d,CVE-2023-39417,7.5,HIGH,3,AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H,core server,false,false
 fa978439e440699e66ab6cd47dc5556f,CVE-2024-10976,4.2,MEDIUM,2,AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N,core server,false,false
 fdf80bdfe5ece9e86dbbf4f5f363fb9c,CVE-2026-6469,3.8,LOW,1,AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:L,core server,false,false
