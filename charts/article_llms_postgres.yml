@@ -22,7 +22,7 @@ width: 1100
 # board-wide settings the charts were authored against are restated:
 # fix_analysis stacks its bars vertically, and git_activity pins the churn
 # chart's series (the release-year, CVE-split and list colors come from
-# charts/meta.yml). Both variables are fixed inputs, so each is hidden
+# charts/meta.yml). Every variable is a fixed input, so each is hidden
 style:
   text:
     font: { family: "Inter Variable", size: 17, line_height: 1.7 }
@@ -37,6 +37,11 @@ style:
           "12-month average": category[4]
 
 variables:
+  # the date range the imported charts filter on (the picker on their
+  # boards), left unset: every chart in the article shows every date
+  dates:
+    input: daterange
+    visible: false
   # the day the prose was written: every figure the text quotes is read as of it
   article_as_of:
     input: date

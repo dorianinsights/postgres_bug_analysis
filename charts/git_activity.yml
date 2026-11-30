@@ -23,7 +23,15 @@ notes: >
 # The option list and the default are written once, on size_classes, as YAML
 # anchors (&file_classes, &source_classes); the other three reuse them with
 # *aliases. To give one chart a different default, write its list out there.
+#
+# `dates` is the date-range picker (presets in charts/meta.yml): a chart over
+# weeks, quarters or cycles shows the ones that start in the range (the
+# 12-month churn average still reaches back before it); the AI table, the
+# hour-of-day chart and its KPIs count the commits made in it. The codebase
+# composition charts are each major's latest tree, so they take no dates
 variables:
+  dates:
+    input: daterange
   size_classes:
     label: "Codebase size — file classes"
     options:
@@ -78,6 +86,7 @@ queries:
       -- the backpatch stream only (branch_scope): a released major's branch also
       -- carries its own pre-GA beta work, which is development, not fixes
       WHERE dm.is_released AND fc.branch_scope = 'stable' AND NOT fc.is_housekeeping
+        AND {{ filter_date_range('quarter', dates) }}
       GROUP BY 1
       ORDER BY 1
 
@@ -101,6 +110,7 @@ queries:
       WHERE
         (fc.branch_scope = 'stable' OR (fc.branch_scope = 'beta' AND dm.lifecycle = 'beta'))
         AND NOT fc.is_housekeeping
+        AND {{ filter_date_range('quarter', dates) }}
       GROUP BY 1, 2
       ORDER BY 1, 2
 
@@ -127,6 +137,7 @@ queries:
       INNER JOIN {{ ref('dim_version') }} AS dv ON fc.dim_version_key = dv.dim_version_key
       INNER JOIN {{ ref('dim_major') }} AS dm ON fc.dim_major_key = dm.dim_major_key
       WHERE dv.minor > 0 AND NOT fc.is_housekeeping
+        AND {{ filter_date_range('dv.release_dt', dates) }}
       -- by month + major: an out-of-band re-release shares its calendar month with
       -- the scheduled release (e.g. 18.2 and OOB 18.3 both "Feb 26"), so fold them
       -- into one bar rather than colliding on the (release, major) key.
@@ -155,6 +166,7 @@ queries:
       -- file classes chosen by the per-chart dropdown (defaults to hand-written
       -- source; add translations / test_fixtures to include them here)
       WHERE {{ filter('bsz.file_class', size_classes) }}
+        AND {{ filter_date_range('bsz.week_start', dates) }}
       GROUP BY bsz.week_start, dm.major_label
       ORDER BY bsz.week_start
 
@@ -281,6 +293,8 @@ queries:
         SELECT
           'Q' || QUARTER(quarter) || ' ' || STRFTIME(quarter, '%y') AS quarter,
           EPOCH(quarter)::BIGINT AS quarter_seq,
+          -- the quarter's first day, for the date-range filter below
+          q.quarter AS quarter_dt,
           adds,
           deletes,
           -- 12-month rolling average of total churn = this quarter and the three before
@@ -288,13 +302,21 @@ queries:
         FROM q
       )
 
-      SELECT lb.quarter, lb.quarter_seq, 'total churn (adds + deletes)' AS series, lb.adds + lb.deletes AS lines FROM labeled AS lb
+      -- the quarters in the range, after the average, so the first ones
+      -- average real history
+      , shown AS (
+        SELECT quarter, quarter_seq, adds, deletes, churn_12m
+        FROM labeled
+        WHERE {{ filter_date_range('quarter_dt', dates) }}
+      )
+
+      SELECT sh.quarter, sh.quarter_seq, 'total churn (adds + deletes)' AS series, sh.adds + sh.deletes AS lines FROM shown AS sh
       UNION ALL
-      SELECT lb.quarter, lb.quarter_seq, '12-month average' AS series, lb.churn_12m FROM labeled AS lb
+      SELECT sh.quarter, sh.quarter_seq, '12-month average' AS series, sh.churn_12m FROM shown AS sh
       UNION ALL
-      SELECT lb.quarter, lb.quarter_seq, 'lines added' AS series, lb.adds FROM labeled AS lb
+      SELECT sh.quarter, sh.quarter_seq, 'lines added' AS series, sh.adds FROM shown AS sh
       UNION ALL
-      SELECT lb.quarter, lb.quarter_seq, 'lines deleted' AS series, lb.deletes FROM labeled AS lb
+      SELECT sh.quarter, sh.quarter_seq, 'lines deleted' AS series, sh.deletes FROM shown AS sh
       ORDER BY 2, 3
 
   churn_vs_average:
@@ -316,6 +338,7 @@ queries:
         WHERE dc.is_representative_commit
           AND NOT dc.is_housekeeping
           AND {{ filter('cf.file_class', stable_churn_classes) }}
+          AND {{ filter_date_range('quarter', dates) }}
         GROUP BY 1
       )
 
@@ -343,6 +366,7 @@ queries:
         ROUND(COUNT(*) * 1.0 / COUNT(DISTINCT fc.fix_key), 2) AS branches_per_fix
       FROM {{ ref('dim_commit') }} AS fc
       WHERE fc.branch_scope = 'stable' AND NOT fc.is_housekeeping
+        AND {{ filter_date_range('quarter', dates) }}
       GROUP BY 1
       ORDER BY 1
 
@@ -367,6 +391,7 @@ queries:
       WHERE dc.branch_scope = 'trunk'
         AND NOT dc.is_housekeeping
         AND {{ filter('cf.file_class', trunk_churn_classes) }}
+        AND {{ filter_date_range('quarter', dates) }}
       GROUP BY DATE_TRUNC('quarter', cf.commit_dt), cf.subsystem
       ORDER BY quarter, cf.subsystem
 
@@ -382,6 +407,7 @@ queries:
         COUNT(DISTINCT fix_key) AS fixes
       FROM {{ ref('dim_commit') }}
       WHERE has_ai_involvement AND NOT is_housekeeping
+        AND {{ filter_date_range('quarter', dates) }}
       GROUP BY 1
       ORDER BY 1
 
@@ -404,6 +430,7 @@ queries:
         role,
         COUNT(DISTINCT fix_key) AS fixes
       FROM roles
+      WHERE {{ filter_date_range('quarter', dates) }}
       GROUP BY 1, 2
       ORDER BY 1, 2
 
@@ -427,6 +454,7 @@ queries:
         MIN(ai_rationale) AS evidence
       FROM {{ ref('dim_commit') }}
       WHERE has_ai_involvement
+        AND {{ filter_date_range('commit_dt', dates) }}
       GROUP BY 2
       -- subject breaks same-day ties so the table's page order is deterministic
       ORDER BY 1 DESC, 2
@@ -450,6 +478,7 @@ queries:
         CASE WHEN status <> 'open' THEN full_fix_cnt END AS full_cycle
       FROM {{ ref('dim_release') }}
       WHERE cycle_start_dt IS NOT NULL
+        AND {{ filter_date_range('cycle_start_dt', dates) }}
       ORDER BY 2
 
   cycle_age:
@@ -462,15 +491,15 @@ queries:
   commits_by_hour:
     notes: >
       Distribution of commits across the hour of the UTC day (0-23), by committer
-      timestamp -- when in the day commits actually land. All commits in
-      dim_commit. A round-the-clock shape from a global contributor base with a
-      broad afternoon-UTC peak (US morning + Europe afternoon).
+      timestamp -- when in the day commits actually land. Every dim_commit
+      commit made in the chosen dates.
     sql: |
       SELECT
         EXTRACT(year FROM commit_ts AT TIME ZONE 'UTC')::INTEGER AS year_utc,
         EXTRACT(hour FROM commit_ts AT TIME ZONE 'UTC')::INTEGER AS hour_utc,
         COUNT(*)::BIGINT AS commit_cnt
       FROM {{ ref('dim_commit') }}
+      WHERE {{ filter_date_range('commit_dt', dates) }}
       GROUP BY 1, 2
       ORDER BY 1, 2
 
@@ -481,6 +510,7 @@ queries:
         SELECT EXTRACT(hour FROM commit_ts AT TIME ZONE 'UTC') * 60
           + EXTRACT(minute FROM commit_ts AT TIME ZONE 'UTC') AS minute_of_day
         FROM {{ ref('dim_commit') }}
+        WHERE {{ filter_date_range('commit_dt', dates) }}
       ),
 
       stats AS (

@@ -22,6 +22,13 @@ style:
     max_height: 360
     bar: { stack: zero, orientation: vertical }
 
+# the date-range picker (presets in charts/meta.yml): the per-release charts
+# show the releases shipped in the range, plus the open release's so-far bar
+# while its cycle began in it; the AI chart the months that start in it
+variables:
+  dates:
+    input: daterange
+
 queries:
 
   fix_count:
@@ -37,6 +44,7 @@ queries:
         SUM(fix_cnt) AS fix_cnt
       FROM {{ ref('fct_fix_origins_agg') }}
       WHERE status = 'shipped' AND NOT is_out_of_band AND NOT is_partial_window
+        AND {{ filter_date_range('release_dt', dates) }}
       GROUP BY 1, 2, 3
       ORDER BY 2
 
@@ -57,6 +65,7 @@ queries:
           SUM(security_fix_cnt) AS cve_fixes
         FROM {{ ref('fct_fix_origins_agg') }}
         WHERE status = 'shipped' AND NOT is_out_of_band AND NOT is_partial_window
+          AND {{ filter_date_range('release_dt', dates) }}
         GROUP BY release_dt
       )
 
@@ -88,6 +97,7 @@ queries:
         SUM(security_fix_cnt)::DOUBLE / NULLIF(SUM(fix_cnt), 0) AS cve_pct
       FROM {{ ref('fct_fix_origins_agg') }}
       WHERE status = 'shipped' AND NOT is_out_of_band AND NOT is_partial_window
+        AND {{ filter_date_range('release_dt', dates) }}
       GROUP BY 1, 2
       ORDER BY 2
 
@@ -107,6 +117,7 @@ queries:
           SUM(security_hardening_cnt) AS hardening_fixes
         FROM {{ ref('fct_fix_origins_agg') }}
         WHERE status = 'shipped' AND NOT is_out_of_band AND NOT is_partial_window
+          AND {{ filter_date_range('release_dt', dates) }}
         GROUP BY release_dt
       )
 
@@ -138,6 +149,7 @@ queries:
         SUM(security_hardening_cnt)::DOUBLE / NULLIF(SUM(fix_cnt), 0) AS hardening_pct
       FROM {{ ref('fct_fix_origins_agg') }}
       WHERE status = 'shipped' AND NOT is_out_of_band AND NOT is_partial_window
+        AND {{ filter_date_range('release_dt', dates) }}
       GROUP BY 1, 2
       ORDER BY 2
 
@@ -169,6 +181,7 @@ queries:
         documentation_rate AS rate
       FROM {{ ref('fct_fix_origins_agg') }}
       WHERE status = 'shipped' AND NOT is_out_of_band AND NOT is_partial_window
+        AND {{ filter_date_range('release_dt', dates) }}
       ORDER BY 2, 3
 
   fix_commit_origins:
@@ -201,6 +214,14 @@ queries:
         documentation_rate AS rate
       FROM {{ ref('fct_fix_origins_agg') }}
       WHERE NOT is_out_of_band AND NOT is_partial_window
+        -- the open release ships after any preset's end: dated by its cycle's start
+        AND (
+          {{ filter_date_range('release_dt', dates) }}
+          OR dim_release_key IN (
+            SELECT dim_release_key FROM {{ ref('dim_release') }}
+            WHERE status = 'open' AND {{ filter_date_range('cycle_start_dt', dates) }}
+          )
+        )
       ORDER BY 2, 3
 
   fix_origin_shares:
@@ -223,6 +244,7 @@ queries:
         COALESCE(fix_cnt, 0) AS fix_cnt
       FROM {{ ref('fct_fix_origins_agg') }}
       WHERE status = 'shipped' AND NOT is_out_of_band AND NOT is_partial_window
+        AND {{ filter_date_range('release_dt', dates) }}
       ORDER BY 2, 3
 
   ai_commits:
@@ -239,6 +261,7 @@ queries:
       FROM {{ ref('fct_origin_activity_monthly_agg') }}
       -- from the first month with a disclosed AI involvement
       WHERE month_dt >= (SELECT MIN(month_dt) FROM {{ ref('fct_origin_activity_monthly_agg') }} WHERE ai_commit_cnt > 0)
+        AND {{ filter_date_range('month_dt', dates) }}
       ORDER BY 1, 2
 
 charts:

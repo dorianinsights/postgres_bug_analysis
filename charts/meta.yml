@@ -9,6 +9,13 @@
 source: warehouse
 
 style:
+  # the time-series boards' date-range picker: a field reading "All dates"
+  # until a range is chosen, its preset menu beside the calendar (dct adds
+  # "Custom"). The windows are calendar-aligned: "Last 12 months" is this
+  # month and the eleven before it, "Last 5 years" this year and the four
+  # before it, so a monthly or yearly chart shows whole months or years
+  variables:
+    presets: [last_3_months, last_6_months, last_12_months, last_24_months, last_5_years, year_to_date, previous_1_year]
   charts:
     # a bar many times its neighbours is the finding on these boards (the
     # latest releases, the AI-disclosure months), so it is drawn at its true

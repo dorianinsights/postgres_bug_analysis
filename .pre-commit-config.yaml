@@ -50,10 +50,17 @@ repos:
       # on the dbt project's model schema .yml files. Triggers only when a charts/
       # board changes (files:), then validates the whole charts/ tree
       # (pass_filenames: false) so cross-board references are checked too.
-      # Mirrors .claude/hooks/dct-validate.sh. Needs no database connection.
+      # Mirrors .claude/hooks/dct-validate.sh, --warehouse included: every
+      # query also runs past transform.duckdb (read-only).
+      # WORKAROUND dbt-charts#172 (open as of dct 0.13.0): the static column
+      # check skips a query that calls filter() or filter_date_range(). On a
+      # dct upgrade, check #172: once it is fixed, --warehouse is optional
+      # here (keep it only if the extra check is still wanted). A missing or write-locked warehouse only
+      # warns (WARN-WAREHOUSE-CHECK-UNAVAILABLE), so a fresh clone or a
+      # running dbt build never blocks a commit.
       - id: dct-validate
         name: dct validate (charts)
-        entry: ./venv/bin/dct validate charts
+        entry: ./venv/bin/dct validate --warehouse charts
         language: system
         pass_filenames: false
         files: ^charts/.*\.ya?ml$

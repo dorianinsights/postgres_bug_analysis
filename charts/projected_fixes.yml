@@ -47,6 +47,14 @@ style:
           "committed fixes by origin": category[4]
           "list messages": category[5]
 
+# the date-range picker (presets in charts/meta.yml): the history charts and
+# the scorecard read the releases shipped in the range (the pace chart keeps
+# the open cycle while it began in it). The KPIs and the estimates are the
+# open release, which no range moves
+variables:
+  dates:
+    input: daterange
+
 queries:
   next_wrap:
     notes: Days until the next scheduled wrap (the content cutoff).
@@ -121,12 +129,13 @@ queries:
       FROM {{ ref('fct_fix_projections') }} AS prj
       INNER JOIN {{ ref('dim_release') }} AS rel ON prj.dim_release_key = rel.dim_release_key
       WHERE rel.status = 'shipped' AND (prj.method_family = 'signal' OR prj.projection_method = 'blended')
+        AND {{ filter_date_range('rel.release_dt', dates) }}
       ORDER BY 1, prj.method_order
 
   method_scorecard:
     notes: >
-      Every method's backtest over the shipped releases it could be replayed
-      for: mean error (bias, negative = under-called) and mean absolute error.
+      Every method's backtest over the shipped releases in the chosen dates
+      it could be replayed for: mean error (bias, negative = under-called) and mean absolute error.
       The signal methods are replayed at today's cycle age, so their rows
       re-rank as the cycle ages; the series and seasonal rows are stable.
     formats: { bias: one_decimal, mean_abs_error: one_decimal }
@@ -140,6 +149,7 @@ queries:
       FROM {{ ref('fct_fix_projections') }} AS prj
       INNER JOIN {{ ref('dim_release') }} AS rel ON prj.dim_release_key = rel.dim_release_key
       WHERE rel.status = 'shipped'
+        AND {{ filter_date_range('rel.release_dt', dates) }}
       GROUP BY 1, 2
       ORDER BY 5
 
@@ -150,15 +160,15 @@ queries:
     sql: |
       SELECT release_dt AS ships_at_dt, 'per bug report' AS estimator, ROUND(fix_per_early_report, 2) AS ratio
       FROM {{ ref('dim_release') }}
-      WHERE NOT is_out_of_band AND NOT is_partial_window AND fix_per_early_report IS NOT NULL
+      WHERE NOT is_out_of_band AND NOT is_partial_window AND fix_per_early_report IS NOT NULL AND {{ filter_date_range('release_dt', dates) }}
       UNION ALL
       SELECT release_dt AS ships_at_dt, 'per 100 list messages', ROUND(fix_per_early_message * 100, 2)
       FROM {{ ref('dim_release') }}
-      WHERE NOT is_out_of_band AND NOT is_partial_window AND fix_per_early_message IS NOT NULL
+      WHERE NOT is_out_of_band AND NOT is_partial_window AND fix_per_early_message IS NOT NULL AND {{ filter_date_range('release_dt', dates) }}
       UNION ALL
       SELECT release_dt AS ships_at_dt, 'per committed fix', ROUND(fix_per_early_fix, 2)
       FROM {{ ref('dim_release') }}
-      WHERE NOT is_out_of_band AND NOT is_partial_window AND fix_per_early_fix IS NOT NULL
+      WHERE NOT is_out_of_band AND NOT is_partial_window AND fix_per_early_fix IS NOT NULL AND {{ filter_date_range('release_dt', dates) }}
       ORDER BY 1, 2
 
   pace_history:
@@ -180,6 +190,11 @@ queries:
       FROM {{ ref('dim_release') }}
       WHERE NOT is_out_of_band AND NOT is_partial_window
         AND (distinct_fix_cnt IS NOT NULL OR status = 'open')
+        -- the open release ships after any preset's end: dated by its cycle's start
+        AND (
+          (status <> 'open' AND {{ filter_date_range('release_dt', dates) }})
+          OR (status = 'open' AND {{ filter_date_range('cycle_start_dt', dates) }})
+        )
       ORDER BY 2
 
 charts:

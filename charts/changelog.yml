@@ -21,6 +21,15 @@ style:
     # the 13-swatch palette and the fix-category colors come from
     # charts/meta.yml
 
+# the date-range picker (presets in charts/meta.yml): every per-release chart,
+# its trend fits and the release table read the releases shipped in the
+# range. The open release's projections and the KPIs (the latest and the
+# open release) take no dates: the projection chart always ends in the
+# scenarios, after the history in the range
+variables:
+  dates:
+    input: daterange
+
 queries:
   latest_release:
     notes: >
@@ -76,6 +85,7 @@ queries:
       FROM {{ ref('dim_version') }} AS dv
       INNER JOIN {{ ref('dim_major') }} AS dm ON dv.dim_major_key = dm.dim_major_key
       WHERE dv.minor > 0 AND NOT dv.is_out_of_band
+        AND {{ filter_date_range('dv.release_dt', dates) }}
       ORDER BY 1, dv.major
 
   fct_release_categories_agg:
@@ -86,6 +96,7 @@ queries:
       SELECT release_dt AS release_dt, category, category_order, fix_cnt
       FROM {{ ref('fct_release_categories_agg') }}
       WHERE NOT is_out_of_band
+        AND {{ filter_date_range('release_dt', dates) }}
       ORDER BY 1, 3
 
   oob_categories:
@@ -97,6 +108,7 @@ queries:
       SELECT STRFTIME(release_dt, '%Y-%m') || ' re-release' AS release, category, category_order, fix_cnt
       FROM {{ ref('fct_release_categories_agg') }}
       WHERE is_out_of_band
+        AND {{ filter_date_range('release_dt', dates) }}
       ORDER BY 1, 3
 
   security_by_release:
@@ -113,6 +125,7 @@ queries:
         COUNT(*) AS fix_cnt
       FROM {{ ref('fct_fixes') }}
       WHERE NOT is_out_of_band AND cves IS NOT null
+        AND {{ filter_date_range('release_dt', dates) }}
       GROUP BY ALL
       ORDER BY 1, 3
 
@@ -127,6 +140,7 @@ queries:
         COUNT(DISTINCT wc.contributor) AS contributors
       FROM {{ ref('fct_release_contributors_agg') }} AS wc
       WHERE NOT wc.is_out_of_band
+        AND {{ filter_date_range('wc.release_dt', dates) }}
       GROUP BY 1, 2
       ORDER BY 1, 2 DESC
 
@@ -138,8 +152,8 @@ queries:
 
   release_trend:
     notes: >
-      Least-squares trendlines over full-quarter release totals (the partial
-      first release excluded): one fit over all releases, one excluding the latest
+      Least-squares trendlines over the full-quarter release totals shipped in
+      the chosen dates (the partial first release excluded): one fit over all releases, one excluding the latest
       release as a sensitivity check.
     sql: |
       WITH fullq AS (
@@ -148,6 +162,7 @@ queries:
                distinct_fix_cnt
         FROM {{ ref('dim_release') }}
         WHERE NOT is_out_of_band AND NOT is_partial_window AND status = 'shipped'
+          AND {{ filter_date_range('release_dt', dates) }}
       ),
       fit_all AS (
         SELECT REGR_SLOPE(distinct_fix_cnt, slot) AS b, REGR_INTERCEPT(distinct_fix_cnt, slot) AS a FROM fullq
@@ -163,7 +178,7 @@ queries:
       ORDER BY 1
 
   security_trend:
-    notes: Same two trendlines fitted to the security-fix totals per release.
+    notes: Same two trendlines fitted to the security-fix totals per release in the chosen dates.
     sql: |
       WITH fullq AS (
         SELECT release_dt AS release_dt,
@@ -171,6 +186,7 @@ queries:
                security_fix_cnt
         FROM {{ ref('dim_release') }}
         WHERE NOT is_out_of_band AND NOT is_partial_window AND status = 'shipped'
+          AND {{ filter_date_range('release_dt', dates) }}
       ),
       fit_all AS (
         SELECT REGR_SLOPE(security_fix_cnt, slot) AS b, REGR_INTERCEPT(security_fix_cnt, slot) AS a FROM fullq
@@ -201,6 +217,7 @@ queries:
         FROM {{ ref('dim_version') }} AS dv
         INNER JOIN {{ ref('dim_release') }} AS dr ON dv.dim_release_key = dr.dim_release_key
         WHERE dv.minor > 0 AND NOT dv.is_out_of_band AND NOT dr.is_partial_window
+          AND {{ filter_date_range('dv.release_dt', dates) }}
       ),
       fit_all AS (SELECT REGR_SLOPE(n_items, t) AS b, REGR_INTERCEPT(n_items, t) AS a FROM sched),
       fit_ex AS (
@@ -219,6 +236,7 @@ queries:
       SELECT release_dt AS release_dt, distinct_fix_cnt
       FROM {{ ref('dim_release') }}
       WHERE NOT is_out_of_band AND status = 'shipped'
+        AND {{ filter_date_range('release_dt', dates) }}
       ORDER BY 1
 
   projections:
@@ -234,12 +252,13 @@ queries:
       ORDER BY prj.method_order
 
   release_table:
-    notes: All releases with headline numbers, newest first.
+    notes: The releases shipped in the chosen dates with headline numbers, newest first.
     sql: |
       SELECT release_dt AS release_dt, versions, distinct_fix_cnt, security_fix_cnt, distinct_cve_cnt,
              CASE WHEN is_out_of_band THEN 'yes' ELSE '' END AS is_out_of_band
       FROM {{ ref('dim_release') }}
       WHERE status = 'shipped'
+        AND {{ filter_date_range('release_dt', dates) }}
       ORDER BY 1 DESC
 
 charts:
@@ -368,7 +387,10 @@ charts:
     height: 340
     # severity order (the default is first-seen); legend.values filters as well
     # as orders, so the two trend layers' labels are listed too -- a layer
-    # label left out of the list drops out of the legend
+    # label left out of the list drops out of the legend. A date range can
+    # leave a band out (the UNSCORED CVEs are the early releases'), and an
+    # absent band simply has no entry
+    warnings_ignore: [WARN-LEGEND-VALUES-UNRESOLVED]
     style:
       key:
         legend:

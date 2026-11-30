@@ -355,10 +355,13 @@ the columns that mean the same thing on every board (`category`, `origin`,
 `list_name`, `release_year`, `security_class`, `hardening_class`). A board's
 own keys override it, and its own `category_colors` columns sit beside the
 folder's. A board that draws only some of a pinned column's values warns
-WARN-CATEGORY-COLOR-PIN-UNSEEN: `email_list_analysis` draws three of the
-four `origin` values ("embargoed security" cites no thread). That warning
-stays: ignoring it project-wide would also hide a misspelled pin. The
-boards:
+WARN-CATEGORY-COLOR-PIN-UNSEEN, unless every chart drawing that column
+reads a board variable (a filter may be what hides the value), and always
+when an undrawn pin is a near miss of a drawn value. So
+`email_list_analysis`, whose `origin` chart reads the date range, draws
+three of the four `origin` values ("embargoed security" cites no thread)
+without a warning. Never ignore the warning project-wide: it is what
+catches a misspelled pin. The boards:
 
 - `fix_analysis.yml` —
   source attribution: documented fixes per release by origin (counts and
@@ -407,8 +410,9 @@ boards:
   but takes the IMPORTING board's style and pins, and reads its variables
   there (the article defines its own `stable_churn_classes`, the source set
   its prose was written against, rather than importing git_activity's
-  dropdown, which a `ref` import could not hide). Both article variables are
-  fixed inputs, hidden with `visible: false` on each variable (there is no
+  dropdown, which a `ref` import could not hide, and an unset `dates` range
+  for the imported charts' date filter). Every article variable is a
+  fixed input, hidden with `visible: false` on each variable (there is no
   board-wide switch for the strip). A file reference must begin with a letter or an
   underscore, so a board another board imports from cannot carry a numeric
   prefix (`1_fix_analysis.charts.x` is read as a malformed chart, not a
@@ -419,7 +423,55 @@ boards:
   partial month or quarter, "I write this as of ...") stay literal.
 
 `dct serve` lists the boards that `server.nav_order` in `dbt_charts.yml`
-names first (`fix_analysis`), then the rest in file-name order.
+names first (`fix_analysis`), then the rest in file-name order. Its live
+reload watches the whole repo (only `.git`, `target`, `.dct` and a few
+cache folders are excluded, not `venv/`, `logs/` or `.playwright-mcp/`),
+so any process writing there reloads every open tab: a page that keeps
+refreshing means something keeps writing. A Playwright browser left open
+on a stopped server is one such writer: it appends its reconnect errors
+to `.playwright-mcp/` every few seconds, so close it after testing.
+
+**The date-range picker.** Every time-series board (`fix_analysis`,
+`changelog`, `git_activity`, `bug_reports`, `projected_fixes`,
+`email_list_analysis`) declares one `dates` variable (`input: daterange`,
+read as `{{ filter_date_range('col', dates) }}`), unset by default ("All
+dates"). Its preset menu is `style.variables.presets` in `charts/meta.yml`;
+the presets are calendar-aligned windows ending today. What each query
+filters:
+- A chart over buckets (weeks, months, quarters, years, releases, cycles)
+  shows the buckets whose first day falls in the range, so a range never
+  draws a partial first bucket. The filter names the bucket's own date (the
+  `DATE_TRUNC` alias, `release_dt`, `cycle_start_dt`); a text-labeled
+  bucket (a year, a "Q1 22" quarter) carries its date in a CTE column the
+  result leaves out, since an extra result column shows in the hover.
+- A moving average or trailing window is computed over every bucket and
+  filtered after it (`QUALIFY`, or a later CTE), so the range's first points
+  still average real history. A trend fit is fitted to the releases in the
+  range.
+- The open release ships after any preset's end, so a query that draws it
+  beside the shipped ones (the so-far bars, the pace charts) dates it by its
+  `cycle_start_dt`.
+- A summary with no time axis (the funnel, the latency and discussion
+  breakdowns, the tables, the hour-of-day chart, the median-latency and
+  commit-time KPIs) counts the records dated in the range.
+- Not filtered: the latest and open release's KPIs, estimates and
+  projection scenarios (the changelog's projection chart always ends in
+  them; a layer whose rows all filter out is an error), the
+  codebase composition (each major's latest tree), the three-month weekly
+  zooms and the last-year KPIs (their own fixed windows), and `fix_impact`,
+  which has no time axis.
+
+The article declares a hidden, unset `dates` too: an imported chart reads
+its variables on the importing board. A chart whose year labels can come
+down to one value states `axis_x: { type: nominal }`
+(`yearly_outcomes`, `yearly_latency`): dct draws a lone year label on a
+continuous axis, where the folder's `bar.overlap: none` is an error. A
+query that calls `filter_date_range` or `filter` is opaque to `dct
+validate`'s static column check (WARN-DBT-QUERY-COLUMNS-INDETERMINATE;
+dbt-labs/dbt-charts#172), so the per-edit hook and the pre-commit gate run
+`dct validate --warehouse`, which also checks every query against
+`transform.duckdb`. A missing or write-locked warehouse only warns
+(WARN-WAREHOUSE-CHECK-UNAVAILABLE) and the static checks still run.
 
 dct mechanics and quirks that shape the boards:
 
@@ -658,7 +710,9 @@ dct mechanics and quirks that shape the boards:
   `.sqlfluff`); the boards by `dct validate` (YAML schema + every query's
   columns against the compiled models); the package by `pytest`. The
   per-edit `.claude/hooks/` (`ruff-lint.sh`, `pyright-check.sh`,
-  `sqlfluff-lint.sh`, `dct-validate.sh`, `pytest.sh` on any `.py` change)
+  `sqlfluff-lint.sh`, `dct-validate.sh` (with `--warehouse`, so it also
+  checks each query against `transform.duckdb` when that is readable),
+  `pytest.sh` on any `.py` change)
   are **blocking** (exit 2 on a violation — fix it in the same turn, don't
   defer to commit); the `.pre-commit-config.yaml` gate (one-time setup:
   `./venv/bin/pre-commit install`) is the final backstop regardless of edit

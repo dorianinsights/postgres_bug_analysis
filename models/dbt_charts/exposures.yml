@@ -247,6 +247,7 @@ exposures:
 
     '
   depends_on:
+  - ref('dim_release')
   - ref('fct_fix_origins_agg')
   - ref('fct_origin_activity_monthly_agg')
   config:
@@ -257,6 +258,7 @@ exposures:
           ai_commits:
           - ref('fct_origin_activity_monthly_agg')
           fix_commit_origins:
+          - ref('dim_release')
           - ref('fct_fix_origins_agg')
           fix_count:
           - ref('fct_fix_origins_agg')

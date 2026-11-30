@@ -22,11 +22,19 @@ style:
     max_height: 340
     bar: { stack: zero }
 
+# the date-range picker (presets in charts/meta.yml): the monthly charts
+# show the months that start in the range, the KPI and the table the threads
+# started in it. The three-month weekly zoom and the last-year KPIs keep
+# their own windows
+variables:
+  dates:
+    input: daterange
+
 queries:
 
   monthly_traffic:
     notes: >
-      Monthly messages per list over the whole archive: all traffic and the
+      Monthly messages per list: all traffic and the
       fix-linked subset (messages whose thread a commit eventually cites) as
       two measures per list; the chart draws one series per measure x list
       (a y list with color). The last point is the CURRENT month, still
@@ -38,6 +46,7 @@ queries:
         COUNT(*) AS "all",
         COUNT(*) FILTER (WHERE is_fix_linked) AS "fix-linked"
       FROM {{ ref('fct_messages') }}
+      WHERE {{ filter_date_range('month_dt', dates) }}
       GROUP BY ALL
       ORDER BY 1, 2
     # whole counts on the end labels (the axis's compact tier would print 2.26k)
@@ -58,6 +67,7 @@ queries:
         COUNT(*) FILTER (WHERE is_fix_linked) / COUNT(*)::DOUBLE AS fix_linked_share
       FROM {{ ref('fct_messages') }}
       WHERE sent_dt < DATE_TRUNC('month', CURRENT_DATE)
+        AND {{ filter_date_range('month_dt', dates) }}
       GROUP BY 1, 2
       ORDER BY 1, 2
 
@@ -77,13 +87,14 @@ queries:
       FROM {{ ref('fct_threads') }}
       WHERE list_name = 'pgsql-hackers' AND is_new_thread
         AND DATE_TRUNC('month', started_dt) < DATE_TRUNC('month', CURRENT_DATE)
+        AND {{ filter_date_range('month_dt', dates) }}
       GROUP BY 1, 2
       ORDER BY 1, 2
 
   hackers_cite_latency:
     notes: >
       Median days from a new pgsql-hackers thread's start to the first commit
-      citing it, over cited threads -- the horizon within which the outcome
+      citing it, over the cited threads started in the chosen dates -- the horizon within which the outcome
       split above is roughly settled.
     sql: |
       SELECT
@@ -91,6 +102,7 @@ queries:
         COUNT(*) AS cited_threads
       FROM {{ ref('fct_threads') }}
       WHERE list_name = 'pgsql-hackers' AND is_new_thread AND is_cited
+        AND {{ filter_date_range('started_dt', dates) }}
 
   hackers_cited_share:
     notes: >
@@ -158,6 +170,7 @@ queries:
         cited_thread_cnt
       FROM {{ ref('fct_origin_activity_monthly_agg') }}
       WHERE origin != 'unknown_or_internal_security'
+        AND {{ filter_date_range('month_dt', dates) }}
       ORDER BY 1, 2
 
   ai_threads:
@@ -182,6 +195,7 @@ queries:
       FROM roles
       -- from the first month with a disclosed AI involvement
       WHERE started_dt >= (SELECT DATE_TRUNC('month', MIN(started_dt)) FROM {{ ref('fct_threads') }} WHERE has_ai_involvement)
+        AND {{ filter_date_range('month_dt', dates) }}
       GROUP BY 1, 2
       ORDER BY 1, 2
 
@@ -197,6 +211,7 @@ queries:
       FROM {{ ref('fct_threads') }}
       -- from the first month with a disclosed AI involvement
       WHERE started_dt >= (SELECT DATE_TRUNC('month', MIN(started_dt)) FROM {{ ref('fct_threads') }} WHERE has_ai_involvement)
+        AND {{ filter_date_range('month_dt', dates) }}
       GROUP BY 1, 2
       ORDER BY 1, 2
 
@@ -214,6 +229,7 @@ queries:
       FROM {{ ref('fct_threads') }}
       -- from the first month with a disclosed AI involvement
       WHERE started_dt >= (SELECT DATE_TRUNC('month', MIN(started_dt)) FROM {{ ref('fct_threads') }} WHERE has_ai_involvement)
+        AND {{ filter_date_range('month_dt', dates) }}
       GROUP BY 1
       ORDER BY 1
 
@@ -237,6 +253,7 @@ queries:
         is_acted_upon
       FROM {{ ref('fct_threads') }}
       WHERE has_ai_involvement
+        AND {{ filter_date_range('started_dt', dates) }}
       -- list + subject break same-day ties so the table's page order is deterministic
       ORDER BY 1 DESC, 2, 3
 
@@ -246,7 +263,7 @@ charts:
     type: line
     query: monthly_traffic
     title: "Monthly list traffic vs fix-linked traffic"
-    subtitle: "Messages per month, whole archive; fix-linked = the thread is eventually cited by a commit (recent months right-censored). The last point is the current month, still filling — a partial count, not a drop"
+    subtitle: "Messages per month; fix-linked = the thread is eventually cited by a commit (recent months right-censored). The last point is the current month, still filling — a partial count, not a drop"
     x: month_dt
     y: [all, fix-linked]
     color: list_name

@@ -57,8 +57,10 @@ pg-mail-sync ──> .cache/mbox/ ───────────────�
   `transform.duckdb`. Small marts also get a diffable CSV twin in
   `data/derived/`.
 - **Visualize.** The boards in `charts/` are plain YAML with SQL queries
-  against the marts. `dct serve` renders them live in the browser;
-  `dct render` exports static HTML.
+  against the marts. `dct serve` renders them live in the browser, where
+  each board over time has a date-range picker ("Last 12 months", "Year to
+  date", a custom range, ...); `dct render` exports static HTML (`--var
+  'dates=last_12_months'` renders one range).
 
 `pg-refresh` runs the three fetches and then the build in one command.
 
@@ -95,6 +97,7 @@ Running a stage on its own:
 ./venv/bin/pg-clone                   # or one fetch by itself: pg-clone / pg-mail-sync / pg-cve-scrape
 ./venv/bin/dbt build                  # just the transform (dbt build --select <models> while iterating)
 ./venv/bin/dct validate charts/*.yml  # check the boards after editing one
+./venv/bin/dct validate --warehouse charts  # also run every query's columns past transform.duckdb
 ./venv/bin/dct render charts/*.yml --format html --output "out/{stem}.html"   # static HTML into out/ (gitignored)
 ```
 

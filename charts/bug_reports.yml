@@ -27,6 +27,15 @@ style:
           "BUG # form reports": category[1]
           "free-form reports": category[2]
 
+# the date-range picker (presets in charts/meta.yml): a chart over months,
+# years or releases shows the ones that start in the range (its averages
+# still reach back before it); the funnel, the latency and discussion
+# breakdowns and the table count the reports filed in it. The three-month
+# weekly zoom keeps its own window
+variables:
+  dates:
+    input: daterange
+
 queries:
   monthly_reports:
     notes: >
@@ -42,6 +51,7 @@ queries:
         COUNT(*) AS report_cnt
       FROM {{ ref('fct_threads') }}
       WHERE list_name = 'pgsql-bugs' AND is_new_thread
+        AND {{ filter_date_range('report_month', dates) }}
       GROUP BY 1, 2
       ORDER BY 1, 2
 
@@ -51,6 +61,7 @@ queries:
       SELECT COUNT(*) FILTER (WHERE NOT is_form_report) / COUNT(*) AS free_form_share
       FROM {{ ref('fct_threads') }}
       WHERE list_name = 'pgsql-bugs' AND is_new_thread
+        AND {{ filter_date_range('started_dt', dates) }}
 
   monthly_trend:
     notes: Six-month centered moving average of ALL reports (form + free-form).
@@ -67,6 +78,8 @@ queries:
           ORDER BY report_month ROWS BETWEEN 3 PRECEDING AND 2 FOLLOWING
         ) AS avg_reports
       FROM monthly
+      -- after the average, so the first months in the range average real history
+      QUALIFY {{ filter_date_range('report_month', dates) }}
       ORDER BY 1
 
   weekly_reports:
@@ -133,7 +146,8 @@ queries:
     # fraction of the stage above (NULL on the first): the band labels print
     # it, since the funnel's own band value is the drop, not the share kept
     notes: >
-      The report-to-fix pipeline as a funnel, corpus-wide: every new pgsql-bugs
+      The report-to-fix pipeline as a funnel over the reports filed in the
+      chosen dates: every new pgsql-bugs
       thread (form + free-form, fct_threads), then those that drew at least one
       reply (message_cnt > 1), then those linked to a fix commit (is_acted_upon
       -- the thread cited by a Discussion: trailer or a form report named by a
@@ -150,6 +164,7 @@ queries:
           COUNT(*) FILTER (WHERE is_acted_upon)   AS linked
         FROM {{ ref('fct_threads') }}
         WHERE list_name = 'pgsql-bugs' AND is_new_thread
+          AND {{ filter_date_range('started_dt', dates) }}
       ),
       stages AS (
         SELECT 1 AS stage_seq, 'Reports filed' AS stage, filed AS report_cnt FROM stage_counts
@@ -198,6 +213,8 @@ queries:
           ORDER BY report_month ROWS BETWEEN 5 PRECEDING AND CURRENT ROW
         ) AS acted_avg_6m
       FROM monthly
+      -- after the average, so the first months in the range average real history
+      QUALIFY {{ filter_date_range('report_month', dates) }}
       ORDER BY 1
 
   seasonality:
@@ -219,6 +236,7 @@ queries:
       FROM {{ ref('dim_release') }}
       WHERE cycle_start_dt IS NOT NULL AND status = 'shipped'
         AND NOT is_out_of_band AND NOT is_partial_window
+        AND {{ filter_date_range('release_dt', dates) }}
       GROUP BY ALL
       ORDER BY 2
 
@@ -227,12 +245,22 @@ queries:
       Bug reports (new pgsql-bugs threads, form + free-form, fct_threads) vs
       those later linked to a fix commit, per calendar year.
     sql: |
+      -- the years that start in the range: a partial first year would read as
+      -- a drop. The year's first day is filtered in a CTE, out of the result
+      WITH reports AS (
+        SELECT
+          DATE_TRUNC('year', started_dt)::DATE AS year_dt,
+          is_acted_upon
+        FROM {{ ref('fct_threads') }}
+        WHERE list_name = 'pgsql-bugs' AND is_new_thread
+      )
+
       SELECT
-        CAST(YEAR(started_dt) AS VARCHAR) AS report_year,
+        CAST(YEAR(year_dt) AS VARCHAR) AS report_year,
         COUNT(*) FILTER (WHERE is_acted_upon) AS linked_to_a_fix,
         COUNT(*) FILTER (WHERE NOT is_acted_upon) AS not_linked
-      FROM {{ ref('fct_threads') }}
-      WHERE list_name = 'pgsql-bugs' AND is_new_thread
+      FROM reports
+      WHERE {{ filter_date_range('year_dt', dates) }}
       GROUP BY 1
       ORDER BY 1
 
@@ -247,18 +275,28 @@ queries:
         COUNT(*) AS reports
       FROM {{ ref('fct_threads') }}
       WHERE list_name = 'pgsql-bugs' AND is_new_thread AND is_acted_upon AND days_to_action >= 0
+        AND {{ filter_date_range('started_dt', dates) }}
       GROUP BY 1
       ORDER BY 1
 
   yearly_latency:
     notes: Median days from report to first linked commit, per year (all bug reports).
     sql: |
+      -- the years that start in the range, as on yearly_outcomes
+      WITH reports AS (
+        SELECT
+          DATE_TRUNC('year', started_dt)::DATE AS year_dt,
+          days_to_action
+        FROM {{ ref('fct_threads') }}
+        WHERE list_name = 'pgsql-bugs' AND is_new_thread AND is_acted_upon AND days_to_action >= 0
+      )
+
       SELECT
-        CAST(YEAR(started_dt) AS VARCHAR) AS report_year,
+        CAST(YEAR(year_dt) AS VARCHAR) AS report_year,
         'median days to commit' AS series,
         MEDIAN(days_to_action) AS median_days
-      FROM {{ ref('fct_threads') }}
-      WHERE list_name = 'pgsql-bugs' AND is_new_thread AND is_acted_upon AND days_to_action >= 0
+      FROM reports
+      WHERE {{ filter_date_range('year_dt', dates) }}
       GROUP BY 1
       ORDER BY 1
 
@@ -274,11 +312,12 @@ queries:
         COUNT(*) FILTER (WHERE NOT is_acted_upon) AS not_linked
       FROM {{ ref('fct_threads') }}
       WHERE list_name = 'pgsql-bugs' AND is_new_thread
+        AND {{ filter_date_range('started_dt', dates) }}
       GROUP BY 1
       ORDER BY 1
 
   most_discussed:
-    notes: The 15 most-discussed bug reports in the corpus, form or free-form.
+    notes: The 15 most-discussed bug reports filed in the chosen dates, form or free-form.
     sql: |
       SELECT
         started_dt AS reported,
@@ -289,6 +328,7 @@ queries:
         SUBSTR(subject, 1, 90) AS subject
       FROM {{ ref('fct_threads') }}
       WHERE list_name = 'pgsql-bugs' AND is_new_thread
+        AND {{ filter_date_range('started_dt', dates) }}
       -- root_message_id (the tiebreak) is not in the select list, so it stays named
       ORDER BY 3 DESC, root_message_id
       LIMIT 15
@@ -343,7 +383,7 @@ charts:
     type: funnel
     query: report_funnel
     title: "From bug report to fix commit"
-    subtitle: "Corpus-wide; each stage shows its count and its share of all reports filed, and each band the share of the stage above. Lower bound (exact links only); recent reports right-censored"
+    subtitle: "Reports filed in the chosen dates; each stage shows its count and its share of all reports filed, and each band the share of the stage above. Lower bound (exact links only); recent reports right-censored"
     x: stage
     y: report_cnt
     # centered bars are the funnel's shape, and every bar prints its number
@@ -441,7 +481,9 @@ charts:
     subtitle: "All bug reports (form + free-form); roughly one in four ends up linked to a fix commit"
     x: report_year
     y: [linked_to_a_fix, not_linked]
-    style: { series_order: data }
+    # a year label is a category: a range holding one year would otherwise
+    # draw it on a continuous axis, where grouped bars cannot stand apart
+    style: { series_order: data, axis_x: { type: nominal } }
 
   fix_latency:
     type: bar
@@ -460,6 +502,8 @@ charts:
     x: report_year
     y: median_days
     color: series
+    # a year label is a category, as on yearly_outcomes
+    style: { axis_x: { type: nominal } }
 
   thread_size:
     type: bar
