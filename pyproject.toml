@@ -24,6 +24,14 @@ pg-embed-fixes = "pg_analysis.embed_fixes:main"
 [tool.setuptools.packages.find]
 where = ["python"]
 
+# `uv pip compile` (the lock recompile in requirements.in's header) resolves
+# against the repo venv's interpreter. uv finds a venv on its own only when
+# one is activated or named `.venv`, so without this it takes the first
+# Python on PATH, which can be a version this package refuses. The path is
+# relative to the working directory, so run it from the repo root.
+[tool.uv.pip]
+python = "venv/bin/python"
+
 [tool.pyright]
 include = ["."]
 exclude = ["venv", "**/__pycache__", "**/.cache", "**/out", "**/target", "**/dbt_packages"]

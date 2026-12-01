@@ -7,7 +7,7 @@ agate==1.9.1
     #   dbt-adapters
     #   dbt-common
     #   dbt-core
-annotated-doc==0.0.5
+annotated-doc==0.0.7
     # via
     #   fastapi
     #   typer
@@ -15,8 +15,9 @@ annotated-types==0.8.0
     # via
     #   dbt-charts
     #   pydantic
-anyio==4.15.1
+anyio==4.16.0
     # via
+    #   fastapi
     #   httpx
     #   starlette
     #   watchfiles
@@ -24,7 +25,7 @@ attrs==26.1.0
     # via
     #   jsonschema
     #   referencing
-babel==2.18.0
+babel==2.19.0
     # via agate
 beautifulsoup4==4.15.0
     # via -r requirements.in
@@ -40,9 +41,9 @@ chardet==7.7.0
     # via
     #   diff-cover
     #   sqlfluff
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
-click==8.5.0
+click==8.5.1
     # via
     #   dbt-core
     #   sqlfluff
@@ -53,7 +54,7 @@ colorama==0.4.6
     #   sqlfluff
 daff==1.4.2
     # via dbt-core
-dbt-adapters==1.24.5
+dbt-adapters==1.24.6
     # via
     #   dbt-charts
     #   dbt-core
@@ -87,11 +88,11 @@ dbt-protos==1.0.615
     #   dbt-common
     #   dbt-core
     #   dbtlabs-vortex
-dbtlabs-vortex==0.2.1
+dbtlabs-vortex==0.3.0
     # via dbt-charts
 deepdiff==8.6.2
     # via dbt-common
-diff-cover==11.0.0
+diff-cover==11.0.5
     # via sqlfluff
 distlib==0.4.4
     # via virtualenv
@@ -100,13 +101,13 @@ duckdb==2.0.1
     #   -r requirements.in
     #   dbt-charts
     #   dbt-duckdb
-fastapi==0.162.0
+fastapi==0.165.0
     # via dbt-charts
-filelock==4.2.5
+filelock==4.3.2
     # via
     #   python-discovery
     #   virtualenv
-fonttools==4.68.0
+fonttools==4.69.1
     # via dbt-charts
 h11==0.16.0
     # via
@@ -114,7 +115,7 @@ h11==0.16.0
     #   uvicorn
 httpcore==1.0.9
     # via httpx
-httpx==0.28.1
+httpx==0.29.0
     # via dbt-charts
 identify==2.6.20
     # via pre-commit
@@ -123,7 +124,7 @@ idna==3.20
     #   anyio
     #   httpx
     #   requests
-importlib-metadata==10.1.0
+importlib-metadata==10.2.0
     # via metricflow
 importlib-resources==7.1.0
     # via dbt-charts
@@ -152,11 +153,13 @@ jsonschema==4.26.0
     #   metricflow
 jsonschema-specifications==2025.9.1
     # via jsonschema
+lazy-importer==0.1.0
+    # via importlib-metadata
 leather==0.4.1
     # via agate
-lxml==6.1.3
+lxml==6.2.1
     # via -r requirements.in
-markdown-it-py==4.2.0
+markdown-it-py==4.3.0
     # via rich
 markupsafe==3.0.4
     # via jinja2
@@ -167,7 +170,7 @@ mashumaro==3.17
     #   dbt-core
 mdurl==0.1.2
     # via markdown-it-py
-metricflow==0.213.0
+metricflow==0.214.0
     # via dbt-core
 more-itertools==10.8.0
     # via metricflow
@@ -179,9 +182,9 @@ nanoarrow==0.9.0
     # via dbt-charts
 networkx==3.7
     # via dbt-core
-nh3==0.3.7
+nh3==0.3.8
     # via dbt-charts
-nodeenv==1.11.1
+nodeenv==1.12.0
     # via
     #   pre-commit
     #   pyright
@@ -194,7 +197,7 @@ opentelemetry-api==1.45.2
     #   fastapi
 orderly-set==5.5.0
     # via deepdiff
-packaging==26.3
+packaging==26.4
     # via
     #   dbt-core
     #   pytest
@@ -206,7 +209,7 @@ pathspec==1.0.4
     #   dbt-common
     #   dbt-core
     #   sqlfluff
-platformdirs==4.14.0
+platformdirs==4.14.9
     # via
     #   dbt-charts
     #   sqlfluff
@@ -255,13 +258,13 @@ python-dateutil==2.9.0.post0
     # via
     #   dbt-common
     #   metricflow
-python-discovery==1.9.0
+python-discovery==1.9.9
     # via virtualenv
 python-dotenv==1.2.4
     # via
     #   -r requirements.in
     #   dbt-core
-python-slugify==9.1.3
+python-slugify==9.2.0
     # via agate
 pytimeparse==1.1.10
     # via agate
@@ -269,7 +272,7 @@ pytz==2026.6
     # via
     #   dbt-adapters
     #   dbt-core
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   dbt-charts
     #   dbt-core
@@ -283,7 +286,7 @@ referencing==0.37.0
     #   jsonschema
     #   jsonschema-specifications
     #   metricflow
-regex==2026.9.29
+regex==2026.11.30
     # via sqlfluff
 requests==2.34.2
     # via
@@ -308,7 +311,7 @@ six==1.17.0
     # via python-dateutil
 snowplow-tracker==1.1.0
     # via dbt-core
-soupsieve==3.0.4
+soupsieve==4.1.3
     # via beautifulsoup4
 sqlfluff==4.5.0
     # via
@@ -316,11 +319,11 @@ sqlfluff==4.5.0
     #   sqlfluff-templater-dbt
 sqlfluff-templater-dbt==4.5.0
     # via -r requirements.in
-sqlglot==30.27.0
+sqlglot==30.35.0
     # via
     #   dbt-charts
     #   metricflow
-sqlparse==0.6.0
+sqlparse==0.6.1
     # via dbt-core
 starlette==1.10.0
     # via fastapi
@@ -352,7 +355,7 @@ typing-extensions==4.16.0
     #   pyright
     #   snowplow-tracker
     #   typing-inspection
-typing-inspection==0.4.4
+typing-inspection==0.4.5
     # via
     #   fastapi
     #   pydantic
@@ -360,11 +363,11 @@ tzdata==2026.6
     # via dbt-charts
 urllib3==2.8.0
     # via requests
-uuid==1.30
-    # via dbtlabs-vortex
-uvicorn==0.54.0
+uv==0.13.10
+    # via -r requirements.in
+uvicorn==0.55.0
     # via dbt-charts
-virtualenv==21.15.2
+virtualenv==21.15.14
     # via pre-commit
 vl-convert-python==1.9.0.post1
     # via dbt-charts

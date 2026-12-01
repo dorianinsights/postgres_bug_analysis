@@ -1,7 +1,8 @@
 # The direct dependencies, pinned by hand. requirements.txt is the full lock
 # compiled from this file (every transitive package pinned too) and is what
-# you install. After editing a pin here, recompile:
-#   uv pip compile requirements.in -o requirements.txt
+# you install. After editing a pin here, recompile from the repo root with the
+# venv's own uv (pinned below):
+#   ./venv/bin/uv pip compile requirements.in -o requirements.txt
 # uv keeps every other locked version; `--upgrade-package <name>` moves one.
 # Requires Python 3.14.
 python-dotenv==1.2.4
@@ -11,7 +12,7 @@ requests==2.34.2
 # exact release; move it with --upgrade-package certifi.
 certifi>=2026.10.19
 beautifulsoup4==4.15.0
-lxml==6.1.3
+lxml==6.2.1
 dbt-charts==0.13.0
 dbt-core==1.12.7
 dbt-duckdb==1.11.1
@@ -32,6 +33,9 @@ ruff==0.17.6
 pyright==1.1.414
 pre_commit==4.7.0
 pytest==9.2.0
+# The lock compiler itself (see the header), pinned so every recompile resolves
+# with the same uv; run it from the venv, never a global install.
+uv==0.13.10
 sqlfluff==4.5.0
 sqlfluff-templater-dbt==4.5.0
 # The repo's own Python side, installed editable so `pg_analysis` imports and the

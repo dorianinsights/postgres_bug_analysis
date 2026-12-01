@@ -91,13 +91,18 @@ pg-mail-sync ──> .cache/mbox/ ───────────────�
   `classify`, `ai_involvement`). Dependencies are pinned in two files
   (`pyproject.toml` pins nothing): `requirements.in` holds the direct pins,
   edited by hand with a comment per non-obvious pin, and `requirements.txt`
-  is the full lock compiled from it by `uv pip compile requirements.in -o
-  requirements.txt` -- every transitive package pinned, each annotated with
-  what pulls it in. Never edit the lock by hand; recompile, which keeps
-  every other locked version (`--upgrade-package <name>` moves one).
-  `requirements.in` ends with `-e .`, so a fresh venv gets the package
-  from `pip install -r requirements.txt` (pip alone; uv is only the
-  compiler); the `pg-*` console scripts
+  is the full lock compiled from it by `./venv/bin/uv pip compile
+  requirements.in -o requirements.txt`, run from the repo root -- every
+  transitive package pinned, each annotated with what pulls it in. Never
+  edit the lock by hand; recompile, which keeps every other locked version
+  (`--upgrade-package <name>` moves one). uv is itself a pin in
+  `requirements.in`, so every recompile uses the same resolver; use the
+  venv's copy, never a global uv. `[tool.uv.pip] python` in
+  `pyproject.toml` points it at `venv/bin/python`: uv finds a venv on its
+  own only when one is activated or named `.venv`, and would otherwise take
+  the first Python on PATH. `requirements.in` ends with `-e .`, so a fresh
+  venv gets the package from `pip install -r requirements.txt` (pip alone;
+  the venv's uv is only the compiler); the `pg-*` console scripts
   (`pg-refresh`, `pg-clone`, `pg-mail-sync`, `pg-cve-scrape`,
   `pg-backfill-ai`, `pg-backfill-categories`, `pg-embed-fixes`) land in
   `venv/bin` from `[project.scripts]`. **Every import is an ordinary
