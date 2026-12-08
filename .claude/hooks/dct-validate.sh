@@ -34,11 +34,12 @@ esac
 # Skip files that no longer exist (e.g. edited then removed in the same turn).
 [ -f "$f" ] || exit 0
 
-# --warehouse also runs every query past transform.duckdb (read-only).
-# WORKAROUND dbt-charts#172 (open as of dct 0.13.0): the static column check
-# skips any query that calls filter() or filter_date_range(). On a dct
-# upgrade, check #172: once it is fixed, --warehouse is optional here. A missing or write-locked
-# warehouse only warns (WARN-WAREHOUSE-CHECK-UNAVAILABLE), never fails.
+# --warehouse also runs every query past transform.duckdb (read-only): the
+# static column check cannot attribute a column to its table when a query
+# joins several models and leaves the column unqualified
+# (WARN-DBT-QUERY-COLUMNS-INDETERMINATE), so only the warehouse checks those
+# queries' columns. A missing or write-locked warehouse only warns
+# (WARN-WAREHOUSE-CHECK-UNAVAILABLE), never fails.
 output=$(env -u FORCE_COLOR -u CLICOLOR_FORCE NO_COLOR=1 ./venv/bin/dct validate --warehouse "$target" 2>&1)
 status=$?
 

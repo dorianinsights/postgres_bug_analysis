@@ -19,6 +19,8 @@ notes: >
   out-of-band emergency releases.
 
 style:
+  formats:
+    one_decimal: ".1f"
   charts:
     min_height: 320
     max_height: 320
@@ -115,6 +117,8 @@ queries:
       Power-law (log-log OLS) trend of report-to-fix days on fix size, as a
       fitted curve over the churn range (its R² and effect are
       size_latency_fit). days + 1 shifts avoid log(0).
+    # a tenth of a day is below what the symlog axis can show
+    formats: { days_trend: one_decimal }
     sql: |
       WITH pts AS (
         SELECT
@@ -136,13 +140,7 @@ queries:
 
       SELECT DISTINCT
         pts.churn_sum AS churn_sum,
-        -- WORKAROUND dbt-charts#154 (open as of dct 0.13.0): a scatter's line
-        -- layer prints its hover value raw, ignoring the query's `formats:`,
-        -- so the fitted days are rounded here (a tenth of a day is below what
-        -- the symlog axis can show). On a dct upgrade, check #154: once it is
-        -- fixed, drop the ROUND and state `formats: { days_trend: ... }` on
-        -- this query instead
-        ROUND(POWER(10, fit.a + fit.b * pts.lx) - 1, 1) AS days_trend
+        POWER(10, fit.a + fit.b * pts.lx) - 1 AS days_trend
       FROM pts
       CROSS JOIN fit
       ORDER BY 1

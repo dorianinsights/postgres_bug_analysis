@@ -346,8 +346,9 @@ change.
 
 ### Dashboards (`charts/`) and dbt charts
 The visualization layer is [dbt charts](https://docs.dbtcharts.com/)
-(**`dbt-charts` 0.13.0**, CLI **`dct`**, project config `dbt_charts.yml`
-beside `dbt_project.yml`). Every face is plain SQL (no MetricFlow) against
+(**`dbt-charts` 0.13.1.dev10**, a nightly pre-release pinned in
+`requirements.in` for fixes 0.13.0 lacks, until 1.0.0 ships them; CLI
+**`dct`**, project config `dbt_charts.yml` beside `dbt_project.yml`). Every face is plain SQL (no MetricFlow) against
 the read-only `warehouse` DuckDB source. Rendered copies land in `out/`
 (gitignored; regenerate with `dct render`). `charts/meta.yml` holds the
 folder defaults every board inherits: `source: warehouse` (so no query
@@ -364,7 +365,8 @@ own keys override it, and its own `category_colors` columns sit beside the
 folder's. A board that draws only some of a pinned column's values warns
 WARN-CATEGORY-COLOR-PIN-UNSEEN, unless every chart drawing that column
 reads a board variable (a filter may be what hides the value), and always
-when an undrawn pin is a near miss of a drawn value. So
+when an undrawn pin is a near miss of a drawn value (it then names only
+the near-miss pins, and a chart's `warnings_ignore` can silence it). So
 `email_list_analysis`, whose `origin` chart reads the date range, draws
 three of the four `origin` values ("embargoed security" cites no thread)
 without a warning. Never ignore the warning project-wide: it is what
@@ -476,13 +478,15 @@ The article declares a hidden, unset `dates` too: an imported chart reads
 its variables on the importing board. A chart whose year labels can come
 down to one value states `axis_x: { type: nominal }`
 (`yearly_outcomes`, `yearly_latency`): dct draws a lone year label on a
-continuous axis, where the folder's `bar.overlap: none` is an error. A
-query that calls `filter_date_range` or `filter` is opaque to `dct
-validate`'s static column check (WARN-DBT-QUERY-COLUMNS-INDETERMINATE;
-dbt-labs/dbt-charts#172), so the per-edit hook and the pre-commit gate run
-`dct validate --warehouse`, which also checks every query against
-`transform.duckdb`. A missing or write-locked warehouse only warns
-(WARN-WAREHOUSE-CHECK-UNAVAILABLE) and the static checks still run.
+continuous axis, where the folder's `bar.overlap: none` is an error.
+`dct validate`'s static column check reads queries that call
+`filter_date_range` or `filter`, but it cannot attribute an unqualified
+column to its table when a query joins several models
+(WARN-DBT-QUERY-COLUMNS-INDETERMINATE: ~26 of the boards' queries), so the
+per-edit hook and the pre-commit gate run `dct validate --warehouse`, which
+also checks every query against `transform.duckdb`. A missing or
+write-locked warehouse only warns (WARN-WAREHOUSE-CHECK-UNAVAILABLE) and the
+static checks still run.
 
 dct mechanics and quirks that shape the boards:
 
@@ -497,9 +501,8 @@ dct mechanics and quirks that shape the boards:
   quick check of a board without rendering a picture.
 - **A workaround for an open dct bug carries a `WORKAROUND dbt-charts#<n>`
   comment** at the code it bends (the issue, the dct version it was still
-  open in, and what to undo once it is fixed): `fix_impact`'s rounded fit
-  (#154), `bug_reports`' funnel `step_share` (#132), and the hook and
-  pre-commit `--warehouse` (#172). On every dct upgrade, run
+  open in, and what to undo once it is fixed): `bug_reports`' funnel
+  `step_share` (#132). On every dct upgrade, run
   `grep -rn 'WORKAROUND dbt-charts#' charts .pre-commit-config.yaml .claude/hooks`,
   check each issue, and remove the workarounds whose bug is fixed. A new
   workaround gets the same comment.
@@ -689,10 +692,6 @@ dct mechanics and quirks that shape the boards:
   `dct validate` checks it through the boards that use it, so the
   `dct-validate` hook and the pre-commit gate validate all of `charts/`
   when one changes.
-- **A scatter's line layer prints its hover value raw**, ignoring the
-  query's `formats:` unless some format on the chart has a prefix or suffix
-  (dbt-labs/dbt-charts#154; a line chart's layers format correctly), so
-  `size_latency_trend` rounds its fitted days in SQL.
 - Multi-series `y: [a, b]` with `color:` draws one series per measure x
   category, named "<category> - <measure>"; the list-traffic charts use it
   instead of unpivoting in SQL. dct reads an unlabeled column name as a

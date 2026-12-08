@@ -192,10 +192,7 @@ Surfaced by the 0.11.1 upgrade; each is a board edit or an upstream report.
 - **Not yet reported upstream:** `per_series:` strip rows refused
   (ERR-ENGINE-REFUSED) on a grouped (unstacked) color-split bar; `dct
   migrate` failing on flow-style mappings; the shared-y-axis scale warning on
-  `category_mix` / `size_vs_latency`, whose fits draw legibly;
-  WARN-CATEGORY-COLOR-PIN-UNSEEN firing for a pin a board inherits from
-  `meta.yml` (folder-wide pins are bound to name values some boards never
-  draw), with no board-level way to suppress it.
+  `category_mix` / `size_vs_latency`, whose fits draw legibly.
 
 ## Board color consistency
 

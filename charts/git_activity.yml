@@ -640,7 +640,7 @@ charts:
     type: line
     query: churn_by_quarter
     title: "Lines of code churned per quarter"
-    subtitle: "One backpatch per fix, its largest (housekeeping excluded); total churn with its 12-month average, additions, and deletions -- work per fix, not per branch; current quarter partial.{% if queries.ppport_refresh.one.is_shown %} {{ queries.ppport_refresh.one.quarter_label }}'s spike is one commit, a one-time refresh of PL/Perl's vendored ppport.h header for Perl 5.34 (~{{ queries.ppport_refresh.one.lines | format('.3~s') }} lines), not fix work{% endif %}"
+    subtitle: "Work per fix, not per branch (each fix's largest backpatch, housekeeping excluded): total churn, its 12-month average, additions, deletions; current quarter partial.{% if queries.ppport_refresh.one.is_shown %} {{ queries.ppport_refresh.one.quarter_label }}'s spike is one commit refreshing PL/Perl's vendored ppport.h (~{{ queries.ppport_refresh.one.lines | format('.3~s') }} lines), not fix work{% endif %}"
     x: quarter
     y: lines
     y_label: "lines changed"

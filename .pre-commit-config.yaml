@@ -51,13 +51,12 @@ repos:
       # board changes (files:), then validates the whole charts/ tree
       # (pass_filenames: false) so cross-board references are checked too.
       # Mirrors .claude/hooks/dct-validate.sh, --warehouse included: every
-      # query also runs past transform.duckdb (read-only).
-      # WORKAROUND dbt-charts#172 (open as of dct 0.13.0): the static column
-      # check skips a query that calls filter() or filter_date_range(). On a
-      # dct upgrade, check #172: once it is fixed, --warehouse is optional
-      # here (keep it only if the extra check is still wanted). A missing or write-locked warehouse only
-      # warns (WARN-WAREHOUSE-CHECK-UNAVAILABLE), so a fresh clone or a
-      # running dbt build never blocks a commit.
+      # query also runs past transform.duckdb (read-only), which is the only
+      # check of a query whose unqualified columns span several joined
+      # models (the static check can't attribute them:
+      # WARN-DBT-QUERY-COLUMNS-INDETERMINATE). A missing or write-locked
+      # warehouse only warns (WARN-WAREHOUSE-CHECK-UNAVAILABLE), so a fresh
+      # clone or a running dbt build never blocks a commit.
       - id: dct-validate
         name: dct validate (charts)
         entry: ./venv/bin/dct validate --warehouse charts
