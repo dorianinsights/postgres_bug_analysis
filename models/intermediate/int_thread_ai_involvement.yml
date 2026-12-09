@@ -21,8 +21,9 @@ models:
         FROM {{ this }} WHERE is_classified ORDER BY list_name, root_message_id)
         TO 'data/raw/thread_ai_involvement.csv' (HEADER, FORMAT csv)
     tests:
-      # cached-only mode (Ollama or the model absent at build time) leaves new
-      # texts unclassified: a WARN with the count, never a failed build
+      # cached-only mode (Ollama or the model absent at build time) and a text
+      # whose classification fails leave new texts unclassified: a WARN with
+      # the count, never a failed build; the next build retries them
       - dbt_utils.expression_is_true:
           config:
             severity: warn

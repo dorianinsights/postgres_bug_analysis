@@ -17,10 +17,11 @@ why disclosure_form is recorded alongside the roles.
 from __future__ import annotations
 
 import re
+import sys
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, Literal, NamedTuple
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from pg_analysis.sources.classify import chat_json, clamp_confidence, content_hash, squash_whitespace
 
@@ -129,8 +130,19 @@ SYSTEM_PROMPT = (
 # collapsed to its most obvious role. Changing a field changes the schema:
 # bump AI_PROMPT_VERSION. (Comments, not a docstring: pydantic would send a
 # docstring to Ollama as the schema's description.)
+#
+# ai_mentions carries a maxLength for the decoder only (json_schema_extra, so
+# validation never rejects a longer answer): a text that names an AI tool
+# dozens of times (an essay about AI-generated patches) sends greedy decoding
+# into a loop repeating one mention until the call times out. The bound sits
+# far above every cached mention list, so it changes no answer that ends on
+# its own; it only ends a runaway list, which the decoder then closes and
+# goes on to the roles.
+AI_MENTIONS_MAX_CHARS = 500
+
+
 class AiAnswer(BaseModel):
-    ai_mentions: str
+    ai_mentions: str = Field(json_schema_extra={"maxLength": AI_MENTIONS_MAX_CHARS})
     found_evidence: str
     ai_found: bool
     analyzed_evidence: str
@@ -246,6 +258,9 @@ Classifier = Callable[[str], AiLabel]
 # mode). Such rows carry NULL labels and are never written to the cache CSV.
 OUTPUT_COLS = (*LABEL_COLS, "is_classified")
 UNCLASSIFIED_CELLS = [None] * (len(LABEL_COLS) - 3)  # everything after content_hash, model, prompt_version
+# consecutive failed classifications after which label_rows stops calling the
+# model: one text that defeats it is isolated, several in a row mean Ollama is gone
+MAX_FAILURES_IN_A_ROW = 3
 
 
 def label_rows(
@@ -260,10 +275,14 @@ def label_rows(
     LABEL_COLS cells) when the text was seen before, else by calling `classify`.
     Returns rows of key cells + OUTPUT_COLS cells. `classify` None is cached-only
     mode (Ollama unavailable): unseen texts get NULL labels and is_classified
-    false instead of failing the build. `max_inline` caps how many fresh
-    classifications a caller (a dbt build) is willing to run inline -- exceeding
-    it raises so a bulk change goes through the resumable backfill instead of a
-    many-hour build."""
+    false instead of failing the build. A text whose classification fails
+    (`classify` raises RuntimeError: its retries timed out or never parsed) is
+    emitted the same way, so one bad text cannot fail the build, and the next
+    build retries it; after MAX_FAILURES_IN_A_ROW consecutive failures (Ollama
+    gone mid-build) every remaining text is emitted unclassified without a
+    call. `max_inline` caps how many fresh classifications a caller (a dbt
+    build) is willing to run inline -- exceeding it raises so a bulk change goes
+    through the resumable backfill instead of a many-hour build."""
     rows: list[list[Any]] = []
     todo: list[tuple[Sequence[str], str, str]] = []
     for keys, text in items:
@@ -282,9 +301,20 @@ def label_rows(
             "classifies inline: run backfill_ai_involvement.py (resumable) first"
         )
         raise RuntimeError(msg)
+    failed_in_a_row = 0
     for done, (keys, text, digest) in enumerate(todo, start=1):
-        label = classify(text)
-        rows.append([*keys, digest, model, AI_PROMPT_VERSION, *label_to_cells(label), True])
+        label: AiLabel | None = None
+        if failed_in_a_row < MAX_FAILURES_IN_A_ROW:
+            try:
+                label = classify(text)
+            except RuntimeError as error:  # chat_json's give-up after its retries
+                print(f"left unclassified, {'/'.join(keys)}: {error}", file=sys.stderr)
+        if label is None:
+            failed_in_a_row += 1
+            rows.append([*keys, digest, model, AI_PROMPT_VERSION, *UNCLASSIFIED_CELLS, False])
+        else:
+            failed_in_a_row = 0
+            rows.append([*keys, digest, model, AI_PROMPT_VERSION, *label_to_cells(label), True])
         if on_progress is not None:
             on_progress(done, len(todo))
     return rows

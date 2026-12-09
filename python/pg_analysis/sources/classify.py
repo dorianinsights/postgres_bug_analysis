@@ -34,9 +34,12 @@ OLLAMA_URL = OLLAMA_BASE + "/api/chat"
 OLLAMA_TAGS_URL = OLLAMA_BASE + "/api/tags"
 OLLAMA_CHECK_TIMEOUT_SECONDS = 5
 # transient-failure policy shared by every classifier: attempts, per-call
-# timeout, and the linear back-off step between attempts (seconds)
+# timeout, and the linear back-off step between attempts (seconds). A call
+# takes ~2-7s once the model is loaded (the first call of a run also waits
+# for the load); one that runs a minute is a generation that will not end
+# (decoding is greedy, so a retry usually repeats it), not a slow answer.
 CHAT_ATTEMPTS = 3
-CHAT_TIMEOUT_SECONDS = 180
+CHAT_TIMEOUT_SECONDS = 60
 CHAT_BACKOFF_SECONDS = 2
 # every classifier decodes greedily from a fixed seed with thinking off and the
 # output constrained to its JSON schema (see chat_json)

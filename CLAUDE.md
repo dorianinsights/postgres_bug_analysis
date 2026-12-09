@@ -1009,7 +1009,13 @@ dct mechanics and quirks that shape the boards:
   installed); if not, it emits the cache, marks unseen texts
   `is_classified = false` with NULL labels, prints the reason into the dbt
   log, and the build succeeds with a WARN whose count is the number of texts
-  waiting. `fct_fixes.category` shows `'unclassified'` (the row is kept, so
+  waiting. The two AI-involvement models treat a single text whose
+  classification fails (every retry timed out or returned no valid answer)
+  the same way: it is left unclassified and the build goes on; after three
+  failures in a row they stop calling the model for the rest of the build.
+  The schema caps `ai_mentions` at 500 characters (decoder only, far above
+  any cached list) because a text that names an AI tool dozens of times
+  loops greedy decoding on one repeated mention. `fct_fixes.category` shows `'unclassified'` (the row is kept, so
   `fct_fixes` stays one row per fix; `fct_fixes.is_classified` says which),
   and the CSV export skips those rows so the next Ollama build classifies
   exactly them. Never write an unclassified row to a cache CSV (it would be

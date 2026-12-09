@@ -108,6 +108,24 @@ Regression check: message `<7f6fabaa-3f8f-49ab-89ca-59fbfe633105@me.com>`
 `+00:00` and its `sent_dt` is 2022-02-18 (currently 2022-02-19 on an HST
 machine). Expect a ±1 in at most one message-day count downstream.
 
+## Measure the AI classifier's run-to-run noise before the next prompt change
+
+The classifier decodes greedily from a fixed seed, but Ollama does not
+reproduce its answers exactly: re-running a cached text can return different
+labels (prompt-cache state is the likely cause). Re-classifying 328 cached texts
+(the longest mention lists, the hand-reviewed ones, a random 50) changed 29
+of them, mostly rationale wording but some flags (`mentioned_only`,
+`ai_analyzed`, `vendor`); 9 of 10 re-run twice with an identical request
+also differed between the two runs. Builds are unaffected (a cached label is
+never re-classified), but scoring a prompt change against the reviewed texts
+picks up this noise as if it were the prompt's effect.
+
+So before judging the next `AI_PROMPT_VERSION`: classify the reviewed texts
+(`seeds/ai_involvement_reviews.csv`) twice with the CURRENT prompt and count
+the labels that change between the two runs. That is the noise floor; a new
+prompt counts as better only if its agreement with the review beats the
+current prompt by more than that.
+
 ## Upcoming release on the changelog "Fixes per Scheduled Minor Release" chart
 
 The chart plots documented changelog `item_cnt` for shipped releases only, so
