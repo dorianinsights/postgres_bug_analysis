@@ -257,5 +257,6 @@ thread,,pgsql-hackers,c51b6de8-41fe-4751-b94c-605a19e00dc4@app.fastmail.com,fals
 thread,,pgsql-hackers,e2b7a0a88aaadded7e2d19f42d5ab03c9e182ad8.camel@j-davis.com,true,false,false,false,false,unspecified,prose,wrong roles,
 thread,,pgsql-hackers,e9f24286-068e-40cb-a6a9-25a4f938672a@dunslane.net,false,false,false,true,false,anthropic,prose,ok,
 thread,,pgsql-hackers,f071e691-5930-4738-9dbd-43ed2da367fe@gmail.com,false,true,false,false,false,unspecified,prose,ok,
+thread,,pgsql-hackers,fdea7b99-03f9-4ca1-8008-3eea5f2ee0ce@app.fastmail.com,false,false,false,false,true,unspecified,prose,wrong roles,"an essay in the AI-patch policy debate: the LLM use it describes is a general habit, not this work -> mentioned_only, not analyzed"
 thread,,pgsql-hackers,sesqxzfcujkcnrwpir5xvhy7iamhsbjiqt6r2xqmb7hqkulte6@bbuc42qzanzs,true,false,false,false,false,unspecified,prose,wrong roles,
 thread,,pgsql-hackers,xzflwwjtwxin3dxziyblrnygy3gfygo5dsuw6ltcoha73ecmnf@nh6nonzta7kw,false,false,false,false,false,none,none,ok,

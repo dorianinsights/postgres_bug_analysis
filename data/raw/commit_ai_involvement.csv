@@ -607,6 +607,7 @@ add hint for copy to when where clause is used.,aff46eeef6cc6379,qwen3:30b-a3b,a
 add hint for restartpoint race with keepfilerestoredfromarchive().,9ec939e35ca4ce78,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add hint listing valid encodings to encode() and decode() errors.,ba520533c13bd573,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add hints about protocol-version-related ssl connection failures.,86539b5dc750f515,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+add hints for missing wal summaries during incremental backup,59cee561fe6d0839,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add hints for sequence synchronization permission warnings,9ad48c4dee657186,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add historic commit to git-blame-ignore-revs file.,6cb4584d83d5edc8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "add hooks for session start and session end, take two",50b636d108636a03,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -781,6 +782,7 @@ add missing extern keyword for a couple of numutils functions,5ddeb981a41bb47c,q
 add missing fatal => 'all' to a use warnings in perl,b24fd67b15e60bf6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add missing fields to _outconstraint(),9e863126ce5b44e1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add missing file to nls makefile,0b19db3a0e51d445,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+add missing files for the subscription-ddl isolation test.,4c1e2a61b5e06465,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add missing fmgr.h include.,39ef2f994ff7d512,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add missing freedir() in checktablespacedirectory(),6e04f68224490d84,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add missing gettext triggers,e0b57adc29cc4f3d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -1144,6 +1146,7 @@ add pqfullprotocolversion() to surface the precise protocol version.,709c81213ed
 add pqresultmemorysize function to report allocated size of a pgresult.,333218dbf43e618d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add pqsendflushrequest to libpq,5e38d43379602b84,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add preceding commits to .git-blame-ignore-revs.,c376dcc6e18a9a1d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+add precheck for referencing rows when adding a foreign key,27857615b2991bfb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add prefetching support on macos,e936778b53b5bbe3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "add prefix checks in exclude lists for pg_rewind, pg_checksums and base backups",4ecefad86d76fb32,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add prepare api support for streaming transactions in logical replication.,724f2edaad7a6aad,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -1610,6 +1613,7 @@ add two io wait events for copy from/to on a pipe/file/program,a1ab50c55091d7d4,
 add two-phase option in pg_createsubscriber.,1611e540c6f6da83,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add type cast to foreach_internal's loop variable.,8f725838c1e830be,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add unconstify_constexpr,86bcf544a567c939,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+add unconstify_pointee(),e80c0c91df1c6457,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add unicode property tables.,6fd12beb775c30f4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add unicode_strtitle() for unicode default case conversion.,a02f03a9fb9ff7e0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 add unique null treatment option,fff87c76888e6dee,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -1817,6 +1821,8 @@ adjust_partition_colnos mustn't be called if not needed,99d3f3695cdb84ff,qwen3:3
 "adjustupgrade.pm should zap test_ext_cine, too.",9a0f6b1dc2e414ed,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "admit deferrable pks into rd_pkindex, but flag them as such",09dd233e58d7da32,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 advance input pointer when lz4 compressing data,c0a4f18fe50ff6e9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+advance minrecoverypoint before writing 2pc state in recovery,cf3bbd01205bcab3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+advance minrecoverypoint before writing relmap files during recovery,a487b2c125e4a23f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 advance old-segment horizon properly after slot invalidation,a03c5e360bf7b15c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 advance restart_lsn more eagerly in logicalconfirmreceivedlocation,6c90677c8c46886a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 advance transaction timestamp for intra-procedure transactions.,b3b69cee30361584,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -2759,6 +2765,7 @@ back-patch llvm 14 api changes.,2a737c156b32e434,qwen3:30b-a3b,ai-v5,false,false
 back-patch pg_encoding_verifymbstr()/pg_encoding_verifymbchar() to v13.,efe43d8177c7fbe1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 back-patch test cases for timetz_zone/timetz_izone.,7af6f4f3084f22dd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 back-patch test modifications that were done as part of b6df0798a5.,aa832f2165488be9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+back-patch v19's improvements to common/int128.h.,c96e83a1a9939008,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 backend launchers void * arguments for binary data,4e4d2b1d41fdfca7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 backend libpq void * argument for binary data,d2fa4d87c8bbf211,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 backend/nodes cleanup: move loop variables definitions into for statement,db4a7be04d8740b8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -3211,6 +3218,7 @@ check for usage privilege on types used by stored expressions.,2dfd8c2c6e4828ee,
 check have_copy_file_range before calling copy_file_range,6820ed3496805bc6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 check if ii_amcache is null in aminsertcleanup,82401d62ba3c540d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 check lateral references within phvs for memoize cache keys,183feb9b7c3da5b4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+check lp_dead index entries before reusing an oid,f97924b7039cc10a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "check maximum number of columns in function rtes, too.",593f2f6770fbd8a0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 check on conflict target row against rls policies before user quals.,d0005a904508f805,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 check parallel safety in generate_useful_gather_paths,513cb5425b538464,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -3342,6 +3350,7 @@ claim sql standard compliance for sql/json features,ea8c00721d503531,qwen3:30b-a
 clamp result of multixactmemberfreezethreshold,7a86dbf8dba1f465,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 clamp semijoin selectivity to be not more than inner-join selectivity.,0363a177b505cbfb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 clamp total-tuples estimates for foreign tables to ensure planner sanity.,b031ce4554f5162e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+clamp tuples-per-page estimates to 1.0 in gistinitbuffering(),330bfe6760cb0af8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 clarify --no-comments option in --help and sgml files,a2f74c928273a33c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "clarify a #define introduced in 8d299052fe.",226e2c10fadcdceb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 clarify a foreign key error message,8329060914472a05,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -3972,6 +3981,8 @@ dbase_redo: fix valgrind-reported memory leak,9523b64581e89c11,qwen3:30b-a3b,ai-
 "dblink, postgres_fdw: handle interrupts during connection establishment",9bbd7225a02737b7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 dblink/isolationtester/fe_utils: use new cancel api,c2d4caa6363dd8b9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 dblink: avoid locking relation before privilege check.,240aa819ab7361d0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+dblink: discard accumulated rows after a remote error,f0b3c7e0aefa17e2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+dblink: fix infinite loops when a remote command starts copy,a1989486feb9eba6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 dblink: fix variable confusion introduced in e4602483e95,69a06168a3bbbc0e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 dblink: give user mapping precedence for use_scram_passthrough,4c875a87a731050e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 dblink: refuse to use a connection that a dblink call is already using.,332ccaf3f6ab6484,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -4122,6 +4133,7 @@ disable run condition optimization for some windowfuncs,0c1dc272e933e870,qwen3:3
 disable runningcheck for src/test/modules/injection_points/specs.,d6368de2a272b4e2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 disable silently generation of manifests with servers <= 12 in pg_basebackup,5f8ca94459437a41,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 disable some c++ warnings in msvc,a00306229fb9b040,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+disable startup progress timeout during standby wal replay,917164bfd823cdd3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 disable startup_progress_timeout in standby mode.,6c129b95ffa89cf5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 disable support for partitionwise joins in problematic cases.,277532738d33195c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 disable synchronize_seqscans in 027_stream_regress.pl.,c4b0ec3971d373ad,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -4146,6 +4158,7 @@ disallow alter table only / drop expression,78dc2a69a62ff469,qwen3:30b-a3b,ai-v5
 disallow calling anything but plain functions via the fastpath api.,0b6ed0d2e40a4e03,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 disallow changing an inherited column's type if not all parents changed.,f7a103baa00f24d9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 disallow changing no inherit status of a not-null constraint,110d60a7913d830e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+disallow changing slot_name and failover in the same alter subscription,7a914302bd66c5c6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 disallow collecting transition tuples from child foreign tables.,e4e2b8bdea66457d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 disallow converting a table to a view within an outer sql command.,6c56bdf1f9396c76,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 disallow converting an inheritance child table to a view.,6caa7e1a8c628a54,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -4503,6 +4516,7 @@ doc: add example of sign mismatch with posix/iso-8601 time zones,9331be8254a4571
 doc: add example of using pg_dump with gnu split and gzip,ffd47cebb8638c30,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: add examples for array_length() and jsonb_array_length(),764a166da8576747,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: add examples of creative use of unique expression indexes,4d929ea9a5ee2c3e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+doc: add expansion details to page layout diagram,e3b404433f8b5071,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: add float as an alias for double precision.,105af45f309d9572,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: add function argument and query parameter limits,a4952b8a11420373,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: add getdatabaseencoding to function docs,d12c749dce9ac041,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -4656,6 +4670,7 @@ doc: adjust time zone names text,db25ef1100655264,qwen3:30b-a3b,ai-v5,false,fals
 "doc: adjust time zone names text, v2",fadd622643f5710a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: adjust to_timestamp()/to_date() wording,c8581040d6fd989e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: adjust update/delete's from/using to match select's from,cf068edf3b5401d8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+"doc: adjust wording of ""sequence"" sentence.",dc8f6259a216f2f9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: adjustments for pg 12 release notes,c9b0256536948441,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: align column order with pg_stat_statements view,48f80a58d68ff2a4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: alphabetize aggregate function table,df9af40598df8828,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -4878,6 +4893,7 @@ doc: copy-editing for create index reference page.,7de504ecbc84ae38,qwen3:30b-a3
 doc: copy-editing for debug_invalidate_system_caches_always description.,b62457a8489f5f04,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: copy-editing for v14 release notes.,9e69b5f7608172f4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: correct aggressive vacuum threshold for multixact members storage,a89d201988c8809d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+doc: correct brin support function documentation,30f555ff1db4b2ed,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: correct context description for some jit support gucs,bd0d00120499dee0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: correct deduplicate_items varlistentry id.,c082f4cf9577a910,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: correct description of amcheck example query.,e3ec5a598ac78e8b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -4932,6 +4948,7 @@ doc: document error handling in pgtypesnumeric_to_long,0ac881e1672a5a21,qwen3:30
 doc: document factorial function,a67bce4cc20d8719,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: document how explain analyze reports parallel queries.,b8cb3ebe75e66239,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: document how the backup manifest is transferred,eb660962a994b730,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+doc: document how to find a subscription's conflict log table.,1020c17698794528,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: document how to run a subset of regress tests,0fe3d380ef0f7740,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: document how to run regression tests with custom server settings,32404e5cca86711c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: document if not exists option for alter foreign table add column.,365c3fa2bbe58465,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -5123,6 +5140,7 @@ doc: fix incorrect synopsis for alter publication ... drop ...,3e3f8e0627cfc36c,
 doc: fix incorrect uuid index entry in function documentation.,22cd2a8b49feeacb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: fix incorrect version list for windows sdk,310f6a659a4def72,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: fix incorrect wording for --file in pg_dump,f4e417724610e885,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+doc: fix incorrectly spelled name in release notes,fe9525728a4eab64,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: fix incorrectly spelled structname,01e311059fe1e866,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: fix incorrectly stated argument list for pgcrypto's hmac() function.,1ce055556ec36cb9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: fix indentation in func-datetime.sgml.,56419034413924e8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -5859,6 +5877,7 @@ doc: remove pg_config mention from pg 12 release notes,2f3d52373370d99e,qwen3:30
 doc: remove pg_prepared_statements.result_types from v15 docs.,09228311f6501e74,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: remove reference to pre-8.2 pg_dump behaviour,1265ebb9e08067b8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: remove reference to recovery params for divergence lookup in pg_rewind,e8ee95bc641c3097,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+doc: remove reference to todo in bug reporting guidelines and link faq,d1e7a47785807d13,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: remove reference to trigger file regarding promotion,5754123f9091aea4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: remove reference to tty libpq connstring param,01c4ca1675e40b8f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: remove reference to views for truncate privilege,6bd53b8c38238756,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -5872,6 +5891,7 @@ doc: remove stray comma from list of psql options,1ffb08ba3a1be24b,qwen3:30b-a3b
 doc: remove stray right brace in transform option syntax summaries.,f8bd2e4b99067c38,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: remove stray word from pg_stash_advice docs.,aa20b6ab58a50b41,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: remove superfluous bracket in synopsis,08ee82b7b416cc30,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+doc: remove the brinopcinfo definition from the documentation,a1fc67f0908f1dff,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: remove the use of a duplicate word.,9a7293ac9e4459b7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: remove trailing whitespace in xref,f9ac0b21c0866d0d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 doc: remove type information for import_generated in postgres-fdw.sgml.,fb1f978ba42d20e2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -6657,6 +6677,7 @@ drain pending asynchronous requests during execrescanappend.,ed5dd434af8aa4ea,qw
 drop const cast from dlsym() calls,3d4d7966f290a433,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 drop global objects after completed test,66d7cefda898198b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 drop index behind pg_upgrade test issue.,775c482a30dbd029,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+drop int8alias1/int8alias2 types before pg_upgrade tests,07a64d1c0bead1b7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 drop no-op coercetodomain nodes from expressions at planning time.,e8d8d64d159bc7c8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 drop opcintype from index am strategy translation api,be0b768cd1a98b5f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 drop other index behind pg_upgrade test issue.,319b1f8ff4b71425,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -6711,6 +6732,7 @@ ecpg: check return value of replace_variables(),476107639a30cd99,qwen3:30b-a3b,a
 "ecpg: clean up documentation of parse.pl, and add more input checking.",b3772708ff0f4fa1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ecpg: clean up some other assorted memory leaks.,7ecd52d857779617,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ecpg: fix compiler warning in ecpg build with meson.,db2f9df770141f87,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+ecpg: fix crashes on fetch and move of undeclared cursors,883a1a9834dc29ab,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ecpg: fix error handling on ooms when parsing timestamps,854e518f9eb0782a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ecpg: fix handling of strings in oracle compat code with sqlda,f3f4ed72c0abd02b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ecpg: fix memory leaks in ecpg_auto_prepare(),2f9da5fca5e1bf45,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -6721,6 +6743,7 @@ ecpg: fix out-of-bound writes due to processing of invalid bytea data,6f6632f52d
 ecpg: fix return code for overflow in numeric conversion,0b5b77992ae83b0f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ecpg: fix some memory leakage of data-type-related structures.,1bb6cd8c868ef676,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ecpg: fix some minor mishandling of bad input in preprocessor.,2d67b05c37efa5f5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+ecpg: fix type of dt2time() argument,c58533280f009b60,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ecpg: fix zero-termination of string generated by intoasc(),263d7b309c20ffe2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ecpg: improve error detection around ecpg_strdup(),885af6b73d52958d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ecpg: improve preprocessor's memory management.,fc8a059e470db633,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -6903,6 +6926,7 @@ escape output of pg_amcheck test,c9a69ada3e307923,qwen3:30b-a3b,ai-v5,false,fals
 "euc_cn, euc_jp, euc_kr, euc_tw: skip u+00a0 tests instead of failing.",95b7ec306503dd1d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 evade extra table_tuple_fetch_row_version() in execupdate()/execdelete(),e93b13135454860b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 evaluate arguments of correlated subplans in the referencing exprstate,5da343989fcbdc2e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+exclude b_io_worker from pg_stat_io,feab0b2e41152ecf,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "exclude backup_manifest file that existed in database, from base_backup.",a1f5789bc197d8f1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 exclude contrib/pg_plan_advice/pgpa_parser.h from headerscheck.,0d82ca4c27dd7141,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 exclude files generated by generate-wait_event_types.pl from pgindent,bc0162b38b3d6012,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -7126,8 +7150,11 @@ fix --dry-run mode of pg_rewind,03f13efa0c9bc34c,qwen3:30b-a3b,ai-v5,false,false
 fix -wcast-function-type warnings,a6f3abbd3c032847,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix -wcast-function-type warnings on windows/mingw,81f162bdf6e118d1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix -wcast-qual warning,1db92d76ea877154,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix -wcast-qual warning in foreach_delete_current(),d250fb237d031040,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix -wcast-qual warning in guc_funcs.c,4fd9ea39f9f1d5d7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix -wcast-qual warning in lnext(),beb8ae24b2f8f6d6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix -wcast-qual warnings in psql,112ad065b8989c81,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix -wcast-qual warnings in read/write accessor macros,3a2b115858b2b3d5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix -wcast-qual warnings in regex module,8dad5f387d9f6167,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix -wcast-qual warnings with external apis,79978bf98d120466,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix -wmissing-variable-declarations warnings for float.c special case,b527043bae629bf9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -7509,6 +7536,7 @@ fix brin minmax-multi distance for inet type,bade025038fcc357,qwen3:30b-a3b,ai-v
 fix brin minmax-multi distance for interval type,a1f68ab802559908,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix brin minmax-multi distance for tid values,e21711eb8dd1e92c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix brin minmax-multi distance for timetz type,e2c8b96a46760409,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix brin minmax-multi losing concurrently inserted values,fa9294be080d2430,qwen3:30b-a3b,ai-v5,true,false,false,false,false,unspecified,prose,0.95,mentions: automated AI review | found: Report and fix proposal from an automated AI review.
 fix brin redo when inserting into a missing page,f7e267cca9bfd151,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix brin.c indentation issues introduced by c1ec02be1d,e978ab2a758e3b12,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix broken bitmapset optimization in discreteknapsack(),09b2791fcf98d3ff,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -7533,6 +7561,7 @@ fix brown paper bag bug in 5c47c6546c413d5eb51c1626070a807026e6139d.,c9ceceb56f8
 fix brown paper bag bug in bbe08b8869bd29d587f24ef18eb45c7d4d14afca.,793e3898b341d540,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix btmarkpos/btrestrpos array key wraparound bug.,fd07b2fa8451c7bb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix btree_gist's notequal strategy on internal index pages.,a36e88c1cd11b6fc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix btree_gist's timetz opclass for inequality searches.,b3be07da098e4576,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix buffer overflow when parsing scram verifiers in backend,a66395c96d8138bc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix buffer overflow when processing scram final message in libpq,92786a673d7167d4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix buffer overflows in pg_trgm due to lower-casing,1440de244147e1e1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -8247,6 +8276,7 @@ fix error message for alter constraint ... not valid,24218a727f0263e5,qwen3:30b-
 fix error message for concurrent repack on materialized views,cfadb728d383c911,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix error message for logical replication targets,4da905e2d7ed3100,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix error message in check_partition_bounds_for_split_range(),5b05d5f376731aa8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix error message in copy_replication_slot(),19cc408c081f1c8f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix error message in injection_point.c,e9a4a7a7de4bf5fb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix error message in removewalsummaryifolderthan(),163275e581020481,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix error message related to end tli in backup manifest,060c71924c37929d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -8276,6 +8306,7 @@ fix estimates for modifytable paths without returning.,133676d25f5cb5b6,qwen3:30
 fix evalplanqual handling of foreign/custom joins in execscanfetch.,beba4c6e4a7a412f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix evalplanqual rechecking during merge.,5a3c3fe86bc9d20d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix evalplanqualstart to handle partitioned result rels correctly.,3997bf2f6c054d2e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix evaluation of old/new in returning subquery test expressions.,3e0492cf6f6ae157,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix event trigger example,a11c6a34472f9b25,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix event triggers for partitioned tables,1885e5fb599d1c2a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix example in comment.,34ba1f86f90db08f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -8291,6 +8322,7 @@ fix executor prune failure when plan already pruned,f7e891be67ae2556,qwen3:30b-a
 fix exit out of outermost block in plpgsql.,d628ee5a761b3a86,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix expanding 'bounds' in pg_trgm's calc_word_similarity() function,264dddb9516a8b4d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix expansion of excluded virtual generated columns.,13b0070146ae90b8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix expected alternative output for password test,e785673b150eba1f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix expected output of xml_2.out,76d0eee2c70a2c1d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix expected output: the order of agg permission checks changed.,e9b8c26549b3dfd7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix expected test output,b71c9abefca27688,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -8909,6 +8941,7 @@ fix joinclause removal logic to cope with cloned clauses.,6703d0e54f4a2dd9,qwen3
 fix json error reporting for many cases of erroneous string values.,97695f0af9dd4130,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix json_array(query) empty set handling and view deparsing,8f31e06f10779d5b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix json_objectagg uniquefying bug,719956e59a842379,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix json_serialize() for jsonb input.,e90dc8958547a039,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix json_table plan deparse to keep parentheses around nested joins,753562de7bd71d5c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix json_table with sublinks in passing arguments,bdd3974241a0c8b5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix jsonb subscripting to cope with toasted subscript values.,4539ceb6789fc34b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -8961,6 +8994,7 @@ fix locale options checking in create database.,8029b4ebf0640d3f,qwen3:30b-a3b,a
 fix locale-dependent test case.,2f0d73204e9d05cc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix lock assertions in dshash.c.,7fd2e4c35c9091fd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix lock level used for partition when detaching it,3fd4cdc0f0a577fb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix lock ordering and stale reads in drop/alter subscription.,afaae7fe5d162acc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix lock release for role membership grants in drop owned by.,210e834ec475bac3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix lock_timeout handling during parallel apply.,db34ca16f0450e05,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix lock_timeout handling in slotsync worker.,f2dcc87bbfece130,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -8993,6 +9027,7 @@ fix loop variable signedness,2752d978f388c51a,qwen3:30b-a3b,ai-v5,false,false,fa
 fix losing a sinval catchup signal that arrives during catchup,13616118323e8bbc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix loss of fractional digits for large values in cash_numeric().,2c5eb6c0da806325,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix loss of precision in pg_stat_us_to_ms(),21109edc36074a5c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix lost wakeups for standby confirmation in logical wal senders,938c786f0d4f0d40,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix lost wakeups in logical wal senders,9d12e83ad2495414,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix lost wakeups in physical wal senders,8fc868162d854787,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix lost windows socket eof events.,cc035f36cffbad4c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -9007,6 +9042,7 @@ fix macro definitions in pgstatfuncs.c,95d97e6c1f35b35a,qwen3:30b-a3b,ai-v5,fals
 fix macro name for io_uring_queue_init_mem check.,84018550247b23f1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix macro placement in pg_config.h.in,38d6bd878852949d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix macro problem with gai_strerror on windows.,49bb19dc307829b2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix macro substitution in sort_template.h,1a9932e3de0c9c46,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix macro-redefinition warning introduced by aeb07c55f.,207fa5f89fbeaafa,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix maintain privileges for toast tables and partitions.,616c115ff7645eea,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix make build on mingw,35104d1f806b3dc2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -9050,6 +9086,7 @@ fix memory leak coming from simple lists built in reindexdb,559cf660500393c2,qwe
 fix memory leak due to logicalreprelmapentry.attrmap.,d2767f5108961f66,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix memory leak for hashing with nondeterministic collations.,326248b971c151f9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix memory leak in _gin_parallel_merge,df2a5f07e516b1cb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix memory leak in bounded sorts,0c0c7b43987536ce,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix memory leak in connection string validation.,0c1feaa3c574961e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix memory leak in incremental sort rescans,a98870df35e9308c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix memory leak in indexscan node with reordering,b368fc76590a7552,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -9378,6 +9415,7 @@ fix null-pointer crash in ecpg compiler.,f8f426d6097c1b2b,qwen3:30b-a3b,ai-v5,fa
 fix null-pointer crash in postgres_fdw's conversion_error_callback.,e7a0858917a354cd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix nullability check for a sub-select's upper-level vars,a1e07d15c9bd8eed,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix nullif()'s handling of read-write expanded objects.,b2a0670aafc130ee,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix nullingrels of whole-row references to join using aliases,a276fadaaa97c667,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix numeric width_bucket() to allow its first argument to be infinite.,8cb47f27b09197fe,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix numeric_mul() overflow due to too many digits after decimal point.,9ac4c7bf55b8b8fc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix numeric_power() when the exponent is int_min.,1d587b1c69effe40,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -9408,6 +9446,7 @@ fix off-by-one check that can lead to a memory overflow in ecpg.,187e5d07367906e
 fix off-by-one error in pgtypestimestamp_fmt_asc,1d78b2999d3b25cb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix off-by-one error in read io tracing,64cb0dda5ea3c669,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix off-by-one error in txid_status().,096e9f9d6f066a79,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix off-by-one in -t tablespace mapping length check,a1f7baac200c80d3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix off-by-one in limitadditionalpins(),d3a6080f4e89cce3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix off-by-one in repack index loop,ea8e3f4a7b900298,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix off-by-one in xlogrecordmaxsize check.,d3e3e80108956852,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -9547,6 +9586,7 @@ fix panic with track_functions due to concurrent drop of pgstats entries,19b48a5
 fix parallel amvacuumcleanup safety bug.,4aac88b4c83283e8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix parallel autovacuum workers ignoring track_cost_delay_timing changes.,19d0a9c6e2874ec0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix parallel brin builds with synchronized scans,f4009b8aac441168,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix parallel build of exclusion constraint indexes in repack (concurrently),7b97393163230003,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix parallel gin index build with keys larger than 65535 bytes,a9a8757c13fedcde,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix parallel operations that prevent oldest xmin from advancing.,c9d07dcb78f05842,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix parallel pg_dump/pg_restore for failure to create worker processes.,b24d9e7a1aaf76e4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -9793,6 +9833,7 @@ fix possible crash in tablesync worker.,d0cd04975effe0cf,qwen3:30b-a3b,ai-v5,fal
 fix possible crash when ri fast-path metadata is invalidated mid-check,9730b09ebc8d715e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix possible crash with generated always columns,9e84de991d893e3d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix possible crash with incremental sort when boundedness changes,e833bad5cc7e0c75,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix possible deadlock in an assertion in logstandbysnapshot().,33b1c85ee72e4bee,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix possible double-release of spinlock in procsignal.c,d8bb8d39083c3000,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix possible future cache reference leak in alter extension add/drop.,529bc11356442b1b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix possible hot corruption when recently_dead changes to dead while pruning.,869a32c87d1ad0c3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -9817,6 +9858,7 @@ fix postgresnode install_path sanity tests that fail on windows,3461d571609a58db
 fix postgresql::test aliasing for perl v5.10.1.,cfc12017cb96643f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix postmaster crash on whitespace-only oauth_validator_libraries,294be48537fd49cd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix postmaster failing to exit when startup crashes during crash restart,c7c3ba403f079353,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix postmaster panic when checking whether logical decoding is enabled.,517756463cd5f5e6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix postmaster state machine to handle dead_end child crashes better.,1d569ce75d2b7815,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix postmaster's behavior during smart shutdown.,bf1aaf1da8a4c537,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix potential assertion failure when reindexing a pg_class index.,5e908f33301c6685,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -9915,6 +9957,7 @@ fix query pullup issue with windowclause runcondition,f62f5f6ef3ca2d5d,qwen3:30b
 fix query result leak during binary upgrade,ba0c92e666ddb3cf,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix query-cancel handling in spgdoinsert().,5794db3f0d872a89,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix quoting of acl item in table for upgrade binary compatibility checks,af3fd6710347da19,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix race between copying and dropping a replication slot.,258aa8a733cc1953,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix race between drop tablespace and checkpointing.,a5ac55cfe86da85c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix race between procsignalinit() and emitprocsignalbarrier().,2c92ebf810dfe79b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix race condition adding a default expression to a function,d55443e925160657,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -10203,6 +10246,7 @@ fix sigsegv in pruning for scalararrayop with constant-null array.,0735e4fc5a019
 fix silly initializations (cosmetic only).,281fb7730ccd37c7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix silly mistake in assert,3acce70bd0a7d38e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix silly perl error in commit d064afc720,3abebb799d741667,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix similar to conversion of multi-byte characters in character classes,3b3debb36339b08c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix single-record reads to use restore_command if available in pg_rewind,20f975b8a2d4d77b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix size check in statext_dependencies_deserialize(),845104ed1343e20d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix size overflow in calculation introduced by commits d6ad34f3 and bea449c6.,13bf23b8940b785b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -10380,6 +10424,7 @@ fix stale values in partition map entries on subscribers.,9df6a5365ee0ff9a,qwen3
 fix stale visibility maps in incremental backups after heap truncation,663700c88ad1ecdf,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix stalled lag columns in pg_stat_replication when replay lsn stops advancing.,14f679734bb49585,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix standby logical slot creation while enabling logical decoding.,fa3160b3526c103a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix startup progress timeout cancellation after configuration reload,fb700f086cda242d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix stat() for recursive junction points on windows.,8f9026f40ecd4149,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix statenames in mergejoin comments,a390cc3e76848cf6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix statisticsobjisvisibleext() for pg_temp.,afc3c32aac732bd2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -10649,6 +10694,7 @@ fix type confusion in guc_var_compare(),812aebd88344615b,qwen3:30b-a3b,ai-v5,fal
 fix type confusion in pl/perl's get_perl_array_ref().,70fecde1e926ef1c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix type confusion with materialized set-returning functions,f8083ee628dc364b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix type in test_escape test,23e51a3f94bcb41f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix type of cost_agg() argument input_width,12b8e662e885d823,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix type of infomask parameter in htup_details.h functions.,438bab9b032f9f68,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix type of iterator variable in sh_start_iterate,b91933fa08286ea0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix type signedness error in commit 5c40364dd6.,b5eb8a39f96bca9c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -11012,6 +11058,7 @@ fix version check in 002_pg_upgrade.pl.,8e903263ee7e7cac,qwen3:30b-a3b,ai-v5,fal
 fix version comparison in version.pm,30e2c391f6579c56,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix version number calculation for data folder flush in pg_combinebackup,a686dc8726ebe50a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "fix vicinity of tuple_insert to use uint32, not int, for options",cf2f48b4444a34bd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix virtual generated column evaluation in merge returning.,be7cb93b916b84a7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix virtual generated column type checking for alter table,be70e14614bee42d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix visibility check when xid is committed in clog but not in procarray.,458622b3915878e3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix vm clear wal logging by registering vm blocks,11c6a13b41c3ecf4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -11021,6 +11068,7 @@ fix volatility marking of timestamptz_trunc_zone.,c4be61f2738622e1,qwen3:30b-a3b
 fix vpath build,f8971944bbf57a35,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix vpath build in libpq_pipeline test,9ef8df4476696658,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix vpath builds for src/test/ssl targets,a2c1de548795ffeb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix wait docs and tests for targets past a wal page header,3621d27052e8dc92,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix wait for lsn cleanup on subtransaction abort,18895951fb13b23f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix wait for lsn documentation examples,a2b6e35e9e7860dd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix waiteventset resource leak in waitlatchorsocket().,091d3b7450261e4c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -11068,6 +11116,7 @@ fix wording in description of pg_stat_statements.toplevel,48fabc3824eff0af,qwen3
 fix wording of several extended stats comments,a574d780584a56f7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix wordings in timeouts tap test,f9936b87214bf179,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix worker_spi when launching workers without shared_preload_libraries,5494b35750811ef3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix wraparound of lexeme positions in tsquery execution.,9a5bb50c722e0250,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix write/read of empty string fields in nodes.,37f516bf4e6b3581,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "fix wrong assertion and poor error messages in ""copy (query) to"".",9d8424862517140a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix wrong construct_array_builtin() call in gucarraydelete(),84dbd04075b8c42e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -11270,9 +11319,11 @@ further further fix pg_upgrade crossversion test for adminpack.,52b73a584daced73
 further harden nbtree posting split code.,3a8ff1e7fbb4811c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 further harden pl/perl against tied-scalar mischief.,bb40d343500b369d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 further harden tests that might use not-so-compatible tar versions.,454287bfa3367b8d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+further improve btree_gist's handling of infinite and large intervals.,f17058a46104453e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 further improve commentary about changevarnodeswalkexpression(),0c91bd0b3eba7c85,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 further improve jsonb_sqljson parallel test,05da306ebfe9ced9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 further improve pgindent's list of file exclusions.,e05a3fa57ed38ad4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+further improve ssl_groups description/internals,ad2da59c0fc84886,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 further improve stability fix for partition_aggregate test.,5cedea6d26cf504d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 further improve stability of partition_prune regression test.,0a44dee27a4330b3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 further improve the names generated for indexes on expressions.,b870ab98b6b1c6d9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -11379,9 +11430,11 @@ get_memoize_path: don't exit quickly when pgs_nestloop_plain is unset.,cf11893e5
 getpublicationbyname: don't repeat ourselves,ca3aaa2ad4de3845,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 getsubscription(): use per-object memory context.,6d33c68632dd9a4f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 gin support for @@ and @? jsonpath operators,ee9b28d123bcbe38,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+gininsert: fix variable type,c66372b4635c4dd2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 gist: deprecate f_tuples_deleted opaque area flag.,80c4c8929e0809b8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "gist: fix typo ""split(t)ed"" -> ""split""",ada2318c4f9f8f7e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 gist: invalidate killed items consistently.,419ef2df13ebda55,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+gistbuild: fix variable type,58e94e63b379a30b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 git_changelog: use modern format for rel branch names in example,23ca644589f78e50,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 gitattributes: add .cpp files to whitespace checks,5fe11fe69db3ac6c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 gitattributes: add new entry to silence whitespace error,57b60d53f7c33a2c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -12179,6 +12232,7 @@ improve the code to decide and process the apply action.,8308661db709f047,qwen3:
 improve the comments atop build_replindex_scan_key().,4e956aee4ae57756,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 improve the comments in 004_subscription.pl.,fa6a9fd222212e77,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 improve the description of output plugin callbacks.,e293938b1eb560af,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+improve the description of the ssl_groups guc,3241df170b90bafb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 improve the description of various gucs,62c23807de0e5c5f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 improve the description of xlog_running_xacts.,82faea7fd79591f6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 improve the error message for an inappropriate column definition list.,ef2b6ec1f7fc76ed,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -12474,6 +12528,7 @@ injection_points: improve comment about disabled isolation permutation,a91b7ae8c
 injection_points: introduce runtime conditions,c3b294c4d93a302a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 injection_points: move some structs to new header injection_points.h,f73165f1db06395f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "injection_points: re-enable permutation in isolation test ""basic""",33e7afb5e62a75ac,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+injection_points: register shmem callback once in injection_points_set_local(),65835e44d3cf7645,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 injection_points: remove portions related to custom pgstats,8fba3c642647ccda,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 injection_points: store runtime conditions in private area,42adb137cefa5e7c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 injection_points: switch wait/wakeup to rely on atomics,d144b89368ca7f80,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -12542,6 +12597,7 @@ introduce a registry of built-in shmem subsystems,4711901430202c28,qwen3:30b-a3b
 introduce a sql-callable function array_sort(anyarray).,187f3ea33f1ed126,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 introduce a waiteventset for the stats collector.,8dbd48e7ed9fb0d7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "introduce access/{table.h, relation.h}, for generic functions from heapam.h.",f33521213be3fb63,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+introduce an output plugin callback to filter changes by filenode,79ba3d013640c86d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 introduce an rte for the grouping step,44832295fc255f87,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 introduce atomic read/write functions with full barrier semantics.,847ee27d444416e2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 introduce att_partitioned_table in tablecmds.c,47406550dc3ad375,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -12925,6 +12981,7 @@ lower minimum maintenance_work_mem to 64kb,74437e7b579967a5,qwen3:30b-a3b,ai-v5,
 lower privilege level of programs calling regression_main,1f1382b94ab8c426,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ltree/crc32.c: fix fragile code.,75dbff23d3089db3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ltree: fix case-insensitive matching.,b121b1064931d63a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+ltree: fix gist searches for lquery levels that can match zero times.,bef96360d4a34a23,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 ltree: fix overflows with lquery parsing,063b82647f86d04e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 lwlock: fix quadratic behavior with very long wait lists,7c4c2e552971a317,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "lwlock: fix, currently harmless, bug in lwlockwakeup()",6b8187f0da73919c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -13325,6 +13382,7 @@ make truncate_useless_pathkeys() consider windowfuncs,d87e40b0b7865388,qwen3:30b
 make ts_locale.c's character-type functions cope with utf-16.,f741edb6dcae01a2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 make tupledescinitbuiltinentry throw error for unsupported types.,6a66ef191cbf7cfc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "make tuplesort_set_bound() assertions more comprehensible, hopefully.",4626bbefad03f46a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+"make tuplestores support absolute row numbers, fixing a windowagg bug.",fe8af5964431fd11,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "make tupletableslots extensible, finish split of existing slot type.",38fb74a64984ffd4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 make two-phase tests of ecpg and main suite more concurrent-proof,88622c52ed03a48f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "make type ""name"" collation-aware.",42dfe3a00bccaf7d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -13828,6 +13886,7 @@ move jsonapi.c and jsonapi.h to src/common.,cd52c2e5ebf60b67,qwen3:30b-a3b,ai-v5
 move kerberos module,994d7c9e5a12dcbd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 move libc-specific code from pg_locale.c into pg_locale_libc.c.,ab8af90f0636fa2e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 move libpq encryption negotiation tests,db9a1ee0109b8724,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+move libpq's windows pthread compatibility functions to src/port,4eea78a8e63f076e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 move libpq's write_failed mechanism down to pqsecure_raw_write().,70ca876b7fc7568f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 move log_autovacuum_min_duration into its correct sections,bfe1fd794ec3add5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 move logging.h and logging.c from src/fe_utils/ to src/common/.,756e51924949bea6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -14414,6 +14473,7 @@ pg_dump: fix new icu tests,c686bbb758b3c796,qwen3:30b-a3b,ai-v5,false,false,fals
 pg_dump: fix object-type sort priority for large objects.,b9119f25af53aa6c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: fix performance regression in attribute statistics query.,858798bf9367c8b3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: fix query for gathering attribute stats on older versions.,250ece454b3d546a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pg_dump: fix type of argument passed to check_mut_excl_opts().,89c74daefafaf4ad,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: fix weird error message composition,009eb2d1a51afc21,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: further reorganize gettableattrs(),f866c1748e5f4a17,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: have _endlo report errno after cfh->write_func() failure,7a30df8f7272634e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -14425,6 +14485,7 @@ pg_dump: label publication table archiveentries with an owner.,6a02fcc0a77da932,
 "pg_dump: lock all relations, not just plain tables",b7e096a6136e9603,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: make dumppublication et al. less unlike sibling functions.,52b785e590efeffc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: minor performance improvements from eliminating sub-selects.,94313cf5e4d42a93,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pg_dump: only gather data for sequences to be dumped.,ce7d2a3c8eb845f7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: prepare attribute stats query.,5c5b1093c10320b5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: preserve no inherit on not null on inheritance children,b556dd8b584fe057,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: provide a stable sort order for rules.,98848191fc4f7e86,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -14463,7 +14524,7 @@ pg_dump: unbreak dumping of aggregates from very old server versions,9fd4b435e36
 pg_dump: use only lz4 frame format for compression,26f1e2af33407e69,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dump: use pg_malloc_object() and pg_malloc_array(),d323c85b3920c9ad,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dumpall: add --sequence-data.,1702c0bffef3cc89,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
-pg_dumpall: fix handling of conflicting options.,21dc28ed1aee2c3e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pg_dumpall: fix handling of conflicting options.,5d94cec159004cf5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dumpall: fix handling of incompatible options.,4b7ded141915550e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dumpall: simplify coding of dropdbs(),2a175a9af7153b7d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_dumpall: skip global objects with --statistics-only or --no-schema.,0016717307c0fd87,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -14523,6 +14584,7 @@ pg_prewarm: make autoprewarm leader use standard sighup and sigterm handlers.,e0
 "pg_receivewal, pg_basebackup: fix temporary file cleanup on errors",a3082db278ac4f86,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "pg_receivewal, pg_recvlogical: allow canceling initial password prompt.",de49f952affe3841,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_receivewal: fix resource leaks and error reporting during cleanup,8632e1e7c6066753,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pg_receivewal: fix stale trailing data in compressed wal files on restart,f88cd78b98314629,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_receivewal: skip lz4-compressed segments with incomplete frames,d876ab260ac40cd6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_recvlogical: add --failover option.,2bb3017c3ccf6446,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_recvlogical: add tests for output file permissions,d546d418614568dc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -14572,8 +14634,9 @@ pg_restore: improve --help synopsis,5b3d1fff44477475,qwen3:30b-a3b,ai-v5,false,f
 pg_restore: make not verbose by default,59e89d867bef0035,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_restore: provide file name with one failure message,b18ff1c7711aa93a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_restore: put new option in consistent order in --help output,0b8e51c074513170,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pg_restore: refactor handling of conflicting options.,456a148b5c7c98fe,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_restore: remove dead code in restore_all_databases(),bb1019042db8f2c5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
-pg_restore: remove unnecessary strlen() calls in options parsing.,b687c342703d8256,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pg_restore: remove unnecessary strlen() calls in options parsing.,b8166db95f1b7c8a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "pg_restore: require ""-f -"" to mean stdout",394e610f5248acbf,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_restore: use dependency-based matching for statistics data,c6351d19e1891682,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_rewind: add dbname to primary_conninfo when using --write-recovery-conf.,64b7a1e0f8fda500,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -14702,6 +14765,7 @@ pg_upgrade: fix some minor code issues,d120977c86e5b06b,qwen3:30b-a3b,ai-v5,fals
 pg_upgrade: fix test name in 002_pg_upgrade.pl,431873a6457c2a2a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_upgrade: fix thinko in database info acquisition routine,8eaee56255ce7148,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_upgrade: fix typo in message,5c3423bdc97a400c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pg_upgrade: fix use-after-close in cleanup_output_dirs(),14dd593151a03597,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_upgrade: fix version comparison for global icu support,6ff29f6c2600065f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_upgrade: further tweaking of make_outputdirs().,b0ad7db7964b47a9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_upgrade: generate check error for left-over new tablespace,569799b77d094094,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -15093,6 +15157,7 @@ postgres_fdw: be more wary about shippability of reg* constants.,3e97cc1fa759678
 postgres_fdw: disable attribute statistics import from pre-9.1 servers.,e7e831313e0b7d88,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: disable batch insert when before row insert triggers exist.,afc21f9e1da5f226,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: disable batch insertion when there are wco constraints.,7e3ed207928bfa9c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+postgres_fdw: don't import statistics for non-ascii column names when encodings differ.,a059f31a806a171c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: don't push down non-relabeling arraycoerceexpr,e94b4437d2326906,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "postgres_fdw: don't push order by with no vars (bug #15352)",a913f005f8540ba0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: extend postgres_fdw_get_connections to return remote backend pid.,4fc679e5ced85d04,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -15110,6 +15175,7 @@ postgres_fdw: fix crash when estimating joins with functions,a90f93c1342d9443,qw
 postgres_fdw: fix deparsing of remote column names in stats import.,36b6e235f05201f2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: fix error message for prepare transaction.,21f8c7107fb9ed54,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: fix flaky push down function rte test,0bc70296469a45f1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+postgres_fdw: fix function argument type,c02dc381edcac614,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: fix grammar.,0c0b68751358fa53,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: fix handling of a pending asynchronous request in postgresrescanforeignscan().,235229215d8ec87b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: fix handling of abort-cleanup-failed connections.,1af597b4a3cc37ac,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -15139,12 +15205,14 @@ postgres_fdw: improve cost and size estimation for aggregate pushdown.,13281f1c8
 postgres_fdw: improve security checks,db8006eaad431881,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: inherit the local transaction's access/deferrable modes.,a9993f147700101c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: make postgres_fdw.application_name support more escape sequences.,0ffcc54d7e950fb4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+postgres_fdw: make stats-import encoding test independent of host locale.,f0319b2bd2afc119,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: mark statistics import helpers as static,a5c89edd8c431620,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: minor cleanup for pgfdw_abort_cleanup().,d3f20722cf33a6a2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: modify regression tests for epq-related planning problems.,bf26b861c6e316e1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: move comments about elog level in (sub)abort cleanup.,01b59bfd4b9ff308,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "postgres_fdw: perform the (final, null) upperrel operations remotely.",66d28eb1578083cd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "postgres_fdw: perform the (ordered, null) upperrel operations remotely.",b1da9d3b4fb8cfd4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+postgres_fdw: prevent crashes on malformed remote query results,bb6d1311d6492c8a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: push down function rte into foreign joins,7f5a37c89f12b7ed,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: re-issue cancel requests a few times if necessary.,49c27d940fa3650e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 postgres_fdw: reestablish new connection if cached one is detected as broken.,7d627bdc2e0f37ae,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -15228,6 +15296,7 @@ prepare pg_dump internals for additional compression methods,79dc4cc38e31bc13,qw
 prepare tab-complete.c for preprocessing.,a4be8f73ff872971,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 prepare to support non-tables in publications,ba477e8052ee937e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 preserve clustered index after rewrites with alter table,8369829185348c06,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+preserve conflict log tables across pg_upgrade.,555ddbbabe7a3196,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 preserve conflict-relevant data during logical replication.,671a713155a03c29,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 preserve currentmemorycontext across notify and sinval interrupts.,7c7cdbd66c3e9470,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 preserve currentmemorycontext across start/committransactioncommand.,a9c1bd70ab3eb468,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -15549,6 +15618,7 @@ psql: fix line continuation prompts for unbalanced parentheses,fc196606f9b214b2,
 psql: fix logging output format,be9dac88f6cff682,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 psql: fix memory leak with \gx used within a pipeline,824c3ece53228b28,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 psql: fix memory leak with repeated calls of \bind,8dd8d94239ecda35,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+psql: fix missing replica identity display for partitioned tables,d7369bbdcb159877,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 psql: fix name quoting on extended statistics,571667a5ab1f8d1c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 psql: fix note on project naming in output of \copyright.,0f5ab790e080fa9f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 psql: fix order of join clauses when listing extensions,f5dc5d15067309bf,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -15668,6 +15738,7 @@ put option listing back into alphabetical order,60ddd144e1886f6f,qwen3:30b-a3b,a
 put pg_test_extra doc items back in alphabetical order,daf81e2634530d7a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 put some psql documentation pieces back into alphabetical order,dbb23d29546cd7f8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 put tests of md5() function into separate test file,151a4716a5f1953c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+put the scanned relation's ctid first in parameterized tid quals,f00b03c41526a868,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 put typtype letters back into consistent order,40dc5568d8b0cd5b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pycodestyle (pep 8) cleanup in python scripts,d3d7e590fab78835,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 qualify unqualified names in create schema elements again.,c2c18b6d143ac8ff,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -15786,6 +15857,7 @@ rearrange some static assertions for consistency,fb14cdd239fea549,qwen3:30b-a3b,
 recalculate search_path after alter role.,e65969ff49309ab5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 recalculate where-needed data accurately after a join removal.,23faab1205f9e318,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 recheck checksum state before file_copy during create database,dffd30383d594721,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+recheck partition index attachment after locking it,57dbe1b8ced91dbb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "recognize ""match-all"" nfas within the regex engine.",34756062265dc5c0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 recognize network-failure errnos as indicating hard connection loss.,442294d4d6b9722b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 recognize some or clauses as compatible with functional dependencies,635143c1500554e8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -16072,6 +16144,7 @@ refactor shmemindex initialization,1e80fc1554c7a74c,qwen3:30b-a3b,ai-v5,false,fa
 refactor slot synchronization logic in slotsync.c.,3ca8d5d39c8d9714,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 refactor some code around alter table [no] inherit,ccf36546cab2fbe2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 refactor some code for alter table set logged/unlogged in tablecmds.c,61eeb978ebb5e944,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+refactor some code in pg_get_replication_slots() and in slot copy,752ac8d9b8f9447e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 refactor some code related to backend statistics,718974b34f354ef5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 refactor some code related to transaction-level statistics for relations,5f814275d823156f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "refactor some code related to wait events ""bufferpin"" and ""extension""",df3d9b39f98869ce,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -16206,6 +16279,7 @@ reject huge_pages=on if shared_memory_type=sysv.,abe8c8e8c6c68181,qwen3:30b-a3b,
 reject incorrect range_bounds_histograms in stats import functions,8c55275ea50ff302,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 reject incremental backups based on a backup from a divergent history,7815c09a78a04e91,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 reject infinite and out-of-range interval shifts in uuidv7().,082e163a5d2408db,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+reject invalid base64 encoded values with data after padding,4349737e8979eb76,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 reject invalid databases in pg_get_database_ddl(),2df86723ed086131,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 reject join input paths parameterized by pushed-down outer joins.,8087d39250a508f9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 reject merge in ctes and copy,7f53cd4cad66106a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -16215,6 +16289,7 @@ reject more unsafe names in extension script substitutions.,3b0ccd4f8f392e5e,qwe
 reject non-ascii locale names.,37cc4fc9fc4770bb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 reject non-finite reltuples when restoring stats,7f04c89ce4e6cebe,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "reject non-on-select rules that are named ""_return"".",0f52ee38fcf7fe38,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+reject non-select statements in explain create table as execute,84e34f8dd84ac69e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 reject opclass options in on conflict clause,c82b444f1ff967ff,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 reject overlong lsn components in start_replication,e6877e88ee37ede3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 reject oversized mcv lists in pg_restore_extended_stats(),3df68275644cdaab,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -17049,6 +17124,7 @@ remove redundant _bt_truncate() comment paragraph.,5ce1c7728947ac45,qwen3:30b-a3
 remove redundant allocation,758dd48e8f0134f5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 remove redundant and ineffective test for btree insertion fast path.,ab3b7408ac4d8292,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 remove redundant assertvariableisoftype uses,97774407a3de2d65,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+remove redundant assignment in brin_minmax_multi_consistent(),519c851fec2362f6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 remove redundant assignment in createworkexprcontext,2c4fc105f6230895,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 remove redundant assignments in copyfrom.c,ad6a5ceb3ba4cb79,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 remove redundant breaks in heaptuplesatisfiesvisibility,76c5cf6ba0e84a66,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -17197,6 +17273,7 @@ remove spurious return.,d38bc26a0d98b572,qwen3:30b-a3b,ai-v5,false,false,false,f
 remove sql function getpgusername(),dd5adc51e43ebae7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 remove sql regression tests for gucs related to no_show_all,2a0d0c88ede7e689,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 remove stale comment,4e327848da2f521d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+remove stale comment about locking in execinitmodifytable(),b7e250a87daf4fe0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 remove stale comment and redundant assignment in buildtuplehashtable(),c2801cc3c0d39eba,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 remove stale comment on ri_fastpathcheck(),fb2fc252156755e9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 remove stale xxx comment in logical launcher,4f51526b72f28de8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -18652,6 +18729,7 @@ set gen_random_uuid() to volatile,93755b04f24dee62,qwen3:30b-a3b,ai-v5,false,fal
 "set guc ""is_superuser"" in all processes that set authenticateduserid.",39c48d498768beb3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 set hassublinks when expanding a whole-row join alias reference,56c604898ab5df25,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 set heap_xmax_invalid for tuples updated by aborted subtransaction,303d1f7c30d81607,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+set jit = on in regression tests intended to force jit compilation.,62c6f7f0df9e4606,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 set libcrypto callbacks for all connection threads in libpq,e36b81a5b999eabe,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 set log_statement=none in t/002_pg_upgrade.pl,ee35248a5212f1e2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 set lsn for wbuf in _hash_freeovflpage() iff wbuf is modified.,89b76026108ec700,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -18913,6 +18991,7 @@ simplify the implementations of the to_reg* functions.,049b9aa5c0f91ef3,qwen3:30
 simplify the inner loop of numeric division in div_var().,041a9f8c8dc71efd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 simplify the logical worker type checks by using the switch on worker type.,d1b5e58a0b225ed0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 simplify the planner's new representation of indexable clauses a little.,e8db832ee93e6ef5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+simplify the uniqueness proof for self-join elimination,bb6135061ca04d50,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 simplify transformjsonaggconstructor() api,82d52b38f3b7fd43,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 simplify translatable messages for tuple value details in conflict.c.,bf597e0081178ea4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 simplify truncate_query_log() callers,d9cddfcd1f9cbd3a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -19025,6 +19104,7 @@ special case c_collation_oid in pg_newlocale_from_collation().,a8042a79773d8c16,
 specialize checkpointer sort functions.,6e96876144e42967,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 specialize intarray sorting,1b9b6dd2512b5403,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 specialize memorycontextmemallocated().,c820e355c54730d8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+specialize the sorting of pagetable entries for bitmap heap scans,731adff35ba4808c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 specialize tuplesort routines for different kinds of abbreviated keys,9ec471a5cebab6fe,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 specify --host in 027_stream_regress.pl's pg_regress invocation.,857b887785afdacf,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 specify database encoding in new icu test.,ecc42b5d00f88df4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -19822,6 +19902,7 @@ test_custom_stats: add tests with read/write of auxiliary data,b6266b1f1b67b6ae,
 test_custom_stats: fail if loading module outside shared_preload_libraries,5cf36cdab492087f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 test_custom_stats: fix compilation warning,969c0c4793521d19,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 test_custom_stats: stabilize test for counters,ab7ae5827443b735,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+test_custom_stats: stabilize two tests for variable-sized stats,df0633812070659c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 test_custom_stats: test module for custom cumulative statistics,766b6f0a7f7e17ac,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 test_custom_types: test module with fancy custom data types,cb9a6afe68933534,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 test_ddl_deparse: rename test create_sequence_1 to create_sequence,50fa6436886fadb1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -19945,6 +20026,7 @@ track block level checksum failures in pg_stat_database,0f377bd48c09c048,qwen3:3
 track collation versions for indexes.,1378ce1647cf9c2e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 track conflict_reason in pg_replication_slots.,e8549b0564b84214,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 track detached partitions more accurately in partdescs,573e025e17e5f169,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+track hot and new-page updates per (sub)transaction in relation stats,a304273d05eaf5e8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 track i/o timing for temporary file blocks in explain (buffers),0c6a24d16c8151e3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 track identical top vs nested queries independently in pg_stat_statements,d8b451182e31a0a9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 track invalidation_reason in pg_replication_slots.,046e63a33638ff21,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -20213,6 +20295,7 @@ update configure for ab969a376,443dcd77df7f4bd3,qwen3:30b-a3b,ai-v5,false,false,
 update configure probes for cflags needed for arm crc instructions.,bc74a65156cd4bb5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 update configure's probe for libldap to work with openldap 2.5.,74584439a4f2bf51,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 update contrib/sepgsql regression tests for commit 89e51abcb.,8dcfe962c610eb1a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+update contrib/sepgsql test's expected output for 00f270198.,fd3c1d5eea6c0963,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 update contrib/trgm_regexp's memory management.,029c0b65d95fae49,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 update copyright for 2019,e04f94278d269119,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 update copyright for 2021,6c15a2831d3c4d3e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none

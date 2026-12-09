@@ -325,6 +325,9 @@ month_dt,origin,commit_cnt,ai_commit_cnt,cited_thread_cnt
 2026-10-01,pgsql-hackers,227,5,199
 2026-10-01,unknown_or_internal_not_security,20,0,5
 2026-11-01,pgsql-bugs,60,1,60
-2026-11-01,pgsql-hackers,205,2,195
+2026-11-01,pgsql-hackers,206,2,196
 2026-11-01,unknown_or_internal_not_security,26,1,12
 2026-11-01,unknown_or_internal_security,80,8,0
+2026-12-01,pgsql-bugs,21,0,22
+2026-12-01,pgsql-hackers,58,1,50
+2026-12-01,unknown_or_internal_not_security,4,0,3
