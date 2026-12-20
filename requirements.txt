@@ -57,7 +57,7 @@ dbt-adapters==1.24.6
     #   dbt-charts
     #   dbt-core
     #   dbt-duckdb
-dbt-charts==0.13.1.dev14
+dbt-charts==0.13.1.dev15
     # via -r requirements.in
 dbt-common==1.39.0
     # via

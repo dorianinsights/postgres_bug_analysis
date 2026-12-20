@@ -359,7 +359,7 @@ change.
 
 ### Dashboards (`charts/`) and dbt charts
 The visualization layer is [dbt charts](https://docs.dbtcharts.com/)
-(**`dbt-charts` 0.13.1.dev14**, a nightly pre-release pinned in
+(**`dbt-charts` 0.13.1.dev15**, a nightly pre-release pinned in
 `requirements.in` for fixes 0.13.0 lacks, until 1.0.0 ships them; CLI
 **`dct`**, project config `dbt_charts.yml` beside `dbt_project.yml`). Every face is plain SQL (no MetricFlow) against
 the read-only `warehouse` DuckDB source. Rendered copies land in `out/`
