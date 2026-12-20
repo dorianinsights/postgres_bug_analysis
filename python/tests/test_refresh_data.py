@@ -105,3 +105,16 @@ def test_call_step_reports_an_exception_as_failure(capsys: pytest.CaptureFixture
 )
 def test_exit_status_mirrors_the_interpreter(code: object, status: int) -> None:
     assert rd.exit_status(code) == status
+
+
+def test_dbt_executable_defaults_to_the_venv_dbt() -> None:
+    venv_dbt = str(rd.VENV_BIN / "dbt")
+    assert rd.dbt_executable({}) == venv_dbt
+    assert rd.dbt_executable({rd.DBT_ENV_VAR: "  "}) == venv_dbt
+
+
+def test_dbt_executable_takes_the_environment_choice() -> None:
+    assert rd.dbt_executable({rd.DBT_ENV_VAR: "dbtf"}) == "dbtf"
+    chosen = rd.dbt_executable({rd.DBT_ENV_VAR: "~/bin/dbt"})
+    assert not chosen.startswith("~")
+    assert chosen.endswith("/bin/dbt")

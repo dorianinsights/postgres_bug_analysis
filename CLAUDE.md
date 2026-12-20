@@ -74,6 +74,19 @@ pg-mail-sync ──> .cache/mbox/ ───────────────�
   the mbox cache. The mbox sync needs a free postgresql.org community account
   (`POSTGRES_COMM_USERNAME` / `POSTGRES_COMM_PASSWORD` in the gitignored
   `.env`; the committed `.env.example` is its template).
+- **Two dbt engines build the project, identically.** The venv's dbt-core
+  1.12 is the default. A dbt 2.0 binary (no release carries DuckDB Python
+  models yet; a local build of `dbt-labs/dbt` main) is chosen per machine
+  with `PG_ANALYSIS_DBT=<path>`, which `pg-refresh` reads; it runs each
+  Python model in `python_executable` (`profiles.yml`: the venv's Python,
+  so `pg_analysis` imports) and passes `dbt.ref` data and results through
+  Parquet files. dbt 2.0 cannot replace dbt-core in the venv: its wheel is
+  named `dbt-core`, while `dbt-charts` (`dbt-core<2`, reading the manifest
+  through dbt-core's classes) and `sqlfluff-templater-dbt` need 1.x, so the
+  venv keeps dbt-core as their library and SQL must compile on both. Run
+  `dbt parse` / `ls` / `compile` with the engine that builds: each writes
+  `target/manifest.json` in its own format (`sqlfluff lint` does not), and
+  `dbt deps` rewrites `package-lock.yml` in its own YAML style.
 - The release notes are parsed straight from the clone's SGML at build time
   (`pg_analysis.sources.sgml` -> `raw_release_items` / `raw_item_commits`) —
   no separate extraction step, no HTTP. An archived HTML scraper

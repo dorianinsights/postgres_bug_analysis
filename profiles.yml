@@ -8,6 +8,10 @@ postgres_bug_analysis:
       type: duckdb
       path: transform.duckdb
       threads: 4
+      # dbt 2.0 runs each Python model in this interpreter (the repo venv, where
+      # pg_analysis is installed); dbt-core 1.x runs them in its own process and
+      # ignores the key.
+      python_executable: venv/bin/python
     # Read-only target for sqlfluff's dbt templater (it only compiles/lints, it
     # never materializes). The dbt project IS the repo root, so this is the SAME
     # real warehouse the dev target opens. Opening read-only means

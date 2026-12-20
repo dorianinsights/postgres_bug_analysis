@@ -26,3 +26,4 @@ dbt_packages/
 *.egg-info/
 
 .playwright-mcp/
+dbt_internal_packages/

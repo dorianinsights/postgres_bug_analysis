@@ -21,8 +21,9 @@ stop the others: every fetch runs, the summary shows per-step status, and the
 process exits non-zero if any failed. Use --fail-fast to stop at the first
 failure instead.
 
-The dbt build is the one child process (dbt is a CLI; it runs with the venv's
-`dbt` next to this interpreter). It runs by default, but ONLY if every
+The dbt build is the one child process (dbt is a CLI: the venv's `dbt` next to
+this interpreter, or the executable that the PG_ANALYSIS_DBT environment
+variable names, a path or a command on PATH). It runs by default, but ONLY if every
 selected fetch succeeded -- so the marts are never rebuilt on half-refreshed
 data. Pass --no-build to refresh the sources without rebuilding.
 
@@ -34,8 +35,8 @@ data. Pass --no-build to refresh the sources without rebuilding.
     ./venv/bin/pg-refresh --dry-run       # show what would run without running it
 
 `pg-refresh` is the console script the editable install puts in ./venv/bin
-(pyproject.toml); the dbt build is launched from that same bin directory, next
-to the interpreter running this.
+(pyproject.toml); by default the dbt build is launched from that same bin
+directory, next to the interpreter running this.
 
 Note: the dbt build takes a read-write lock on transform.duckdb (repo root), so
 close any interactive DuckDB session first (see CLAUDE.md), or pass
@@ -45,11 +46,12 @@ close any interactive DuckDB session first (see CLAUDE.md), or pass
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 import time
 import traceback
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -57,6 +59,16 @@ from pg_analysis import mailing_list_sync, postgres_clone, scrape_cve_severity
 from pg_analysis.paths import DBT_PROJECT_DIR
 
 VENV_BIN = Path(sys.executable).parent  # ./venv/bin when run via the repo venv
+# the per-machine choice of dbt engine for the build (e.g. a dbt 2.0 binary);
+# unset or empty = the venv's dbt
+DBT_ENV_VAR = "PG_ANALYSIS_DBT"
+
+
+def dbt_executable(environ: Mapping[str, str] = os.environ) -> str:
+    """The dbt that runs the build: PG_ANALYSIS_DBT (a path, `~` expanded, or a
+    command on PATH) when it is set, else the venv's dbt."""
+    chosen = environ.get(DBT_ENV_VAR, "").strip()
+    return os.path.expanduser(chosen) if chosen else str(VENV_BIN / "dbt")
 
 
 @dataclass(frozen=True)
@@ -231,7 +243,7 @@ def run_build(prior: list[Result], *, dry_run: bool) -> Result | None:
     if fetch_failed:
         print(f"\nskipping dbt build: fetch step(s) failed ({', '.join(fetch_failed)}).", file=sys.stderr)
         return None
-    dbt = str(VENV_BIN / "dbt")
+    dbt = dbt_executable()
     banner("[build] dbt deps + dbt build (the dbt project at the repo root)")
     started = time.monotonic()
     code = run([dbt, "deps"], cwd=DBT_PROJECT_DIR, dry_run=dry_run)
