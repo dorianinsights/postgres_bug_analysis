@@ -144,10 +144,9 @@ queries:
     # as they come). Each stage is a subset of the one above, bar the few
     # acted-upon reports that never drew a reply. step_share is each stage's
     # fraction of the stage above (NULL on the first): the band labels print
-    # it. WORKAROUND dbt-charts#132 (open as of dct 0.13.1.dev10): the funnel's own
-    # band value is the drop, not the share kept, and has no named share. On
-    # a dct upgrade, check #132: once the funnel names the kept share, drop
-    # step_share and name that in the ribbon label template instead
+    # it. The funnel's own band value is the drop, not the share kept, and a
+    # label template takes no arithmetic, so the kept share is a query column
+    # the ribbon label names: dct's documented route (dbt-charts#132)
     notes: >
       The report-to-fix pipeline as a funnel over the reports filed in the
       chosen dates: every new pgsql-bugs

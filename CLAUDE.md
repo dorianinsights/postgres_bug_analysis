@@ -359,7 +359,7 @@ change.
 
 ### Dashboards (`charts/`) and dbt charts
 The visualization layer is [dbt charts](https://docs.dbtcharts.com/)
-(**`dbt-charts` 0.13.1.dev10**, a nightly pre-release pinned in
+(**`dbt-charts` 0.13.1.dev14**, a nightly pre-release pinned in
 `requirements.in` for fixes 0.13.0 lacks, until 1.0.0 ships them; CLI
 **`dct`**, project config `dbt_charts.yml` beside `dbt_project.yml`). Every face is plain SQL (no MetricFlow) against
 the read-only `warehouse` DuckDB source. Rendered copies land in `out/`
@@ -449,7 +449,8 @@ catches a misspelled pin. The boards:
   partial month or quarter, "I write this as of ...") stay literal.
 
 `dct serve` lists the boards that `server.nav_order` in `dbt_charts.yml`
-names first (`fix_analysis`), then the rest in file-name order. Its live
+names first (`fix_analysis`), then the rest in file-name order, and serves
+each at `/charts/<board>/` (a bare `/<board>` redirects there). Its live
 reload watches the whole repo (only `.git`, `target`, `.dct` and a few
 cache folders are excluded, not `venv/`, `logs/` or `.playwright-mcp/`),
 so any process writing there reloads every open tab: a page that keeps
@@ -514,8 +515,8 @@ dct mechanics and quirks that shape the boards:
   quick check of a board without rendering a picture.
 - **A workaround for an open dct bug carries a `WORKAROUND dbt-charts#<n>`
   comment** at the code it bends (the issue, the dct version it was still
-  open in, and what to undo once it is fixed): `bug_reports`' funnel
-  `step_share` (#132). On every dct upgrade, run
+  open in, and what to undo once it is fixed); none is open now. On every
+  dct upgrade, run
   `grep -rn 'WORKAROUND dbt-charts#' charts .pre-commit-config.yaml .claude/hooks`,
   check each issue, and remove the workarounds whose bug is fixed. A new
   workaround gets the same comment.

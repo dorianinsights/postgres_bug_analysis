@@ -16,8 +16,9 @@ lxml==6.2.1
 # A nightly pre-release, pinned for the fixes the boards need that 0.13.0
 # lacks: a layer's hover follows its query's `formats:` (dbt-charts#154) and
 # the static column check reads queries that call filter() (#172). Move it
-# to the first release that carries them (1.0.0).
-dbt-charts==0.13.1.dev10
+# to the first release that carries them (1.0.0); a newer nightly moves the
+# pin only after every board renders the same on it.
+dbt-charts==0.13.1.dev14
 dbt-core==1.12.7
 dbt-duckdb==1.11.1
 # The engine itself: dbt-duckdb and dbt-charts only floor it (>=1.0.0), and the
