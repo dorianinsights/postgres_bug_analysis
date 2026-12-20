@@ -28,37 +28,22 @@ exposures:
       dbt_charts:
         board: charts/article_llms_postgres.yml
         queries:
-          _ximport_charts_bug_reports_yml_monthly_acted_data:
+          bug_reports.yml#monthly_acted_data:
           - ref('fct_threads')
-          _ximport_charts_bug_reports_yml_monthly_reports:
+          bug_reports.yml#monthly_reports:
           - ref('fct_threads')
-          _ximport_charts_bug_reports_yml_monthly_trend:
+          bug_reports.yml#monthly_trend:
           - ref('fct_threads')
-          _ximport_charts_bug_reports_yml_report_mix:
+          bug_reports.yml#report_mix:
           - ref('fct_threads')
-          _ximport_charts_email_list_analysis_yml_ai_share_monthly:
+          email_list_analysis.yml#ai_share_monthly:
           - ref('fct_threads')
-          _ximport_charts_email_list_analysis_yml_ai_threads_by_list:
+          email_list_analysis.yml#ai_threads_by_list:
           - ref('fct_threads')
-          _ximport_charts_email_list_analysis_yml_monthly_linked_share:
+          email_list_analysis.yml#monthly_linked_share:
           - ref('fct_messages')
-          _ximport_charts_email_list_analysis_yml_monthly_traffic:
+          email_list_analysis.yml#monthly_traffic:
           - ref('fct_messages')
-          _ximport_charts_fix_analysis_yml_fix_count:
-          - ref('fct_fix_origins_agg')
-          _ximport_charts_fix_analysis_yml_fix_cve_pct:
-          - ref('fct_fix_origins_agg')
-          _ximport_charts_fix_analysis_yml_fix_cve_split:
-          - ref('fct_fix_origins_agg')
-          _ximport_charts_git_activity_yml_churn_by_quarter:
-          - ref('dim_commit')
-          - ref('fct_commit_files')
-          _ximport_charts_git_activity_yml_churn_vs_average:
-          - ref('dim_commit')
-          - ref('fct_commit_files')
-          _ximport_charts_git_activity_yml_ppport_refresh:
-          - ref('dim_commit')
-          - ref('fct_commit_files')
           facts_acted:
           - ref('fct_threads')
           facts_ai:
@@ -73,6 +58,21 @@ exposures:
           - ref('dim_major')
           - ref('dim_release')
           - ref('dim_version')
+          fix_analysis.yml#fix_count:
+          - ref('fct_fix_origins_agg')
+          fix_analysis.yml#fix_cve_pct:
+          - ref('fct_fix_origins_agg')
+          fix_analysis.yml#fix_cve_split:
+          - ref('fct_fix_origins_agg')
+          git_activity.yml#churn_by_quarter:
+          - ref('dim_commit')
+          - ref('fct_commit_files')
+          git_activity.yml#churn_vs_average:
+          - ref('dim_commit')
+          - ref('fct_commit_files')
+          git_activity.yml#ppport_refresh:
+          - ref('dim_commit')
+          - ref('fct_commit_files')
           ppport_refresh:
           - ref('dim_commit')
           - ref('fct_commit_files')
