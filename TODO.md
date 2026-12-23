@@ -201,6 +201,28 @@ Plan (additive):
 - Boards: a commitfest page (throughput per CF, queue age, reviewer load) and
   an AI-vs-rest patch-outcome chart on `email_list_analysis`.
 
+## Move dbt-charts to 1.0.0
+
+1.0.0 is on PyPI (2026-12-22). `requirements.in` pins the 0.13.1.dev15
+nightly until a release carries #154 and #172; check 1.0.0 does, then:
+- **Pin:** set `dbt-charts==1.0.0` in `requirements.in` and rewrite its
+  comment, recompile (`./venv/bin/uv pip compile requirements.in -o
+  requirements.txt --upgrade-package dbt-charts`), `./venv/bin/pip install
+  -r requirements.txt`, and update the version in CLAUDE.md's dashboards
+  section.
+- **The upgrade steps in CLAUDE.md:** `dct migrate charts/`, the
+  `WORKAROUND dbt-charts#` grep (none open), `dct init skills claude`, and
+  `dct validate --warehouse --strict charts/*.yml`.
+- **Compare every board with dev15** (`dct render --format text` and png,
+  against the same warehouse) and review each difference before committing.
+  Two changes since dev15 are expected: support-table rows print one decimal
+  grid (dev16; the article's churn strip prints "lines deleted, K" to three
+  places and reads tight: give that column a format on its query if it
+  looks cramped), and a tab's own `variables:` draw their controls inside
+  the tab (dev17).
+- **Upstream:** #164 and #201 no longer reproduce from dev14 on; say so on
+  each issue once 1.0.0 confirms it. #210 still reproduced on dev17.
+
 ## dct 0.11.1 leftovers on the boards
 
 Surfaced by the 0.11.1 upgrade; each is a board edit or an upstream report.
