@@ -62,7 +62,7 @@ seeds:
       # a work role or mentioned_only always names a vendor, and no AI means none
       - dbt_utils.expression_is_true:
           arguments:
-            expression: "(vendor = 'none') = NOT (ai_found OR ai_analyzed OR ai_authored OR ai_tooling OR mentioned_only)"
+            expression: "(vendor = 'none') = (NOT (ai_found OR ai_analyzed OR ai_authored OR ai_tooling OR mentioned_only))"
       - dbt_utils.expression_is_true:
           arguments:
             expression: "NOT (mentioned_only AND (ai_found OR ai_analyzed OR ai_authored OR ai_tooling))"

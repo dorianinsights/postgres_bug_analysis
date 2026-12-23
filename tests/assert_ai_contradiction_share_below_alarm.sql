@@ -9,14 +9,14 @@
 WITH answers AS (
   SELECT
     'commit' AS population,
-    (vendor = 'none') != NOT (ai_found OR ai_analyzed OR ai_authored OR ai_tooling OR mentioned_only)
+    (vendor = 'none') != (NOT (ai_found OR ai_analyzed OR ai_authored OR ai_tooling OR mentioned_only))
       AS is_contradiction
   FROM {{ ref('int_commit_ai_involvement') }}
   WHERE is_classified
   UNION ALL
   SELECT
     'thread' AS population,
-    (vendor = 'none') != NOT (ai_found OR ai_analyzed OR ai_authored OR ai_tooling OR mentioned_only)
+    (vendor = 'none') != (NOT (ai_found OR ai_analyzed OR ai_authored OR ai_tooling OR mentioned_only))
       AS is_contradiction
   FROM {{ ref('int_thread_ai_involvement') }}
   WHERE is_classified

@@ -75,9 +75,15 @@ pg-mail-sync ──> .cache/mbox/ ───────────────�
   (`POSTGRES_COMM_USERNAME` / `POSTGRES_COMM_PASSWORD` in the gitignored
   `.env`; the committed `.env.example` is its template).
 - **Two dbt engines build the project, identically.** The venv's dbt-core
-  1.12 is the default. A dbt 2.0 binary (no release carries DuckDB Python
-  models yet; a local build of `dbt-labs/dbt` main) is chosen per machine
-  with `PG_ANALYSIS_DBT=<path>`, which `pg-refresh` reads; it runs each
+  1.12 is the default. A dbt 2.0 binary is chosen per machine with
+  `PG_ANALYSIS_DBT=<path>`, which `pg-refresh` reads: the full `dbt`
+  edition's nightly `2.1.0.dev20261221` (no stable release carries DuckDB
+  Python models yet), unpacked from dbt's CDN download
+  (`fs-v<version>-<target>.tar.gz`, checked against its `.sha256`) into
+  `~/.local/share/dbt-fusion/<version>/` -- `bin/dbt` beside its
+  `lib/dbt` drivers, off PATH. Its SQL parser reads every model and test
+  expression: it rejects a bare `x = NOT (...)` comparison, so the operand
+  of `NOT` there is parenthesized (`x = (NOT (...))`). It runs each
   Python model in `python_executable` (`profiles.yml`: the venv's Python,
   so `pg_analysis` imports) and passes `dbt.ref` data and results through
   Parquet files. dbt 2.0 cannot replace dbt-core in the venv: its wheel is

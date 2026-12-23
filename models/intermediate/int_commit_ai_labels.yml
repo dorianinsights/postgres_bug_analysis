@@ -21,7 +21,7 @@ models:
           config:
             where: "ai_label_source = 'review'"
           arguments:
-            expression: "(ai_vendor = 'none') = NOT (ai_found OR ai_analyzed OR ai_authored OR ai_tooling OR ai_mentioned_only)"
+            expression: "(ai_vendor = 'none') = (NOT (ai_found OR ai_analyzed OR ai_authored OR ai_tooling OR ai_mentioned_only))"
       - dbt_expectations.expect_table_row_count_to_equal_other_table:
           arguments:
             compare_model: ref('int_commit_ai_involvement')
