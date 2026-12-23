@@ -5917,6 +5917,7 @@ pgsql-bugs,cfcca574-6967-c5ab-7dc3-2c82b6723b99@mail.ru,acf77d5da03dc8a2,qwen3:3
 pgsql-bugs,d0c187dd739bc6443235c251c44b9a6f@casadinero.pl,d5c463a352a1a53e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-bugs,d1734181294e444c8afbb4ad90a9d2c3@mexmbx01.bops.local,a54479666bac6031,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-bugs,d1bbdc3da826051cc37efc1094673a2357ace614@hey.com,22ee7f7427ce6ec2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-bugs,d2d43378-4307-4614-a178-e5889d283235@gmail.com,57b2e955b94c9cbb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-bugs,d374b6fc-4217-48a9-8639-2c9b4d3a92d0@deepbluecap.com,f4f0492ea0107011,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-bugs,d5081a7f4f6d425c28dd69d1e09b2e78f149e726.camel@j-davis.com,9102509eae8e65df,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-bugs,d59221f2-b3d2-41ad-8bf0-d581b42e4cba@garret.ru,21906bc5add73386,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -6198,6 +6199,7 @@ pgsql-hackers,04cf05d053e9320012b32370e228fac4@lerctr.org,d37ecaea078c5937,qwen3
 pgsql-hackers,04cfac17-d7af-4efb-9fad-673c1d2db49d@tantorlabs.com,e7b9538c01ae019f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,04d9905f-b39a-af67-7768-baf9eacc14a3@postgrespro.ru,d6e79b4de39488af,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,04e12818-2f98-257c-b926-2845d74ed04f@2ndquadrant.com,59445969db1a90b0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,04f21f60-578e-4d97-a48c-661ed1674de7@dunslane.net,d43077ad2079af70,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,04f4277e5ed4046773e46837110bed1381a2583f.camel@cybertec.at,d465131fee06e3f1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,04f95c3c13d4a9db87b3ac082a9f4877@lerctr.org,427fb816c792cbcf,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,04fa84f6ebbe400f940e179ebe1070e9@localhost.localdomain,d29fe6dccaab5b41,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -6985,6 +6987,7 @@ pgsql-hackers,179653329617.2947974.9284587075136868741@gmail.com,5a2109db3f2ee0d
 pgsql-hackers,1796600059.387834.1633448499389.JavaMail.open-xchange@opme11oxm10nd1.rouen.francetelecom.fr,aecd1f34e25da1ee,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,179695411771.151713.16087708302594094049@gmail.com,f08c41d9bda439e6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,179704610784.2151010.7781563894215067727@gmail.com,0708524eb4d6b4bd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,179772971250.535927.11444503777563330459@gmail.com,64cbb2527e66841e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,1799570.1770401367@sss.pgh.pa.us,25761585282880df,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,17A03557-CF5C-4D4B-B719-A1D98DD75E75@amazon.com,efe8edc947b895ad,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,17F7E4A7-AE49-4F2F-B4C7-57107CBB83F1@gmail.com,c519b311cc7a0df8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -9535,6 +9538,7 @@ pgsql-hackers,2a6c418e-373b-8466-fcb8-ce729aab255f@gmail.com,8dca7713c9a62fa8,qw
 pgsql-hackers,2a6fe324-3008-4e44-9ff6-b5bba9232490@oss.nttdata.com,9ac3143e186033e8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,2a88ff2e-ffcc-bb39-379c-37244b4114a5@postgresql.org,0f09dadc02ab6bc3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,2aa57950-b1d7-e9b6-0770-fa592d565dda@2ndquadrant.com,608b463e5e2778fe,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,2acaafcc-27be-4b52-81a6-5d25846909ef@eisentraut.org,b53cc139a71dba10,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,2aee5392-15f6-2396-5a87-94c7c37ff064@postgresql.org,dec689ebacbc4f5c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,2b1ed3ca-288f-3d60-2d2a-93332a9b2aa8@iki.fi,d8e9206412fc6082,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,2b315693-9b08-08b3-8b1a-d6b931e44b50@postgrespro.ru,0c83235fa0182c07,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -10224,6 +10228,7 @@ pgsql-hackers,4703.1774250534@localhost,a79c3e88358b46fa,qwen3:30b-a3b,ai-v5,fal
 pgsql-hackers,470305.1772417108@sss.pgh.pa.us,61446f6245688eb5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,470c54fc8590be4de0f41b0d295fd6390d5e8a6c.camel@cybertec.at,7eef44dfc668dd7a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,47131733068852@mail.yandex.ru,2ff64debcfe8fb13,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,471fc775-3e39-40eb-8650-061ba68aec06@gmail.com,4453899195d074e3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,472235.1678387869@sss.pgh.pa.us,dbc02792031cbe4a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,472274.1604258384@sss.pgh.pa.us,4e433f941c0411f1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,47255.1613716807@antos,676a70e46264e280,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -10864,6 +10869,7 @@ pgsql-hackers,650638be-4766-4fb1-aa95-eb82c5a4d275@gmail.com,48179445d2baebe0,qw
 pgsql-hackers,650b0c29-9578-8571-b1d2-550d7f89f307@2ndQuadrant.com,689bb2eaef362038,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,651a5baf-5c45-4a5a-a202-0c8453a4ebf8@eisentraut.org,f9182136226978d1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,6530f954.170a0220.5637c.9209@mx.google.com,ea372db1e4cb2257,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,6531BD83-F6C4-41A7-B86A-515F2D2E1994@gmail.com,04c9089347753cf2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,6537.1673947838@antos,1302d2cc348ecb5c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,6537d63d-4bb5-46f8-9b5d-73a8ba4720ab@iki.fi,3d2585cd2dccf650,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,653936.1597431032@sss.pgh.pa.us,7445d8aff4880914,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -11925,6 +11931,7 @@ pgsql-hackers,953bceb7-340d-4717-9682-0ebe65c4b57e@eisentraut.org,8841e73608a5a3
 pgsql-hackers,95471763-27bc-56b7-69d7-9fc4780038ba@postgresfriends.org,3de9aacfc59a3d8c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,9550c76535404a83156252b25a11babb4792ea1e.camel@j-davis.com,23afaf35bbf72973,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,955250df-3abd-4b2b-9779-01e6afc60a4b@googlemail.com,4845b9b65760705f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,955EC7BA-E3BE-495B-9964-3A0DE0277E44@localhost.localdomain,5bd30cbff4008914,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,9561865d-c352-9ceb-f6d1-016dc999c7e2@enterprisedb.com,d57da762d9524310,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,956435f8-3b2f-47a6-8756-8c54ded61802@dalibo.com,a97c47c38d0629c6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,957280.1734046384@sss.pgh.pa.us,89e9d45851e6aaf7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -13557,6 +13564,7 @@ pgsql-hackers,CAAKRu_bozJHE=Za4o1yZaPmW_rjG5DrUSDfEjOZkjvmaeN+EEA@mail.gmail.com
 pgsql-hackers,CAAKRu_br124qsGJieuYA0nGjywEukhK1dKBfRdby_4yY3E9SXA@mail.gmail.com,967dc1fc68c8b441,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAAKRu_bvkhka0CZQun28KTqhuUh5ZqY=_T8QEqZqOL02rpi2bw@mail.gmail.com,37661f26357812de,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAAKRu_bxrXeZ2rCnY8LyeC2Ls88KpjWrQ+opUrXDRXdcfwFZGA@mail.gmail.com,ab3cece1e044bdc8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,CAAKmX2Eh9sKYFN89a30h2kPL=fF7o46AEqq3LjwN5q7biAVfAA@mail.gmail.com,b98aab1b6f9d7b33,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAALR2u8WUfX0d+xJuf_12sgDZ29zTf_pWtTb2ACZL9en+_4q_g@mail.gmail.com,605df4b24fe8689a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAAM3qn+7KraFkCyoJCHq6m=urxcoHPEPryuyYeg=Q0EjJxjdTA@mail.gmail.com,15ad174c4fcc3401,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAAM3qn+7QUWW9R6_YwPKXmky0xGE4n63U3EsxZeWE_QtogeU8g@mail.gmail.com,005eb987a7e1ae62,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -14197,6 +14205,7 @@ pgsql-hackers,CABcKm4GfiH_h4_3Ng2un=kJF86oXic0wMC=9-43DGYeaNtP7WA@mail.gmail.com
 pgsql-hackers,CABdArM4=152B9PoyF4kggQ4LniYtjBCdUjL=qBwD-jcogP2BPQ@mail.gmail.com,d9e63b484e176ab4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CABdArM4JdxYXCeVCpD47+QQKC1zLa1hheFDQ=PL2eiqhobkDmg@mail.gmail.com,b2a415800da54476,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CABdArM4L5JhUa_PB3TNb0zbor8PpAVX1H3qD+6XC3t9TGeJi0w@mail.gmail.com,bb76bdf650d16096,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,CABdArM4OHwCXn=YX6MCh17iEv8iOD-riUV14zJ=eSKcNkcOK-g@mail.gmail.com,bb7ebab3c066735d,qwen3:30b-a3b,ai-v5,false,false,false,false,true,none,none,0.95,mentions: AI Annex
 pgsql-hackers,CABdArM4uA=6nA0BunJwudiEoY1BcWUS_oj_2pkEq_d-YdiBJhw@mail.gmail.com,cebaa04434881d21,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CABdArM5V9QKK1PkLY9dpgAcZa3kUp84-wPqPovxvdLOri4=69w@mail.gmail.com,c4df1ca1c3743703,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CABdArM5k7wCxq+L2r9-mLOoPXe_iHgdeRMXc31oxvzSj=xPjFQ@mail.gmail.com,7fbc6d4b9ce27841,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -15897,6 +15906,7 @@ pgsql-hackers,CAF7igB1r6wRfSCEAB-iZBKxkowWY6+dFF2jObSdd9+iVK+vHJg@mail.gmail.com
 pgsql-hackers,CAF7igB2vUCMovxo=hpEXhT9+xYjQxw=+6T3WLxpS6aFPth+s3w@mail.gmail.com,90adfe78e8a64cc6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAF8B20CZaF+D81vp1fSd=38YU-i=1RsrLFbm_uucXCH-dOJgWg@mail.gmail.com,f5b5f27432554a59,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAF8qwaCZ97AZWXtg_y359SpOHe+HdJ+p0poLCpJYSUxL-8Eo8A@mail.gmail.com,ae04c11b3c6bd12a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,CAF=hKRAM2bHSPq_+uJ1cUsBNi7K+e_UTioz8jBCenT9PL31rRA@mail.gmail.com,4057751090e067e1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAF=hKRBhFDzdSomCM5XGFzRBpEAmh-fQyt-6vb4Ji0pZs=--7A@mail.gmail.com,be54d3ff49a3feeb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAFAL27jsbbRkjj=zwudUU7vpmNHDgRCQXYEv_qx6D9uc7LLYvQ@mail.gmail.com,cae6671572e7334a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAFAfj_GGY4W81XjtYLvYOhqPtvfZbBNj=YRS6Mq_0SA9AqEwoQ@mail.gmail.com,e71b8d787970030d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -17153,6 +17163,7 @@ pgsql-hackers,CAHut+Ps01fV9bjhj6njCFiHu0W0gu1Jcu0tKo0RYMhHx-hZZ7g@mail.gmail.com
 pgsql-hackers,CAHut+Ps5MdQ1b4jp9rd63zfE2X25mV58y1W+hm2v53svtGDxBQ@mail.gmail.com,d83fcb5c4973c572,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAHut+Ps8rkVHKWyjg09Fb1PaVG5-EhoFTFJ9OZMF4HPzDSXfew@mail.gmail.com,f679aadd8b14924c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAHut+PsCUCWiEKmB10DxhoPfXbF6jw5RD9ib2LuaQeA_XraW7w@mail.gmail.com,2a750cd68e4d8f46,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,CAHut+PsEADLzze_ykFsveh0AfusHwQff7X94UUv2qf0nSro=rg@mail.gmail.com,3ed94d6eef2f803f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAHut+PsESqpy7w3Y6cX98c255ZuCjvipkhKjy6hZBjOv4E6iJA@mail.gmail.com,27e0181b423d2d9c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAHut+PsF8R0Bt4J3c92+T2F0mun0rRfK=-GH+iBv2s-O8ahJJw@mail.gmail.com,aa61ae80ddea6ef6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAHut+PsLKe+rN3FjchoJsd76rx2aMsFTB7CTFxRgUP05p=kcpQ@mail.gmail.com,297473cc2e241d56,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -18916,6 +18927,7 @@ pgsql-hackers,CAM527d8heqkjG5VrvjU3Xjsqxg41ufUyabD9QZccdAxnpbRH-Q@mail.gmail.com
 pgsql-hackers,CAM527d8kG2qPKvbfJ=OYJkT7iRNd623Bk+m-a4ngm+nyHYsHog@mail.gmail.com,451db60f7e090470,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAM527d8qCH4q1xV-TftDmm3eBcBie9AxfdTtThPUoGWnYT08gw@mail.gmail.com,145087c56208bfe3,qwen3:30b-a3b,ai-v5,false,false,false,true,false,unspecified,prose,0.95,mentions: My AI harness built and tested the attachment on REL_19_STABLE at | tooling: My AI harness built and tested the attachment on REL_19_STABLE at
 pgsql-hackers,CAM527d8v+SdwmyCGz9L28GwGVFDYTzdo9QbPVqBDMjdO3VDT8A@mail.gmail.com,d0de947000121168,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,CAM527d97eWW16nmkQm5wXDyxA-8gq7uJK4WSyhp29BEXZ5jhGA@mail.gmail.com,4502333cc5bcadc4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAM527d9A7FBXJn7A3w2VAPq0Gojm7tnUDFMh1uwJitGfi2kNeQ@mail.gmail.com,75b799c0c5fd2642,qwen3:30b-a3b,ai-v5,true,false,false,false,false,unspecified,prose,0.95,mentions: automated (AI) harness | found: my automated (AI) harness reproduced a
 pgsql-hackers,CAM527d9BgPjeOOYmbCBTd57R145qHCk-dzw9qNq+nOrDq1j__A@mail.gmail.com,a7bc852b236aa431,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,CAM527d9HNDGS4wZBNK8vhRXtRX09i4UwKjvifUvSPS+P-i-1CQ@mail.gmail.com,5131fa0420a48e99,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -21604,6 +21616,7 @@ pgsql-hackers,TYCPR01MB83733C6CEAE47D0280814D5AED7A9@TYCPR01MB8373.jpnprd01.prod
 pgsql-hackers,TYCPR01MB83737EA140C79B7D099F65E8EDC69@TYCPR01MB8373.jpnprd01.prod.outlook.com,4edc37cf3a188aed,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,TYCPR01MB8373D65E6B0A769ED12EADCBEDC79@TYCPR01MB8373.jpnprd01.prod.outlook.com,3f8373514fb441e8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,TYCPR01MB8373F93F5D094A2BE648990DED259@TYCPR01MB8373.jpnprd01.prod.outlook.com,7f02500412f72fcb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,TYRP301MB13594F613C3AF37D2CF17F43EF592@TYRP301MB1359.JPNP301.PROD.OUTLOOK.COM,c96fd46688b2706e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,TYRP301MB135971EB805BDE755B403456EF562@TYRP301MB1359.JPNP301.PROD.OUTLOOK.COM,ad34018595079c79,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,TYRPR01MB13457D31085CB5B246DBBA1AFE845A@TYRPR01MB13457.jpnprd01.prod.outlook.com,efc37ae0fa0c0333,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,TYRPR01MB1419579F217CC4332B615589594202@TYRPR01MB14195.jpnprd01.prod.outlook.com,f9a18f200e0f9584,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -22293,6 +22306,7 @@ pgsql-hackers,absbX33E4eaA0Ity@nathan,817da06d47072536,qwen3:30b-a3b,ai-v5,false
 pgsql-hackers,ac/UW28t39GolvPB@ip-10-97-1-34.eu-west-3.compute.internal,61c4b9c595245198,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,ac048790-dc72-4306-9397-9fab8fc79a46@dunslane.net,cd9e7df33e28e14f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,ac3f262fdc3613acfb88176972938fd1@postgrespro.ru,b8f041a25b2637cd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,ac4bb649-c891-49fd-9504-f1bdd856b331@eisentraut.org,644e593f9d4cbdae,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,ac56a219dddbe58019f7125f68dd2e17867f7386.camel@j-davis.com,8f0c1c265e0f2759,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,ac7339ca-3718-3c93-929f-99e725d1172c@pgmasters.net,a7c4508bc0ffe1f3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,ac80fc74-e387-8950-9a31-2560778fc1e3@enterprisedb.com,4b8cd5ad59a8f6a7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -22889,6 +22903,7 @@ pgsql-hackers,c8c0ff31-3a8a-7562-bbd3-78b2ec65f16c@enterprisedb.com,a75b321ea543
 pgsql-hackers,c8cf4db1-ad56-4bc9-832d-bad8250cbf0d@dunslane.net,097cfca2581bef8b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,c8d05f42-443e-6c23-819b-05b31759a37c@2ndquadrant.com,8507da74ef12f240,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,c90890e7-9c89-c34f-d3c5-d5c763a34bd8@dunslane.net,db3ceff410504a36,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,c92c3e08-69f2-473c-8809-a93d1b0de13c@gmail.com,dde08adc0546267e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,c948baf6-b191-47c6-aea6-ec34c4e741ce.buzhen.cjx@alibaba-inc.com,1e501690ec6c2bdf,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,c94be044-818f-15e3-1ad3-7a7ae2dfed0a@iki.fi,3ce57fee2caf8e6d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,c955d292-b92d-42d1-a2a0-1ec6715a2546@illuminatedcomputing.com,85e7666ddf6a73fe,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -22898,6 +22913,7 @@ pgsql-hackers,c9c4bd20-996c-100e-25e7-27e27bb1da7c@enterprisedb.com,4e3d82cf8865
 pgsql-hackers,c9e2a757cf3ac2333714eaf83a9cc184@postgrespro.ru,dd5ccfa05befc6f0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,c9e2b422-db98-4277-bde0-03cc9e96f77b@Spark,803f85a52ed5ee76,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,c9e43d2d-8e83-444f-b111-430377368989@iki.fi,0deb6b16e4d2f350,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pgsql-hackers,c9e7a495-6232-4466-b6af-3df6d896ebf1@uni-muenster.de,dd81b28a7e439fb6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,c9rg4sbu4glgp6fd5flphjpq.1657511886551@email.android.com,36400fdcdcebc867,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,ca0adb0e-fa4e-c37e-1cd7-91170b18cae1@gmx.de,557eb2d3f47423e0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pgsql-hackers,ca28011a-cfaa-565c-d622-c1907c33ecf7@2ndquadrant.com,b76774c1f92357dd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none

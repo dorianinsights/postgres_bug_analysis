@@ -1827,6 +1827,7 @@ adjust_partition_colnos mustn't be called if not needed,99d3f3695cdb84ff,qwen3:3
 adopt amgetbatch interface in hash index am.,dfdbdffdaf7bff0c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 advance input pointer when lz4 compressing data,c0a4f18fe50ff6e9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 advance minrecoverypoint before truncating pg_[multi]xact in recovery,fc3e98cbd84c9da9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+advance minrecoverypoint before truncating pg_commit_ts in recovery,f15a6fe4b4ef01ee,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 advance minrecoverypoint before writing 2pc state in recovery,cf3bbd01205bcab3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 advance minrecoverypoint before writing relmap files during recovery,a487b2c125e4a23f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 advance old-segment horizon properly after slot invalidation,a03c5e360bf7b15c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -2262,6 +2263,7 @@ amcheck: use correct varlena size accessor in bt_normalize_tuple(),ca21baee37327
 amend recent fix for similar to regex conversion.,9477c078a3bbab45,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 an addition to 8c441c08279,824c24af3f726ce8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 analyze a_star and its children to avoid plan instability in tests.,71b50b0ab12b8463,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+anchor log scanning in ssl test at correct logposition,149a5cdd1011806b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 another documentation fixup.,c91c1fdaaefbc2f5,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 another fix to relmapper race condition.,1dcc2e3b6793da8e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 another round of portability hacking on ecpg regression tests.,b8a839913f12b07c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -3015,6 +3017,7 @@ cache typarray for fast lookups in binary upgrade mode,c606838da7c2625a,qwen3:30
 cache typlens of a sql function's input arguments.,413382ec2f070350,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 calculate agglevelsup correctly when aggref contains a cte.,7a5b8b97a4f60558,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "calculate extraupdatedcols in query rewriter, not parser.",936476438b33af99,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+call bufferlockunlock() directly where the buffer descriptor is already known,07658bd99dc61bc6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 call out vacuum considerations in create index docs,ff2882dd932fa598,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 call pg_newlocale_from_collation() also with default collation,62a77555f21f2688,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 call pgwin32_signal_initialize() in postmaster as well.,7c5f78c3b578e7bc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -6673,6 +6676,7 @@ don't use _mdfd_getseg() in mdsyncfiletag().,36e82d206b978e54,qwen3:30b-a3b,ai-v
 don't use a tuplestore if we don't have to for sql-language functions.,97b55301192c8aee,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 don't use abort(3) in libpq's fe-print.c.,da2840c3d7836e9b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 don't use address of array as boolean,a22decc9e381cd59,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+don't use assert() for the invalid utf8 checks in case_test.c,bcec00024038249d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 don't use asserts to check for violations of replication protocol.,370dac614a0f9795,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 don't use bits32 in table am interface,f5846d9251ffcd6b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 don't use bms_membership() in cases where we don't need to,050e2feb982e5c96,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -7319,6 +7323,7 @@ fix alter domain validate constraint locking,32ec7165fe669668,qwen3:30b-a3b,ai-v
 fix alter extension set schema with objects outside an extension's schema,d7afaefc4f076ab7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix alter publication...drop table behavior.,cca529eed28b2acd,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix alter subscription ... set publication ... command.,cf24ae4dc34d2798,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix alter subscription owner to hang with conflict log tables.,42bba08c3ef82ad4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix alter subscription's add/drop publication behavior.,2a3da84736ccd7c1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix alter system to cope with duplicate entries in postgresql.auto.conf.,3bcbd1eb6da38a78,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix alter table .. add column with complex inheritance trees,3f4bc9ca3abaff46,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -7426,6 +7431,7 @@ fix assertion failure in parallel vacuum with minimal maintenance_work_mem setti
 fix assertion failure in pg_prewarm() on objects without storage.,8d73adefaa5805c9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix assertion failure in pgbench when handling multiple pipeline sync messages.,5c28774f78c57d22,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix assertion failure in snapshot building,83590e43574eebd7,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix assertion failure in startlocalbufferio(),4cdc2d4a45b765b4,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix assertion failure in wal summarizer after promotion,071a96e737db0a6a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix assertion failure when running pgbench -s.,ce14d9ad96c24dd1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix assertion failure when two_phase is enabled during sequence sync.,274b36f1473bf84e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -8338,6 +8344,7 @@ fix error reporting for sql/json path type mismatches,bd333a3ee94177a0,qwen3:30b
 fix error reporting in reindexdb,26acb5cac8d89b0a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix error reporting of connect_timeout in libpq for value parsing,962f0ffac3334db9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix error status of vacuumdb when multiple jobs are used,bd6e1d4cdbf2aeb2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix error while costing subqueries in returning old/new expressions.,79224aba5db2cd1b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "fix error with create publication, wal_level=minimal, and new tables.",9139a9c1c73bbf9a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix error-cleanup mistakes in exec_stmt_call().,869cd36ad26e5bd0,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix errorhandling for pgp encryption,d2d0bc66fc84e407,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -8846,6 +8853,7 @@ fix incorrect struct reference in comment,6b1cecbdbfc14ae2,qwen3:30b-a3b,ai-v5,f
 fix incorrect tap test ordering,97cf0459e0287a17,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix incorrect targetlist in dummy unions,540cdf68510379ff,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix incorrect tests for srfs in relation_can_be_sorted_early().,4b23366774355ffb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix incorrect tuple counts in explain analyze for concurrent merge.,679b1cd77aa2880b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix incorrect unicode code point in saslprep comment,4abc7ed48eefd6bc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix incorrect use of term head for git,4aa213af7f194ad3,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix incorrect uses of datum conversion macros,a35391c0eb8cadae,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -8945,6 +8953,7 @@ fix intermittent bf failure in 040_standby_failover_slots_sync.,256f5c62008ef30a
 fix intermittent bf failures in 035_conflicts.,7c2422333bccd25a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix intermittent self-test failures caused by the stats_ext test.,24530718f30d0f84,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix intermittent test failure introduced in 6456c6e2c4.,9ee754158d0f20ee,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+fix intermittent timeout in pg_walsummary's timeline switch test,36799bfd476f8b73,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix internal error from collateexpr in sql/json default expressions,6dba56fceb383839,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix internal extract(timezone_minute) formulas,00a6c5de3f61e8bc,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 fix interpolation in test name.,26da7d288bea91df,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -13701,6 +13710,7 @@ meson: mention the correct way to disable readline support,76299637f677b949,qwen
 meson: mingw: allow multiple definitions,d710013d43c30c7c,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 meson: move c99 test earlier,b20eedb99de035d9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 meson: narrow dependencies for 'install-quiet' target,90499f77a0a12a53,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+meson: only use -fpch-deps with precompiled headers,6d97cc85b09f240a,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 meson: pass more feature option through to required kwargs,9ffe4ffa4c3e9bd8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 meson: pg_regress: define a host_tuple sufficient to make resultmap work,9e93591701c80fb2,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 meson: portname was set too early,37a74c11f2d7a28d,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -13820,6 +13830,7 @@ modernize and optimize pg_buffercache_pages(),66b404d3ac972b25,qwen3:30b-a3b,ai-
 modernize const handling with readline,0c1cf4ceeef1ed46,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "modernize crypt-des.c a bit, avoiding dubious casts.",9ee197e7b80c4e01,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 modernize our code for looking up descriptive strings for unix signals.,2f13ab11acc9c05f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+modernize our handling of eagain/ewouldblock and other errno symbols.,b939645b72a46ba6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 modernize our parsing of xml data in content mode.,675213c12901edff,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 modernize our readline api a tad.,2e11340344adae8e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 modernize pg_bsd_indent's error/warning reporting code.,34625534cd0fc9eb,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -14662,6 +14673,7 @@ pg_prewarm: make autoprewarm leader use standard sighup and sigterm handlers.,e0
 "pg_receivewal, pg_basebackup: fix temporary file cleanup on errors",a3082db278ac4f86,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 "pg_receivewal, pg_recvlogical: allow canceling initial password prompt.",de49f952affe3841,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_receivewal: fix resource leaks and error reporting during cleanup,8632e1e7c6066753,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pg_receivewal: fix resuming at the end of a historic timeline,0fdd07f84b4afc4b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_receivewal: fix stale trailing data in compressed wal files on restart,f88cd78b98314629,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_receivewal: skip lz4-compressed segments with incomplete frames,d876ab260ac40cd6,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_recvlogical: add --failover option.,2bb3017c3ccf6446,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -14743,6 +14755,7 @@ pg_stash_advice: fix race conditions in 001_persist.pl,3981cda9742f78e4,qwen3:30
 pg_stash_advice: reject overlong stash names in dump file.,68833f1c6dfc8bb9,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_stat_activity: document client_port being null,ff0c3a3cf55ab446,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_stat_activity: show null stmt start time for walsenders,3e37646d082d95b8,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+pg_stat_io: count buffer eviction after invalidation,21737ec7faeb5d18,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_stat_io: don't flag extends by autovacuum launcher,129d45fdb5e3092e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_stat_statements: add columns to track parallel worker activity,14a3ae8aa770002e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 pg_stat_statements: add counters for generic and custom plans,bfd53d50786359f1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
@@ -15393,6 +15406,7 @@ preserve pg_index.indisreplident across reindex concurrently,d31325f3953cac78,qw
 preserve rangetblentry.relid when expanding a view rte.,47e93f53fdb37e0e,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 preserve relfilenode of pg_largeobject and its index across pg_upgrade.,18da47bd87fe3a29,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 preserve replica identity index across alter table rewrite,f9a26893d903deee,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
+preserve stats target of extended statistics rebuilt by alter table,82aafdb2bc99224f,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 preserve subscription oids across pg_upgrade.,45c90088f9b8e0b1,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 preserve the owner of extended statistics rebuilt by alter table.,7773940fdd43ac2b,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
 preserve typmod and collation when reducing an expression to its input,d2ea7315b3775bad,qwen3:30b-a3b,ai-v5,false,false,false,false,false,none,none,0.95,mentions: none
